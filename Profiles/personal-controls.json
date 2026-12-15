@@ -345,7 +345,7 @@
     "PressActionParameter": "star-citizen-cockpit",
     "Brightness": 80,
     "ColorHex": "#55C98A",
-    "DisplayWidget": "Image"
+    "DisplayWidget": "CommandBridge"
   },
   "Pages": [
     {
