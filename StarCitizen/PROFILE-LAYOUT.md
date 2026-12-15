@@ -1,64 +1,68 @@
-# Star Citizen deck layout — configuration draft
+# Star Citizen deck layout
 
-This is a proposed physical layout, not a claim that the controls have been bound or tested in Star Citizen. Verify each action against the in-game **Options → Keybindings** page before relying on it in flight.
+The current profile file is `Star-Citizen-Cockpit-profile.json`. It is a configuration draft for the pinned MasterHub engine. It is not a verified in-game keybind export. Confirm each key against the current Star Citizen **Options → Keybindings** screen before relying on it.
 
-## 15 LCD keys (3 rows × 5 columns)
+## LCD keys — 3 × 5
 
-| Position | Label | Intended function |
-|---|---|---|
-| 1 | MOBIGLAS | Open mobiGlas |
-| 2 | STARMAP | Open Starmap |
-| 3 | COMMS | Communications / contacts |
-| 4 | CHAT | Text chat |
-| 5 | CAMERA | Camera view controls |
-| 6 | GEAR | Landing gear |
-| 7 | VTOL | VTOL mode |
-| 8 | LIGHTS | Ship lights |
-| 9 | CRUISE | Cruise control |
-| 10 | DECOUPLE | Decoupled flight toggle |
-| 11 | SPEED | Speed limiter |
-| 12 | TARGET | Target selection |
-| 13 | PIN | Pin target |
-| 14 | MISSILE | Missile operator mode |
-| 15 | COUNTER | Countermeasures |
+| Position | Label | Current configured key |
+|---:|---|---|
+| 1 | MOBIGLAS | F1 |
+| 2 | STARMAP | F2 |
+| 3 | COMMS | F11 |
+| 4 | CAMERA | F4 |
+| 5 | LANDING | N |
+| 6 | VTOL | K |
+| 7 | LIGHTS | L |
+| 8 | DECOUPLE | C |
+| 9 | NAV MODE | B |
+| 10 | CHAFF | J |
+| 11 | DECOY | H |
+| 12 | GIMBAL | G |
+| 13 | POWER | U |
+| 14 | ENGINES | I |
+| 15 | SHIELDS | O |
+
+All 15 keys use the engine's game-oriented hotkey send mode with a 50 ms hold. Their assignments must still be checked against the user's in-game bindings; do not assume every default remains unchanged across game updates or custom control profiles.
 
 ## Five faders
 
-These use Windows audio-session controls, not undocumented in-game sliders.
+| Fader | Assignment | Notes |
+|---:|---|---|
+| 1 | Windows master playback | Main speaker/headphone output level |
+| 2 | Windows master recording | Microphone input level |
+| 3 | Foreground application volume | Controls whichever app is in the foreground |
+| 4 | Everything else audio | Audio sessions not assigned to another profile slider |
+| 5 | Unassigned | Reserved; intentionally not mapped to an unknown function |
 
-1. Master output volume.
-2. Star Citizen application volume.
-3. Discord output volume.
-4. Secondary media/browser volume.
-5. Microphone input level (if exposed by the Windows audio endpoint).
-
-If an audio session or input endpoint is not available on the PC, leave that fader unassigned rather than assigning it to an unrelated control.
+These are Windows audio controls, not ship power, shield, or engine-throttle controls.
 
 ## Two rollers
 
-- Roller A: master volume, with acceleration enabled.
-- Roller B: vertical scroll when not in-game; optionally bind to a verified in-game action after testing.
+- Roller 1: Windows master volume.
+- Roller 2: MasterHub device brightness.
 
 ## Three knobs
 
-- Knob 1: master volume.
-- Knob 2: Star Citizen application volume.
-- Knob 3: Discord output volume.
-
-Use knob clicks for mute toggles where supported.
+- Knob 1: master volume; press toggles master mute.
+- Knob 2: foreground application volume.
+- Knob 3: MasterHub device brightness.
 
 ## Dial display / encoder
 
-Show a high-contrast flight status/clock widget and use the encoder for a verified, frequently adjusted action. Do not bind it to a critical flight control until its direction, acceleration, and click behavior are tested.
+- Display widget: clock.
+- Rotation cycles between master volume, device brightness, and foreground-application volume.
+- Press toggles master mute.
 
-## Binding validation checklist
+The current dial mapping is **action-mode cycling**, not profile switching. Automatic Star Citizen profile activation and encoder-driven profile switching still require implementation/configuration and verification. The profile-switch control must not be described as finished until a second profile and a confirmed profile-navigation action are present.
 
-- [ ] Confirm the exact key for every listed Star Citizen action in the current in-game keybinding menu.
-- [ ] Check for conflicts with existing keyboard bindings.
-- [ ] Test every key while landed before using it in flight or combat.
-- [ ] Verify the Star Citizen process name is detected for automatic profile switching.
-- [ ] Confirm each fader controls the intended Windows audio session.
-- [ ] Test roller/knob direction and click actions.
-- [ ] Confirm profile switching updates all 15 LCD labels.
+## Pre-flight validation
+
+- [ ] Compare all 15 key assignments with the current in-game keybinding menu.
+- [ ] Check conflicts with the user's keyboard/controller bindings.
+- [ ] Test every key while safely landed before using it in flight or combat.
+- [ ] Verify Star Citizen process detection and automatic profile activation.
+- [ ] Verify the four assigned Windows audio faders against actual audio devices/sessions.
+- [ ] Test roller and knob direction, acceleration, and click behavior.
+- [ ] Confirm all LCD labels refresh when the active profile changes.
 
 **Safety:** keep emergency flight controls on a physical keyboard/controller until each MasterHUB binding is proven reliable.
