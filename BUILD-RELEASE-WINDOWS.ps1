@@ -9,9 +9,9 @@ dotnet build $solution --nologo -c Release
 if ($LASTEXITCODE -ne 0) { throw "Build failed." }
 
 $common = @("-c","Release","-r","win-x64","--self-contained","-p:PublishSingleFile=true","-p:IncludeNativeLibrariesForSelfExtract=true","-p:EnableCompressionInSingleFile=true","-p:DebugType=none","-p:DebugSymbols=false","-p:SatelliteResourceLanguages=en")
-dotnet publish engine/src/MasterHub.Avalonia @common -o publish
+dotnet publish engine/src/MasterHub.Avalonia/MasterHub.Avalonia.csproj @common -o publish
 if ($LASTEXITCODE -ne 0) { throw "Desktop publish failed." }
-dotnet publish engine/src/MasterHub.Cli @common -o publish
+dotnet publish engine/src/MasterHub.Cli/MasterHub.Cli.csproj @common -o publish
 if ($LASTEXITCODE -ne 0) { throw "CLI publish failed." }
 
 $required = @("MasterHub.Avalonia.exe","masterhub-cli.exe")
