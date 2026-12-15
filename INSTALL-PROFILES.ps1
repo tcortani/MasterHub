@@ -2,7 +2,7 @@
 $ErrorActionPreference = "Stop"
 $source = Join-Path $PSScriptRoot "Profiles"
 $destination = Join-Path $env:APPDATA "MasterHub\profiles"
-$files = @("star-citizen-cockpit.json", "desktop.json")
+$files = @("star-citizen-cockpit.json", "personal-controls.json")
 
 if (-not (Test-Path $source)) { throw "Profiles folder not found beside this script: $source" }
 $missing = @($files | Where-Object { -not (Test-Path (Join-Path $source $_)) })
@@ -14,17 +14,17 @@ if ($running) { throw "Close MasterHub before installing profiles, then run this
 New-Item -ItemType Directory -Path $destination -Force | Out-Null
 $existing = @($files | Where-Object { Test-Path (Join-Path $destination $_) })
 if ($existing.Count -gt 0) {
-    $backup = Join-Path $destination ("backup-before-cockpit-" + (Get-Date -Format "yyyyMMdd-HHmmss"))
+    $backup = Join-Path $destination ("backup-before-star-citizen-" + (Get-Date -Format "yyyyMMdd-HHmmss"))
     New-Item -ItemType Directory -Path $backup -Force | Out-Null
     foreach ($file in $existing) {
         Copy-Item (Join-Path $destination $file) (Join-Path $backup $file) -Force
     }
-    Write-Host "Existing matching profiles backed up to: $backup"
+    Write-Host "Existing matching Star Citizen profiles backed up to: $backup"
 }
 
 foreach ($file in $files) {
     Copy-Item (Join-Path $source $file) (Join-Path $destination $file) -Force
-    Write-Host "Installed $file"
+    Write-Host "Installed Star Citizen profile: $file"
 }
 
 $settingsPath = Join-Path (Split-Path $destination -Parent) "settings.json"
@@ -44,5 +44,5 @@ if (-not (Test-Path $settingsPath)) {
 }
 
 Write-Host ""
-Write-Host "Profiles installed. Open MasterHub and select either Star Citizen profile. Press the dial to switch between Ship Controls and Personal Controls."
+Write-Host "Both Star Citizen profiles are installed. Open MasterHub and select Star Citizen - Ship Controls or Star Citizen - Personal Controls. Press the dial to switch between them."
 
