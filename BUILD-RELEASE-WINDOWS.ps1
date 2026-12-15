@@ -25,7 +25,11 @@ $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
 if (-not (Test-Path $iscc)) { throw "Install Inno Setup 6 before building the installer." }
 $version = "0.1.4"
 $source = (Resolve-Path publish).Path
-& $iscc "/DAppVersion=$version" "/DSourceDir=$source" engine/installer/MasterHub.iss
+$iss = "engine/installer/MasterHub.iss"
+$issText = Get-Content $iss -Raw
+$issText = $issText.Replace("Flags: nowait postinstall skipifsilent", "Flags: nowait skipifsilent")
+Set-Content -Path $iss -Value $issText -NoNewline -Encoding utf8
+& $iscc "/DAppVersion=$version" "/DSourceDir=$source" $iss
 if ($LASTEXITCODE -ne 0) { throw "Installer build failed." }
 Compress-Archive -Path publish/MasterHub.Avalonia.exe,publish/masterhub-cli.exe -DestinationPath MasterHub-Windows-x64-Portable.zip -CompressionLevel Optimal -Force
 Write-Host "Installer: engine/installer-out/MasterHub-Setup-$version.exe"
