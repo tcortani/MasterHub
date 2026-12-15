@@ -17,6 +17,11 @@ foreach ($item in $profiles) {
     if ($p.Dial.PressAction -ne "GoToProfile" -or $p.Dial.PressActionParameter -ne $item.Other) {
         throw "$($item.Name) dial must switch to $($item.Other)."
     }
+    if ($item.Id -eq "star-citizen-cockpit") {
+        if (-not (@($p.SmartRules | Where-Object { $_.ProcessName -eq "StarCitizen.exe" -and $_.ProfileId -eq $item.Id -and $_.IsEnabled }).Count -gt 0)) {
+            throw "Star Citizen profile must auto-activate for StarCitizen.exe."
+        }
+    }
     $indices = @($p.Keys | ForEach-Object { [int]$_.Index } | Sort-Object)
     if (($indices -join ",") -ne "0,1,2,3,4,5,6,7,8,9,10,11,12,13,14") {
         throw "$($item.Name) key indices are not a complete 0-14 set."
