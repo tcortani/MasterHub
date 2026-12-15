@@ -108,6 +108,22 @@
     {
       "Index": 6,
       "Action": "Hotkey",
+      "ActionParameter": "1",
+      "CustomTitle": "◉",
+      "CustomSubtitle": "SIDEARM",
+      "BackgroundColorHex": "#59462B",
+      "TextColorHex": "#FFFFFF",
+      "HotkeySendMode": "ForGames",
+      "HotkeyHoldMs": 50,
+      "PressMode": "OnPress",
+      "StateMode": "Static",
+      "FontFamily": "Segoe UI",
+      "FontSize": 0,
+      "IsBold": true
+    },
+    {
+      "Index": 7,
+      "Action": "Hotkey",
       "ActionParameter": "2",
       "CustomTitle": "◈",
       "CustomSubtitle": "PRIMARY",
@@ -122,11 +138,11 @@
       "IsBold": true
     },
     {
-      "Index": 7,
+      "Index": 8,
       "Action": "Hotkey",
       "ActionParameter": "3",
-      "CustomTitle": "◉",
-      "CustomSubtitle": "SIDEARM",
+      "CustomTitle": "◇",
+      "CustomSubtitle": "SECONDARY",
       "BackgroundColorHex": "#59462B",
       "TextColorHex": "#FFFFFF",
       "HotkeySendMode": "ForGames",
@@ -138,7 +154,7 @@
       "IsBold": true
     },
     {
-      "Index": 8,
+      "Index": 9,
       "Action": "Hotkey",
       "ActionParameter": "4",
       "CustomTitle": "⚙",
@@ -154,7 +170,7 @@
       "IsBold": true
     },
     {
-      "Index": 9,
+      "Index": 10,
       "Action": "Hotkey",
       "ActionParameter": "G",
       "CustomTitle": "✹",
@@ -170,7 +186,7 @@
       "IsBold": true
     },
     {
-      "Index": 10,
+      "Index": 11,
       "Action": "Hotkey",
       "ActionParameter": "R",
       "CustomTitle": "↻",
@@ -186,12 +202,12 @@
       "IsBold": true
     },
     {
-      "Index": 11,
+      "Index": 12,
       "Action": "Hotkey",
       "ActionParameter": "T",
       "CustomTitle": "☼",
       "CustomSubtitle": "FLASHLIGHT",
-      "BackgroundColorHex": "#59462B",
+      "BackgroundColorHex": "#334B68",
       "TextColorHex": "#FFFFFF",
       "HotkeySendMode": "ForGames",
       "HotkeyHoldMs": 50,
@@ -202,7 +218,7 @@
       "IsBold": true
     },
     {
-      "Index": 12,
+      "Index": 13,
       "Action": "Hotkey",
       "ActionParameter": "Space",
       "CustomTitle": "↑",
@@ -218,27 +234,11 @@
       "IsBold": true
     },
     {
-      "Index": 13,
+      "Index": 14,
       "Action": "Hotkey",
       "ActionParameter": "C",
       "CustomTitle": "↓",
       "CustomSubtitle": "CROUCH",
-      "BackgroundColorHex": "#334B68",
-      "TextColorHex": "#FFFFFF",
-      "HotkeySendMode": "ForGames",
-      "HotkeyHoldMs": 50,
-      "PressMode": "OnPress",
-      "StateMode": "Static",
-      "FontFamily": "Segoe UI",
-      "FontSize": 0,
-      "IsBold": true
-    },
-    {
-      "Index": 14,
-      "Action": "Hotkey",
-      "ActionParameter": "X",
-      "CustomTitle": "⌄",
-      "CustomSubtitle": "PRONE",
       "BackgroundColorHex": "#334B68",
       "TextColorHex": "#FFFFFF",
       "HotkeySendMode": "ForGames",
@@ -451,6 +451,22 @@
         {
           "Index": 6,
           "Action": "Hotkey",
+          "ActionParameter": "1",
+          "CustomTitle": "◉",
+          "CustomSubtitle": "SIDEARM",
+          "BackgroundColorHex": "#59462B",
+          "TextColorHex": "#FFFFFF",
+          "HotkeySendMode": "ForGames",
+          "HotkeyHoldMs": 50,
+          "PressMode": "OnPress",
+          "StateMode": "Static",
+          "FontFamily": "Segoe UI",
+          "FontSize": 0,
+          "IsBold": true
+        },
+        {
+          "Index": 7,
+          "Action": "Hotkey",
           "ActionParameter": "2",
           "CustomTitle": "◈",
           "CustomSubtitle": "PRIMARY",
@@ -465,11 +481,11 @@
           "IsBold": true
         },
         {
-          "Index": 7,
+          "Index": 8,
           "Action": "Hotkey",
           "ActionParameter": "3",
-          "CustomTitle": "◉",
-          "CustomSubtitle": "SIDEARM",
+          "CustomTitle": "◇",
+          "CustomSubtitle": "SECONDARY",
           "BackgroundColorHex": "#59462B",
           "TextColorHex": "#FFFFFF",
           "HotkeySendMode": "ForGames",
@@ -481,7 +497,7 @@
           "IsBold": true
         },
         {
-          "Index": 8,
+          "Index": 9,
           "Action": "Hotkey",
           "ActionParameter": "4",
           "CustomTitle": "⚙",
@@ -497,7 +513,7 @@
           "IsBold": true
         },
         {
-          "Index": 9,
+          "Index": 10,
           "Action": "Hotkey",
           "ActionParameter": "G",
           "CustomTitle": "✹",
@@ -513,7 +529,7 @@
           "IsBold": true
         },
         {
-          "Index": 10,
+          "Index": 11,
           "Action": "Hotkey",
           "ActionParameter": "R",
           "CustomTitle": "↻",
@@ -529,12 +545,12 @@
           "IsBold": true
         },
         {
-          "Index": 11,
+          "Index": 12,
           "Action": "Hotkey",
           "ActionParameter": "T",
           "CustomTitle": "☼",
           "CustomSubtitle": "FLASHLIGHT",
-          "BackgroundColorHex": "#59462B",
+          "BackgroundColorHex": "#334B68",
           "TextColorHex": "#FFFFFF",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 50,
@@ -545,7 +561,7 @@
           "IsBold": true
         },
         {
-          "Index": 12,
+          "Index": 13,
           "Action": "Hotkey",
           "ActionParameter": "Space",
           "CustomTitle": "↑",
@@ -561,27 +577,11 @@
           "IsBold": true
         },
         {
-          "Index": 13,
+          "Index": 14,
           "Action": "Hotkey",
           "ActionParameter": "C",
           "CustomTitle": "↓",
           "CustomSubtitle": "CROUCH",
-          "BackgroundColorHex": "#334B68",
-          "TextColorHex": "#FFFFFF",
-          "HotkeySendMode": "ForGames",
-          "HotkeyHoldMs": 50,
-          "PressMode": "OnPress",
-          "StateMode": "Static",
-          "FontFamily": "Segoe UI",
-          "FontSize": 0,
-          "IsBold": true
-        },
-        {
-          "Index": 14,
-          "Action": "Hotkey",
-          "ActionParameter": "X",
-          "CustomTitle": "⌄",
-          "CustomSubtitle": "PRONE",
           "BackgroundColorHex": "#334B68",
           "TextColorHex": "#FFFFFF",
           "HotkeySendMode": "ForGames",
