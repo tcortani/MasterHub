@@ -285,21 +285,21 @@
       "Index": 3,
       "TargetType": "None",
       "TargetProcessName": "",
-      "DisplayTarget": "SPEED LIMITER — CUSTOM BIND",
+      "DisplayTarget": "SPEED LIMITER  ALT+F8/F9",
       "ColorHex": "#E5A84B",
       "Brightness": 0,
-      "GameStepUpHotkey": "",
-      "GameStepDownHotkey": ""
+      "GameStepUpHotkey": "Alt+F8",
+      "GameStepDownHotkey": "Alt+F9"
     },
     {
       "Index": 4,
       "TargetType": "None",
       "TargetProcessName": "",
-      "DisplayTarget": "ACCEL LIMITER — CUSTOM BIND",
+      "DisplayTarget": "ACCEL LIMITER  ALT+F10/F11",
       "ColorHex": "#000000",
       "Brightness": 0,
-      "GameStepUpHotkey": "",
-      "GameStepDownHotkey": ""
+      "GameStepUpHotkey": "Alt+F10",
+      "GameStepDownHotkey": "Alt+F11"
     }
   ],
   "Rollers": [
