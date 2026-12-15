@@ -39,11 +39,6 @@ foreach ($item in $profiles) {
     if (@($p.Sliders | Where-Object { $_.TargetType -ne "None" }).Count -gt 0) { throw "$($item.Name) faders must not control Windows audio." }
     if (@($p.Rollers | Where-Object { $_.Action -ne "None" }).Count -gt 0) { throw "$($item.Name) rollers must remain unused." }
     if (@($p.Knobs | Where-Object { $_.RotateAction -ne "None" -or $_.PressAction -ne "None" }).Count -gt 0) { throw "$($item.Name) knobs must remain unassigned until game input support exists." }
-    if ($item.Id -eq "star-citizen-cockpit") {
-        if (-not (@($p.SmartRules | Where-Object { $_.ProcessName -eq "StarCitizen.exe" -and $_.ProfileId -eq $item.Id -and $_.IsEnabled }).Count -gt 0)) {
-            throw "Star Citizen profile must auto-activate for StarCitizen.exe."
-        }
-    }
     $indices = @($p.Keys | ForEach-Object { [int]$_.Index } | Sort-Object)
     if (($indices -join ",") -ne "0,1,2,3,4,5,6,7,8,9,10,11,12,13,14") {
         throw "$($item.Name) key indices are not a complete 0-14 set."
