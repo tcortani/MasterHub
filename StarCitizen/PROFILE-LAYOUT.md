@@ -50,8 +50,8 @@ These are Windows audio controls, not ship power, shield, or engine-throttle con
 ## Dial display / encoder
 
 - Display widget: clock.
-- Rotation cycles between master volume, device brightness, and foreground-application volume.
-- Press toggles master mute.
+- Rotation adjusts Windows master volume.
+- Press switches to the Desktop profile; pressing again returns to Star Citizen - Cockpit.
 
 The dial press is configured to switch to the companion **Desktop** profile (`desktop`). Press it again in the Desktop profile to return to **Star Citizen - Cockpit** (`star-citizen-cockpit`). This is a two-profile toggle using the engine's `GoToProfile` action. The Star Citizen profile also contains an enabled Smart Profile rule for the foreground process `StarCitizen.exe`; with the app's global Auto Switch Profiles setting enabled (default: on), it activates when the game window becomes foreground and returns to the last manually selected profile when leaving the game. Select **Desktop** manually as the fallback before launching Star Citizen. Both profile files must be installed in `%APPDATA%\\MasterHub\\profiles` using `INSTALL-PROFILES.ps1`. Process detection still needs to be confirmed on the user's PC.
 
