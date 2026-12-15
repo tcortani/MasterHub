@@ -13,11 +13,11 @@ A Windows x64 application for the Cooler Master MasterHUB Creator Kit, based on 
 
 ## Important implementation boundary
 
-The pinned upstream engine currently supports game hotkeys on LCD keys, but its faders are Windows audio controls and its knobs/rollers/dial rotation are system-action controls. The bundled profiles therefore leave those controls unassigned rather than pretending they are game axes or ship telemetry. True analog ship-system control and the live Command Bridge require further engine work.
+The maintained engine fork reads Star Citizen's local gRPC telemetry stream and renders actual ship data on the physical dial in Flight, Tactical, Engineering, and Navigation views. Dial rotation selects the view; dial press switches between the two Star Citizen profiles. The integration is read-only and displays NO TELEMETRY if the game API is unavailable. Faders and knobs remain unassigned because the current game API does not provide a safe analog-control path; rollers remain unused.
 
 ## Quick start
 
-Read [QUICKSTART.md](QUICKSTART.md). The latest Windows artifact is available under the repository's **Actions** tab after the current workflow completes.
+Read [QUICKSTART.md](QUICKSTART.md). The single Windows installer installs MasterHub and both Star Citizen profiles in one pass. The latest installer is available under the repository's **Actions** tab after the current workflow completes.
 
 ## Build
 
