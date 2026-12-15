@@ -23,7 +23,9 @@
       "StateMode": "Static",
       "FontFamily": "Segoe UI",
       "FontSize": 0,
-      "IsBold": true
+      "IsBold": true,
+      "ImagePath": "lucide:hand",
+      "ImageFitMode": "Contain"
     },
     {
       "Index": 1,
@@ -39,7 +41,9 @@
       "StateMode": "Static",
       "FontFamily": "Segoe UI",
       "FontSize": 0,
-      "IsBold": true
+      "IsBold": true,
+      "ImagePath": "lucide:backpack",
+      "ImageFitMode": "Contain"
     },
     {
       "Index": 2,
@@ -55,7 +59,9 @@
       "StateMode": "Static",
       "FontFamily": "Segoe UI",
       "FontSize": 0,
-      "IsBold": true
+      "IsBold": true,
+      "ImagePath": "lucide:watch",
+      "ImageFitMode": "Contain"
     },
     {
       "Index": 3,
@@ -71,7 +77,9 @@
       "StateMode": "Static",
       "FontFamily": "Segoe UI",
       "FontSize": 0,
-      "IsBold": true
+      "IsBold": true,
+      "ImagePath": "lucide:map",
+      "ImageFitMode": "Contain"
     },
     {
       "Index": 4,
@@ -87,7 +95,9 @@
       "StateMode": "Static",
       "FontFamily": "Segoe UI",
       "FontSize": 0,
-      "IsBold": true
+      "IsBold": true,
+      "ImagePath": "lucide:radio",
+      "ImageFitMode": "Contain"
     },
     {
       "Index": 5,
@@ -103,7 +113,9 @@
       "StateMode": "Static",
       "FontFamily": "Segoe UI",
       "FontSize": 0,
-      "IsBold": true
+      "IsBold": true,
+      "ImagePath": "lucide:message-circle",
+      "ImageFitMode": "Contain"
     },
     {
       "Index": 6,
@@ -119,7 +131,9 @@
       "StateMode": "Static",
       "FontFamily": "Segoe UI",
       "FontSize": 0,
-      "IsBold": true
+      "IsBold": true,
+      "ImagePath": "lucide:crosshair",
+      "ImageFitMode": "Contain"
     },
     {
       "Index": 7,
@@ -135,7 +149,9 @@
       "StateMode": "Static",
       "FontFamily": "Segoe UI",
       "FontSize": 0,
-      "IsBold": true
+      "IsBold": true,
+      "ImagePath": "lucide:crosshair",
+      "ImageFitMode": "Contain"
     },
     {
       "Index": 8,
@@ -151,7 +167,9 @@
       "StateMode": "Static",
       "FontFamily": "Segoe UI",
       "FontSize": 0,
-      "IsBold": true
+      "IsBold": true,
+      "ImagePath": "lucide:target",
+      "ImageFitMode": "Contain"
     },
     {
       "Index": 9,
@@ -167,7 +185,9 @@
       "StateMode": "Static",
       "FontFamily": "Segoe UI",
       "FontSize": 0,
-      "IsBold": true
+      "IsBold": true,
+      "ImagePath": "lucide:package",
+      "ImageFitMode": "Contain"
     },
     {
       "Index": 10,
@@ -183,7 +203,9 @@
       "StateMode": "Static",
       "FontFamily": "Segoe UI",
       "FontSize": 0,
-      "IsBold": true
+      "IsBold": true,
+      "ImagePath": "lucide:bomb",
+      "ImageFitMode": "Contain"
     },
     {
       "Index": 11,
@@ -199,7 +221,9 @@
       "StateMode": "Static",
       "FontFamily": "Segoe UI",
       "FontSize": 0,
-      "IsBold": true
+      "IsBold": true,
+      "ImagePath": "lucide:refresh-cw",
+      "ImageFitMode": "Contain"
     },
     {
       "Index": 12,
@@ -215,7 +239,9 @@
       "StateMode": "Static",
       "FontFamily": "Segoe UI",
       "FontSize": 0,
-      "IsBold": true
+      "IsBold": true,
+      "ImagePath": "lucide:flashlight",
+      "ImageFitMode": "Contain"
     },
     {
       "Index": 13,
@@ -231,7 +257,9 @@
       "StateMode": "Static",
       "FontFamily": "Segoe UI",
       "FontSize": 0,
-      "IsBold": true
+      "IsBold": true,
+      "ImagePath": "lucide:move-up",
+      "ImageFitMode": "Contain"
     },
     {
       "Index": 14,
@@ -247,7 +275,9 @@
       "StateMode": "Static",
       "FontFamily": "Segoe UI",
       "FontSize": 0,
-      "IsBold": true
+      "IsBold": true,
+      "ImagePath": "lucide:person-standing",
+      "ImageFitMode": "Contain"
     }
   ],
   "Sliders": [
