@@ -259,7 +259,7 @@
       "ColorHex": "#28A9D6",
       "Brightness": 0,
       "GameStepUpHotkey": "F6",
-      "GameStepDownHotkey": "Left Alt+F6"
+      "GameStepDownHotkey": "Alt+F6"
     },
     {
       "Index": 1,
@@ -269,7 +269,7 @@
       "ColorHex": "#B56BFF",
       "Brightness": 0,
       "GameStepUpHotkey": "F7",
-      "GameStepDownHotkey": "Left Alt+F7"
+      "GameStepDownHotkey": "Alt+F7"
     },
     {
       "Index": 2,
@@ -279,7 +279,7 @@
       "ColorHex": "#55C98A",
       "Brightness": 0,
       "GameStepUpHotkey": "F5",
-      "GameStepDownHotkey": "Left Alt+F5"
+      "GameStepDownHotkey": "Alt+F5"
     },
     {
       "Index": 3,
