@@ -31,7 +31,7 @@ The current labels and key assignments are a draft inherited from the earlier co
 
 ## Personal Controls — 15 LCD keys
 
-The 15 positions are labeled for on-foot and general in-game actions. Their actions are deliberately unassigned until the user's preferred Star Citizen keybindings are confirmed. Labels are organizational placeholders, not claims about active bindings.
+The 15 positions are assigned to published Alpha 4.10 default on-foot actions: F, I, F1, F2, F11, F12, 2, 3, 4, G, R, T, Space, C, and X. Verify them against the in-game Keybindings screen if custom binds or later patches have changed defaults.
 
 ## Five faders
 
@@ -47,7 +47,7 @@ All rotation and press actions are unassigned pending game-specific input suppor
 
 ## Dial / Command Bridge
 
-The dial press toggles between Ship Controls and Personal Controls. Rotation is unassigned. The upstream engine's existing dial display options do not provide a live Star Citizen Command Bridge or ship telemetry feed; that requires a separate implementation. Engineering and Tactical views are design targets, not currently functional telemetry modes.
+The dial press toggles between Ship Controls and Personal Controls. Rotation is unassigned. The maintained engine fork reads the local Star Citizen gRPC stream at 127.0.0.1:2942 and renders actual ship values to the 240×240 dial display. Rotation selects Flight, Tactical, Engineering, and Navigation. The integration is read-only and reports NO TELEMETRY when the game does not expose data.
 
 ## Implementation status
 
@@ -57,8 +57,8 @@ The dial press toggles between Ship Controls and Personal Controls. Rotation is 
 - [x] Configure dial press as the profile switch.
 - [ ] Add safe game-specific knob input.
 - [ ] Implement true analog fader output and verify anti-cheat compatibility before using it.
-- [ ] Establish a supported, real Star Citizen telemetry source before displaying ship data.
-- [ ] Implement the Command Bridge UI with Flight, Tactical, Engineering, and Navigation modes.
-- [ ] Confirm the user's actual in-game bindings before assigning Personal Controls keys.
+- [x] Read the local Star Citizen telemetry gRPC stream without game-memory access or game modification.
+- [x] Render Command Bridge Flight, Tactical, Engineering, and Navigation modes on the physical dial.
+- [x] Assign published Alpha 4.10 default on-foot keybindings to Personal Controls; verify against the in-game keybinding screen before relying on them.
 
 No telemetry values will be fabricated. Do not rely on unverified bindings for flight-critical operations.
