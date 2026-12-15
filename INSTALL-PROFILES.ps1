@@ -33,7 +33,7 @@ if (-not (Test-Path $settingsPath)) {
         ActiveProfileId = "personal-controls"
         AppSettings = @{
             LanguageCode = "en"
-            AutoSwitchProfiles = $true
+            AutoSwitchProfiles = $false
         }
     }
     $json = $firstRunSettings | ConvertTo-Json -Depth 5
@@ -45,4 +45,4 @@ if (-not (Test-Path $settingsPath)) {
 
 Write-Host ""
 Write-Host "Profiles installed. Open MasterHub and select either Star Citizen profile. Press the dial to switch between Ship Controls and Personal Controls."
-Write-Host "Press the dial/encoder to switch between them."
+
