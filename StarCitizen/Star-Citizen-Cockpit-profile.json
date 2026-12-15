@@ -208,35 +208,35 @@
   "Sliders": [
     {
       "Index": 0,
-      "TargetType": "None",
+      "TargetType": "MasterPlayback",
       "TargetProcessName": "",
-      "DisplayTarget": "Unassigned",
-      "ColorHex": "#000000",
-      "Brightness": 0
+      "DisplayTarget": "Master audio output",
+      "ColorHex": "#28A9D6",
+      "Brightness": 80
     },
     {
       "Index": 1,
-      "TargetType": "None",
+      "TargetType": "MasterRecording",
       "TargetProcessName": "",
-      "DisplayTarget": "Unassigned",
-      "ColorHex": "#000000",
-      "Brightness": 0
+      "DisplayTarget": "Microphone level",
+      "ColorHex": "#B56BFF",
+      "Brightness": 80
     },
     {
       "Index": 2,
-      "TargetType": "None",
+      "TargetType": "ForegroundApp",
       "TargetProcessName": "",
-      "DisplayTarget": "Unassigned",
-      "ColorHex": "#000000",
-      "Brightness": 0
+      "DisplayTarget": "Foreground application audio",
+      "ColorHex": "#55C98A",
+      "Brightness": 70
     },
     {
       "Index": 3,
-      "TargetType": "None",
+      "TargetType": "EverythingElse",
       "TargetProcessName": "",
-      "DisplayTarget": "Unassigned",
-      "ColorHex": "#000000",
-      "Brightness": 0
+      "DisplayTarget": "Other applications audio",
+      "ColorHex": "#E5A84B",
+      "Brightness": 65
     },
     {
       "Index": 4,
@@ -250,49 +250,54 @@
   "Rollers": [
     {
       "Index": 0,
-      "Action": "None",
-      "ColorHex": "#000000",
-      "Brightness": 0
+      "Action": "MasterVolume",
+      "ColorHex": "#28A9D6",
+      "Brightness": 80
     },
     {
       "Index": 1,
-      "Action": "None",
-      "ColorHex": "#000000",
-      "Brightness": 0
+      "Action": "DeckBrightness",
+      "ColorHex": "#E5A84B",
+      "Brightness": 70
     }
   ],
   "Knobs": [
     {
       "Index": 0,
-      "RotateAction": "None",
-      "PressAction": "None",
+      "RotateAction": "MasterVolume",
+      "PressAction": "MasterMute",
+      "PressActionParameter": "",
       "LedMode": "Static",
       "ColorHex": "#28A9D6",
-      "Brightness": 65,
+      "Brightness": 80,
       "Speed": 50
     },
     {
       "Index": 1,
-      "RotateAction": "None",
+      "RotateAction": "ForegroundAppVolume",
       "PressAction": "None",
+      "PressActionParameter": "",
       "LedMode": "Static",
-      "ColorHex": "#28A9D6",
-      "Brightness": 65,
+      "ColorHex": "#55C98A",
+      "Brightness": 70,
       "Speed": 50
     },
     {
       "Index": 2,
-      "RotateAction": "None",
+      "RotateAction": "DeckBrightness",
       "PressAction": "None",
+      "PressActionParameter": "",
       "LedMode": "Static",
-      "ColorHex": "#28A9D6",
-      "Brightness": 65,
+      "ColorHex": "#E5A84B",
+      "Brightness": 70,
       "Speed": 50
     }
   ],
   "Dial": {
-    "RotateAction": "None",
-    "PressAction": "None",
+    "RotateAction": "Modes",
+    "RotateModes": "MasterVolume,DeckBrightness,ForegroundAppVolume",
+    "PressAction": "MasterMute",
+    "PressActionParameter": "",
     "Brightness": 80,
     "ColorHex": "#28A9D6",
     "DisplayWidget": "Clock"
