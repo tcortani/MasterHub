@@ -12,7 +12,7 @@ The application is published self-contained for Windows x64; a separate .NET run
 
 ## 2. Install the app
 
-Run `MasterHub-Setup-0.1.4.exe`. Launch MasterHub once, then close it.
+Run `MasterHub-Setup-0.1.4.exe`, but do not launch MasterHub yet.
 
 ## 3. Install the two profiles
 
