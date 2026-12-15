@@ -75,7 +75,8 @@ jobs:
           & $iscc "/DAppVersion=$version" "/DSourceDir=$source" engine/installer/MasterHub.iss
           if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed." }
           Compress-Archive -Path publish/MasterHub.Avalonia.exe,publish/masterhub-cli.exe -DestinationPath MasterHub-Windows-x64-Portable.zip -CompressionLevel Optimal
-          Get-FileHash engine/installer-out/*.exe -Algorithm SHA256 | Format-Table
+          Copy-Item engine/installer-out/*.exe -Destination .
+          Get-FileHash MasterHub-Setup-*.exe -Algorithm SHA256 | Format-Table
 
       - name: Package Star Citizen profile bundle
         shell: pwsh
@@ -87,7 +88,7 @@ jobs:
         with:
           name: MasterHub-Windows-x64
           path: |
-            engine/installer-out/*.exe
+            MasterHub-Setup-*.exe
             MasterHub-Windows-x64-Portable.zip
             MasterHub-StarCitizen-Profiles.zip
           if-no-files-found: error
