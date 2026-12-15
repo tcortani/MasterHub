@@ -1,34 +1,21 @@
-# Star Citizen cockpit profile
+# Star Citizen profiles
 
-Import `Star-Citizen-Cockpit.mhdeck` in MasterHub from the Profiles page using Import. The package creates a separate profile; it does not overwrite your default profile. MasterHub's package importer intentionally removes Smart Profile rules because they belong to the importing PC.
+There are two profiles: **Star Citizen - Ship Controls** and **Star Citizen - Personal Controls**. The dial press toggles between them. Personal Controls is the on-foot/general in-game profile, not a desktop profile.
 
-## LCD key map (3 × 5)
+## Ship Controls key map
 
-| Row | Column 1 | Column 2 | Column 3 | Column 4 | Column 5 |
-|---|---|---|---|---|---|
-| 1 | MOBIGLAS — F1 | STARMAP — F2 | COMMS — F11 | CAMERA — F4 | LANDING — N |
-| 2 | VTOL — K | LIGHTS — L | DECOUPLE — C | NAV MODE — B | CHAFF — J |
-| 3 | DECOY — H | GIMBAL — G | POWER — U | ENGINES — I | SHIELDS — O |
+The 15 current LCD key assignments are a provisional draft: MOBIGLAS F1, STARMAP F2, COMMS F11, CAMERA F4, LANDING N, VTOL K, LIGHTS L, DECOUPLE C, NAV MODE B, CHAFF J, DECOY H, GIMBAL G, POWER U, ENGINES I, SHIELDS O. Verify these against the current in-game Keybindings menu; custom binds and game updates may differ.
 
-The 15 LCD keys use MasterHub's **ForGames** scan-code mode.
+## Personal Controls
 
-## After importing
+Fifteen on-foot/general-action key positions are labeled as placeholders but intentionally have no key actions configured yet. They must be mapped to the user's actual in-game bindings rather than guessed.
 
-1. Confirm the imported profile is active.
-2. Open MasterHub's Smart Profiles settings and add a rule for process `StarCitizen.exe` pointing to **Star Citizen - Cockpit**. Enable the rule if automatic switching is wanted.
-3. Verify the listed keys in Star Citizen's Options → Keybindings. If you have custom binds, edit the corresponding MasterHub key.
-4. Test each action while safely landed.
+## Other controls
 
-## Controls not assigned yet
+Both profiles leave all five faders and three knobs unassigned pending real game-input support. Both rollers are unused. The dial rotation is unassigned; pressing the dial changes profiles.
 
-The five faders, two rollers, and three knobs are deliberately left unassigned rather than guessed. Their best assignments depend on the audio endpoints and your preferred cockpit workflow. The dial displays a clock; its encoder is left unassigned.
+## Command Bridge and telemetry
 
-## Keybind source
+The pinned engine does not currently expose a Star Citizen telemetry feed or a live Command Bridge UI. Engineering and Tactical modes remain implementation targets. No ship data should be simulated or fabricated.
 
-The labels are based on published default-key references current around Alpha 4.10 / December 2026: F1 mobiGlas, F2 Starmap, F11 contacts, F4 camera, N landing, K VTOL, L lights, C decoupled mode, B master/quantum mode, J chaff, H decoy, G gimbal, U power, I engines, and O shields. References: [Star Citizen keybind guide](https://citizen-starter-guide.com/star-citizen-keybinds/) and [Star Citizen Wiki](https://starcitizen.tools/Star_Citizen_keyboard).
-
-**Your in-game bindings take priority.** If you changed any of these keys, edit the affected key before using it. Do not rely on the deck as the only way to operate flight-critical controls.
-
-## Hardware status
-
-This profile configures the 15 LCD keys and clock widget. Faders, rollers, and knobs are not yet mapped. The profile and controls have not been tested on the physical Creator Kit.
+**Keep tested keyboard/controller controls available for flight-critical actions until every deck mapping has been verified.**
