@@ -255,41 +255,51 @@
       "Index": 0,
       "TargetType": "None",
       "TargetProcessName": "",
-      "DisplayTarget": "⚪ Brak (Nieprzypisany)",
+      "DisplayTarget": "ENGINES POWER",
       "ColorHex": "#28A9D6",
-      "Brightness": 0
+      "Brightness": 0,
+      "GameStepUpHotkey": "F6",
+      "GameStepDownHotkey": "Left Alt+F6"
     },
     {
       "Index": 1,
       "TargetType": "None",
       "TargetProcessName": "",
-      "DisplayTarget": "⚪ Brak (Nieprzypisany)",
+      "DisplayTarget": "SHIELDS POWER",
       "ColorHex": "#B56BFF",
-      "Brightness": 0
+      "Brightness": 0,
+      "GameStepUpHotkey": "F7",
+      "GameStepDownHotkey": "Left Alt+F7"
     },
     {
       "Index": 2,
       "TargetType": "None",
       "TargetProcessName": "",
-      "DisplayTarget": "⚪ Brak (Nieprzypisany)",
+      "DisplayTarget": "WEAPONS POWER",
       "ColorHex": "#55C98A",
-      "Brightness": 0
+      "Brightness": 0,
+      "GameStepUpHotkey": "F5",
+      "GameStepDownHotkey": "Left Alt+F5"
     },
     {
       "Index": 3,
       "TargetType": "None",
       "TargetProcessName": "",
-      "DisplayTarget": "⚪ Brak (Nieprzypisany)",
+      "DisplayTarget": "⚪ Unassigned — custom bind required",
       "ColorHex": "#E5A84B",
-      "Brightness": 0
+      "Brightness": 0,
+      "GameStepUpHotkey": "",
+      "GameStepDownHotkey": ""
     },
     {
       "Index": 4,
       "TargetType": "None",
       "TargetProcessName": "",
-      "DisplayTarget": "⚪ Brak (Nieprzypisany)",
+      "DisplayTarget": "⚪ Unassigned — custom bind required",
       "ColorHex": "#000000",
-      "Brightness": 0
+      "Brightness": 0,
+      "GameStepUpHotkey": "",
+      "GameStepDownHotkey": ""
     }
   ],
   "Rollers": [
