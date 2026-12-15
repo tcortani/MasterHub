@@ -27,6 +27,22 @@ foreach ($file in $files) {
     Write-Host "Installed $file"
 }
 
+$settingsPath = Join-Path (Split-Path $destination -Parent) "settings.json"
+if (-not (Test-Path $settingsPath)) {
+    $firstRunSettings = @{
+        ActiveProfileId = "desktop"
+        AppSettings = @{
+            LanguageCode = "en"
+            AutoSwitchProfiles = $true
+        }
+    }
+    $json = $firstRunSettings | ConvertTo-Json -Depth 5
+    [System.IO.File]::WriteAllText($settingsPath, $json, [System.Text.UTF8Encoding]::new($false))
+    Write-Host "Created first-run settings: English interface and Desktop fallback."
+} else {
+    Write-Host "Existing settings.json preserved."
+}
+
 Write-Host ""
 Write-Host "Profiles installed. Open MasterHub and select 'Desktop' as the normal fallback profile. When Star Citizen becomes the foreground app, Smart Profiles switches to 'Star Citizen - Cockpit'."
 Write-Host "Press the dial/encoder to switch between them."
