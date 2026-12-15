@@ -1,14 +1,12 @@
-# Installing the Star Citizen profiles
+# Star Citizen profiles
 
-1. Install MasterHub.
-2. Extract the repository or profile bundle ZIP.
-3. Run `INSTALL-PROFILES.ps1` from the extracted folder:
-   `powershell -ExecutionPolicy Bypass -File .\INSTALL-PROFILES.ps1`
-4. Open MasterHub and select **Star Citizen - Ship Controls** or **Star Citizen - Personal Controls**.
-5. Press the dial to switch between the two profiles.
+The Windows installer installs both profiles automatically. The optional `MasterHub-StarCitizen-Profiles.zip` can update the profiles without reinstalling the application.
 
-The installer copies the two bundled JSON profiles into `%APPDATA%\MasterHub\profiles`. It backs up same-named profile files before replacing them and does not alter settings, credentials, or unrelated profiles.
+1. Extract the profile bundle.
+2. Run `INSTALL-PROFILES.ps1`.
+3. Open MasterHub and select **Star Citizen - Ship Controls** or **Star Citizen - Personal Controls**.
+4. Press the dial to switch profiles.
 
-Both profiles are exclusively for Star Citizen. Windows audio, media, brightness, and desktop actions have been removed. The five faders and three knobs are currently unassigned because the pinned engine does not yet support the required in-game analog/knob input path. Both rollers are intentionally unused.
+The script copies the two Star Citizen JSON profiles into `%APPDATA%\MasterHub\profiles`, backing up same-named files first. It does not alter unrelated profiles, credentials, or other settings.
 
-See [the Star Citizen layout and implementation status](../StarCitizen/PROFILE-LAYOUT.md) before relying on any mapping.
+Both profiles are exclusively for Star Citizen. The Command Bridge dial shows real telemetry and rotates through Flight, Tactical, Engineering, and Navigation. The five faders and three knobs remain unassigned until safe game-input support exists; both rollers are unused by design.
