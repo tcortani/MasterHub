@@ -27,7 +27,7 @@ $version = "0.1.4"
 $source = (Resolve-Path publish).Path
 $iss = "engine/installer/MasterHub.iss"
 $issText = Get-Content $iss -Raw
-$issText = $issText.Replace("Flags: nowait postinstall skipifsilent", "Flags: nowait skipifsilent")
+$issText = $issText.Replace('Filename: "{app}\MasterHub.Avalonia.exe"; Description: "Start MasterHub"; Flags: nowait postinstall skipifsilent', '; Launch deferred until after profile setup.')
 Set-Content -Path $iss -Value $issText -NoNewline -Encoding utf8
 & $iscc "/DAppVersion=$version" "/DSourceDir=$source" $iss
 if ($LASTEXITCODE -ne 0) { throw "Installer build failed." }
