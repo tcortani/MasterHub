@@ -1,0 +1,523 @@
+{
+  "SchemaVersion": 1,
+  "Id": "star-citizen-cockpit",
+  "Name": "Star Citizen - Cockpit",
+  "IsDefault": false,
+  "AutoMade": false,
+  "LedColorHex": "#28A9D6",
+  "BaseBrightness": 65,
+  "KeypadBrightness": 100,
+  "MasterBrightness": 100,
+  "Keys": [
+    {
+      "Index": 0,
+      "Action": "Hotkey",
+      "ActionParameter": "F1",
+      "CustomTitle": "MOBIGLAS",
+      "CustomSubtitle": "F1",
+      "BackgroundColorHex": "#173B5E",
+      "TextColorHex": "#FFFFFF",
+      "HotkeySendMode": "ForGames",
+      "HotkeyHoldMs": 50,
+      "PressMode": "OnPress",
+      "StateMode": "Static"
+    },
+    {
+      "Index": 1,
+      "Action": "Hotkey",
+      "ActionParameter": "F2",
+      "CustomTitle": "STARMAP",
+      "CustomSubtitle": "F2",
+      "BackgroundColorHex": "#173B5E",
+      "TextColorHex": "#FFFFFF",
+      "HotkeySendMode": "ForGames",
+      "HotkeyHoldMs": 50,
+      "PressMode": "OnPress",
+      "StateMode": "Static"
+    },
+    {
+      "Index": 2,
+      "Action": "Hotkey",
+      "ActionParameter": "F11",
+      "CustomTitle": "COMMS",
+      "CustomSubtitle": "F11",
+      "BackgroundColorHex": "#173B5E",
+      "TextColorHex": "#FFFFFF",
+      "HotkeySendMode": "ForGames",
+      "HotkeyHoldMs": 50,
+      "PressMode": "OnPress",
+      "StateMode": "Static"
+    },
+    {
+      "Index": 3,
+      "Action": "Hotkey",
+      "ActionParameter": "F4",
+      "CustomTitle": "CAMERA",
+      "CustomSubtitle": "F4",
+      "BackgroundColorHex": "#173B5E",
+      "TextColorHex": "#FFFFFF",
+      "HotkeySendMode": "ForGames",
+      "HotkeyHoldMs": 50,
+      "PressMode": "OnPress",
+      "StateMode": "Static"
+    },
+    {
+      "Index": 4,
+      "Action": "Hotkey",
+      "ActionParameter": "N",
+      "CustomTitle": "LANDING",
+      "CustomSubtitle": "N",
+      "BackgroundColorHex": "#245B55",
+      "TextColorHex": "#FFFFFF",
+      "HotkeySendMode": "ForGames",
+      "HotkeyHoldMs": 50,
+      "PressMode": "OnPress",
+      "StateMode": "Static"
+    },
+    {
+      "Index": 5,
+      "Action": "Hotkey",
+      "ActionParameter": "K",
+      "CustomTitle": "VTOL",
+      "CustomSubtitle": "K",
+      "BackgroundColorHex": "#245B55",
+      "TextColorHex": "#FFFFFF",
+      "HotkeySendMode": "ForGames",
+      "HotkeyHoldMs": 50,
+      "PressMode": "OnPress",
+      "StateMode": "Static"
+    },
+    {
+      "Index": 6,
+      "Action": "Hotkey",
+      "ActionParameter": "L",
+      "CustomTitle": "LIGHTS",
+      "CustomSubtitle": "L",
+      "BackgroundColorHex": "#245B55",
+      "TextColorHex": "#FFFFFF",
+      "HotkeySendMode": "ForGames",
+      "HotkeyHoldMs": 50,
+      "PressMode": "OnPress",
+      "StateMode": "Static"
+    },
+    {
+      "Index": 7,
+      "Action": "Hotkey",
+      "ActionParameter": "C",
+      "CustomTitle": "DECOUPLE",
+      "CustomSubtitle": "C",
+      "BackgroundColorHex": "#245B55",
+      "TextColorHex": "#FFFFFF",
+      "HotkeySendMode": "ForGames",
+      "HotkeyHoldMs": 50,
+      "PressMode": "OnPress",
+      "StateMode": "Static"
+    },
+    {
+      "Index": 8,
+      "Action": "Hotkey",
+      "ActionParameter": "B",
+      "CustomTitle": "NAV MODE",
+      "CustomSubtitle": "B",
+      "BackgroundColorHex": "#503D75",
+      "TextColorHex": "#FFFFFF",
+      "HotkeySendMode": "ForGames",
+      "HotkeyHoldMs": 50,
+      "PressMode": "OnPress",
+      "StateMode": "Static"
+    },
+    {
+      "Index": 9,
+      "Action": "Hotkey",
+      "ActionParameter": "J",
+      "CustomTitle": "CHAFF",
+      "CustomSubtitle": "J",
+      "BackgroundColorHex": "#6B4A28",
+      "TextColorHex": "#FFFFFF",
+      "HotkeySendMode": "ForGames",
+      "HotkeyHoldMs": 50,
+      "PressMode": "OnPress",
+      "StateMode": "Static"
+    },
+    {
+      "Index": 10,
+      "Action": "Hotkey",
+      "ActionParameter": "H",
+      "CustomTitle": "DECOY",
+      "CustomSubtitle": "H",
+      "BackgroundColorHex": "#6B4A28",
+      "TextColorHex": "#FFFFFF",
+      "HotkeySendMode": "ForGames",
+      "HotkeyHoldMs": 50,
+      "PressMode": "OnPress",
+      "StateMode": "Static"
+    },
+    {
+      "Index": 11,
+      "Action": "Hotkey",
+      "ActionParameter": "G",
+      "CustomTitle": "GIMBAL",
+      "CustomSubtitle": "G",
+      "BackgroundColorHex": "#6B4A28",
+      "TextColorHex": "#FFFFFF",
+      "HotkeySendMode": "ForGames",
+      "HotkeyHoldMs": 50,
+      "PressMode": "OnPress",
+      "StateMode": "Static"
+    },
+    {
+      "Index": 12,
+      "Action": "Hotkey",
+      "ActionParameter": "U",
+      "CustomTitle": "POWER",
+      "CustomSubtitle": "U",
+      "BackgroundColorHex": "#6B4A28",
+      "TextColorHex": "#FFFFFF",
+      "HotkeySendMode": "ForGames",
+      "HotkeyHoldMs": 50,
+      "PressMode": "OnPress",
+      "StateMode": "Static"
+    },
+    {
+      "Index": 13,
+      "Action": "Hotkey",
+      "ActionParameter": "I",
+      "CustomTitle": "ENGINES",
+      "CustomSubtitle": "I",
+      "BackgroundColorHex": "#6B4A28",
+      "TextColorHex": "#FFFFFF",
+      "HotkeySendMode": "ForGames",
+      "HotkeyHoldMs": 50,
+      "PressMode": "OnPress",
+      "StateMode": "Static"
+    },
+    {
+      "Index": 14,
+      "Action": "Hotkey",
+      "ActionParameter": "O",
+      "CustomTitle": "SHIELDS",
+      "CustomSubtitle": "O",
+      "BackgroundColorHex": "#6B4A28",
+      "TextColorHex": "#FFFFFF",
+      "HotkeySendMode": "ForGames",
+      "HotkeyHoldMs": 50,
+      "PressMode": "OnPress",
+      "StateMode": "Static"
+    }
+  ],
+  "Sliders": [
+    {
+      "Index": 0,
+      "TargetType": "None",
+      "TargetProcessName": "",
+      "DisplayTarget": "Unassigned",
+      "ColorHex": "#000000",
+      "Brightness": 0
+    },
+    {
+      "Index": 1,
+      "TargetType": "None",
+      "TargetProcessName": "",
+      "DisplayTarget": "Unassigned",
+      "ColorHex": "#000000",
+      "Brightness": 0
+    },
+    {
+      "Index": 2,
+      "TargetType": "None",
+      "TargetProcessName": "",
+      "DisplayTarget": "Unassigned",
+      "ColorHex": "#000000",
+      "Brightness": 0
+    },
+    {
+      "Index": 3,
+      "TargetType": "None",
+      "TargetProcessName": "",
+      "DisplayTarget": "Unassigned",
+      "ColorHex": "#000000",
+      "Brightness": 0
+    },
+    {
+      "Index": 4,
+      "TargetType": "None",
+      "TargetProcessName": "",
+      "DisplayTarget": "Unassigned",
+      "ColorHex": "#000000",
+      "Brightness": 0
+    }
+  ],
+  "Rollers": [
+    {
+      "Index": 0,
+      "Action": "None",
+      "ColorHex": "#000000",
+      "Brightness": 0
+    },
+    {
+      "Index": 1,
+      "Action": "None",
+      "ColorHex": "#000000",
+      "Brightness": 0
+    }
+  ],
+  "Knobs": [
+    {
+      "Index": 0,
+      "RotateAction": "None",
+      "PressAction": "None",
+      "LedMode": "Static",
+      "ColorHex": "#28A9D6",
+      "Brightness": 65,
+      "Speed": 50
+    },
+    {
+      "Index": 1,
+      "RotateAction": "None",
+      "PressAction": "None",
+      "LedMode": "Static",
+      "ColorHex": "#28A9D6",
+      "Brightness": 65,
+      "Speed": 50
+    },
+    {
+      "Index": 2,
+      "RotateAction": "None",
+      "PressAction": "None",
+      "LedMode": "Static",
+      "ColorHex": "#28A9D6",
+      "Brightness": 65,
+      "Speed": 50
+    }
+  ],
+  "Dial": {
+    "RotateAction": "None",
+    "PressAction": "None",
+    "Brightness": 80,
+    "ColorHex": "#28A9D6",
+    "DisplayWidget": "Clock"
+  },
+  "Pages": [
+    {
+      "PageIndex": 0,
+      "Name": "Flight",
+      "Keys": [
+        {
+          "Index": 0,
+          "Action": "Hotkey",
+          "ActionParameter": "F1",
+          "CustomTitle": "MOBIGLAS",
+          "CustomSubtitle": "F1",
+          "BackgroundColorHex": "#173B5E",
+          "TextColorHex": "#FFFFFF",
+          "HotkeySendMode": "ForGames",
+          "HotkeyHoldMs": 50,
+          "PressMode": "OnPress",
+          "StateMode": "Static"
+        },
+        {
+          "Index": 1,
+          "Action": "Hotkey",
+          "ActionParameter": "F2",
+          "CustomTitle": "STARMAP",
+          "CustomSubtitle": "F2",
+          "BackgroundColorHex": "#173B5E",
+          "TextColorHex": "#FFFFFF",
+          "HotkeySendMode": "ForGames",
+          "HotkeyHoldMs": 50,
+          "PressMode": "OnPress",
+          "StateMode": "Static"
+        },
+        {
+          "Index": 2,
+          "Action": "Hotkey",
+          "ActionParameter": "F11",
+          "CustomTitle": "COMMS",
+          "CustomSubtitle": "F11",
+          "BackgroundColorHex": "#173B5E",
+          "TextColorHex": "#FFFFFF",
+          "HotkeySendMode": "ForGames",
+          "HotkeyHoldMs": 50,
+          "PressMode": "OnPress",
+          "StateMode": "Static"
+        },
+        {
+          "Index": 3,
+          "Action": "Hotkey",
+          "ActionParameter": "F4",
+          "CustomTitle": "CAMERA",
+          "CustomSubtitle": "F4",
+          "BackgroundColorHex": "#173B5E",
+          "TextColorHex": "#FFFFFF",
+          "HotkeySendMode": "ForGames",
+          "HotkeyHoldMs": 50,
+          "PressMode": "OnPress",
+          "StateMode": "Static"
+        },
+        {
+          "Index": 4,
+          "Action": "Hotkey",
+          "ActionParameter": "N",
+          "CustomTitle": "LANDING",
+          "CustomSubtitle": "N",
+          "BackgroundColorHex": "#245B55",
+          "TextColorHex": "#FFFFFF",
+          "HotkeySendMode": "ForGames",
+          "HotkeyHoldMs": 50,
+          "PressMode": "OnPress",
+          "StateMode": "Static"
+        },
+        {
+          "Index": 5,
+          "Action": "Hotkey",
+          "ActionParameter": "K",
+          "CustomTitle": "VTOL",
+          "CustomSubtitle": "K",
+          "BackgroundColorHex": "#245B55",
+          "TextColorHex": "#FFFFFF",
+          "HotkeySendMode": "ForGames",
+          "HotkeyHoldMs": 50,
+          "PressMode": "OnPress",
+          "StateMode": "Static"
+        },
+        {
+          "Index": 6,
+          "Action": "Hotkey",
+          "ActionParameter": "L",
+          "CustomTitle": "LIGHTS",
+          "CustomSubtitle": "L",
+          "BackgroundColorHex": "#245B55",
+          "TextColorHex": "#FFFFFF",
+          "HotkeySendMode": "ForGames",
+          "HotkeyHoldMs": 50,
+          "PressMode": "OnPress",
+          "StateMode": "Static"
+        },
+        {
+          "Index": 7,
+          "Action": "Hotkey",
+          "ActionParameter": "C",
+          "CustomTitle": "DECOUPLE",
+          "CustomSubtitle": "C",
+          "BackgroundColorHex": "#245B55",
+          "TextColorHex": "#FFFFFF",
+          "HotkeySendMode": "ForGames",
+          "HotkeyHoldMs": 50,
+          "PressMode": "OnPress",
+          "StateMode": "Static"
+        },
+        {
+          "Index": 8,
+          "Action": "Hotkey",
+          "ActionParameter": "B",
+          "CustomTitle": "NAV MODE",
+          "CustomSubtitle": "B",
+          "BackgroundColorHex": "#503D75",
+          "TextColorHex": "#FFFFFF",
+          "HotkeySendMode": "ForGames",
+          "HotkeyHoldMs": 50,
+          "PressMode": "OnPress",
+          "StateMode": "Static"
+        },
+        {
+          "Index": 9,
+          "Action": "Hotkey",
+          "ActionParameter": "J",
+          "CustomTitle": "CHAFF",
+          "CustomSubtitle": "J",
+          "BackgroundColorHex": "#6B4A28",
+          "TextColorHex": "#FFFFFF",
+          "HotkeySendMode": "ForGames",
+          "HotkeyHoldMs": 50,
+          "PressMode": "OnPress",
+          "StateMode": "Static"
+        },
+        {
+          "Index": 10,
+          "Action": "Hotkey",
+          "ActionParameter": "H",
+          "CustomTitle": "DECOY",
+          "CustomSubtitle": "H",
+          "BackgroundColorHex": "#6B4A28",
+          "TextColorHex": "#FFFFFF",
+          "HotkeySendMode": "ForGames",
+          "HotkeyHoldMs": 50,
+          "PressMode": "OnPress",
+          "StateMode": "Static"
+        },
+        {
+          "Index": 11,
+          "Action": "Hotkey",
+          "ActionParameter": "G",
+          "CustomTitle": "GIMBAL",
+          "CustomSubtitle": "G",
+          "BackgroundColorHex": "#6B4A28",
+          "TextColorHex": "#FFFFFF",
+          "HotkeySendMode": "ForGames",
+          "HotkeyHoldMs": 50,
+          "PressMode": "OnPress",
+          "StateMode": "Static"
+        },
+        {
+          "Index": 12,
+          "Action": "Hotkey",
+          "ActionParameter": "U",
+          "CustomTitle": "POWER",
+          "CustomSubtitle": "U",
+          "BackgroundColorHex": "#6B4A28",
+          "TextColorHex": "#FFFFFF",
+          "HotkeySendMode": "ForGames",
+          "HotkeyHoldMs": 50,
+          "PressMode": "OnPress",
+          "StateMode": "Static"
+        },
+        {
+          "Index": 13,
+          "Action": "Hotkey",
+          "ActionParameter": "I",
+          "CustomTitle": "ENGINES",
+          "CustomSubtitle": "I",
+          "BackgroundColorHex": "#6B4A28",
+          "TextColorHex": "#FFFFFF",
+          "HotkeySendMode": "ForGames",
+          "HotkeyHoldMs": 50,
+          "PressMode": "OnPress",
+          "StateMode": "Static"
+        },
+        {
+          "Index": 14,
+          "Action": "Hotkey",
+          "ActionParameter": "O",
+          "CustomTitle": "SHIELDS",
+          "CustomSubtitle": "O",
+          "BackgroundColorHex": "#6B4A28",
+          "TextColorHex": "#FFFFFF",
+          "HotkeySendMode": "ForGames",
+          "HotkeyHoldMs": 50,
+          "PressMode": "OnPress",
+          "StateMode": "Static"
+        }
+      ],
+      "WallpaperMode": "PerKey"
+    }
+  ],
+  "Folders": [],
+  "SmartRules": [
+    {
+      "Id": "starcitizen-autoprofile",
+      "ProfileId": "star-citizen-cockpit",
+      "ProcessName": "StarCitizen.exe",
+      "IsEnabled": true
+    }
+  ],
+  "ObsHost": "localhost",
+  "ObsPort": 4455,
+  "ObsAutoConnect": false,
+  "StreamlabsHost": "127.0.0.1",
+  "StreamlabsPort": 59650,
+  "StreamlabsAutoConnect": false,
+  "DiscordClientId": "207646673902501888",
+  "DiscordAutoConnect": false,
+  "TwitchAutoConnect": false,
+  "YouTubeAutoPoll": false
+}
