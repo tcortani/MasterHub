@@ -8,7 +8,7 @@ The 15 current LCD key assignments are a provisional draft: MOBIGLAS F1, STARMAP
 
 ## Personal Controls
 
-Fifteen on-foot/general-action key positions are labeled as placeholders but intentionally have no key actions configured yet. They must be mapped to the user's actual in-game bindings rather than guessed.
+The 15 keys are labeled for on-foot/general in-game actions. Their actions remain unassigned until the user's preferred Star Citizen keybindings are confirmed; labels do not imply an active binding.
 
 ## Other controls
 
