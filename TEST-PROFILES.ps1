@@ -17,6 +17,9 @@ foreach ($item in $profiles) {
     if ($p.Dial.PressAction -ne "GoToProfile" -or $p.Dial.PressActionParameter -ne $item.Other) {
         throw "$($item.Name) dial must switch to $($item.Other)."
     }
+    if ($p.Dial.RotateAction -eq "Modes") {
+        throw "$($item.Name) dial cannot use Modes while its press is assigned to profile switching."
+    }
     if ($item.Id -eq "star-citizen-cockpit") {
         if (-not (@($p.SmartRules | Where-Object { $_.ProcessName -eq "StarCitizen.exe" -and $_.ProfileId -eq $item.Id -and $_.IsEnabled }).Count -gt 0)) {
             throw "Star Citizen profile must auto-activate for StarCitizen.exe."
