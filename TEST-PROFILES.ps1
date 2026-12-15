@@ -36,6 +36,11 @@ foreach ($item in $profiles) {
         throw "$($item.Name) dial must switch to $($item.Other)."
     }
     if ($p.Dial.RotateAction -ne "None") { throw "$($item.Name) dial rotation must remain unassigned." }
+    if ($p.Dial.DisplayWidget -ne "CommandBridge") { throw "$($item.Name) must enable the Command Bridge dial display." }
+    if ($item.Id -eq "personal-controls") {
+        if (@($p.Keys | Where-Object { $_.Action -ne "Hotkey" -or [string]::IsNullOrWhiteSpace($_.ActionParameter) }).Count -gt 0) { throw "Personal Controls must have 15 assigned Star Citizen hotkeys." }
+        if (@($p.Pages[0].Keys | Where-Object { $_.Action -ne "Hotkey" -or [string]::IsNullOrWhiteSpace($_.ActionParameter) }).Count -gt 0) { throw "Personal Controls page 1 must have 15 assigned Star Citizen hotkeys." }
+    }
     if (@($p.Sliders | Where-Object { $_.TargetType -ne "None" }).Count -gt 0) { throw "$($item.Name) faders must not control Windows audio." }
     if (@($p.Rollers | Where-Object { $_.Action -ne "None" }).Count -gt 0) { throw "$($item.Name) rollers must remain unused." }
     if (@($p.Knobs | Where-Object { $_.RotateAction -ne "None" -or $_.PressAction -ne "None" }).Count -gt 0) { throw "$($item.Name) knobs must remain unassigned until game input support exists." }
