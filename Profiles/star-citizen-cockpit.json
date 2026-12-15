@@ -597,15 +597,7 @@
     }
   ],
   "Folders": [],
-  "SmartRules": [
-    {
-      "Id": "star-citizen-foreground",
-      "ProfileId": "star-citizen-cockpit",
-      "ProcessName": "StarCitizen.exe",
-      "WindowTitle": null,
-      "IsEnabled": true
-    }
-  ],
+  "SmartRules": [],
   "ObsHost": "localhost",
   "ObsPort": 4455,
   "ObsAutoConnect": false,
