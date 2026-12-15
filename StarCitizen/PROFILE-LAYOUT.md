@@ -53,7 +53,7 @@ These are Windows audio controls, not ship power, shield, or engine-throttle con
 - Rotation cycles between master volume, device brightness, and foreground-application volume.
 - Press toggles master mute.
 
-The current dial mapping is **action-mode cycling**, not profile switching. Automatic Star Citizen profile activation and encoder-driven profile switching still require implementation/configuration and verification. The profile-switch control must not be described as finished until a second profile and a confirmed profile-navigation action are present.
+The dial press is configured to switch to the companion **Desktop** profile (`desktop`). Press it again in the Desktop profile to return to **Star Citizen - Cockpit** (`star-citizen-cockpit`). This is a two-profile toggle using the engine's `GoToProfile` action. The profile files must both be installed in `%APPDATA%\\MasterHub\\profiles` using `INSTALL-PROFILES.ps1`. Automatic process-based activation when Star Citizen launches is separate and still needs configuration/verification.
 
 ## Pre-flight validation
 
