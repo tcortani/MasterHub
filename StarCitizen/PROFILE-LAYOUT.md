@@ -31,7 +31,7 @@ The current labels and key assignments are a draft inherited from the earlier co
 
 ## Personal Controls — 15 LCD keys
 
-The 15 positions are reserved for on-foot and general in-game actions. They are deliberately unassigned until the user's preferred Star Citizen keybindings are confirmed. Labels are layout placeholders, not claims about active bindings.
+The 15 positions are labeled for on-foot and general in-game actions. Their actions are deliberately unassigned until the user's preferred Star Citizen keybindings are confirmed. Labels are organizational placeholders, not claims about active bindings.
 
 ## Five faders
 
