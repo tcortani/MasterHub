@@ -1,5 +1,15 @@
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
+$deckSource = Get-Content (Join-Path $root "engine/src/MasterHub.Core/Actions/DeckActionType.cs") -Raw
+$audioSource = Get-Content (Join-Path $root "engine/src/MasterHub.Core/Audio/AudioSessionItem.cs") -Raw
+$deckBody = [regex]::Match($deckSource, 'public enum DeckActionType\s*\{(?<body>[\s\S]*?)\n\}').Groups["body"].Value
+$rollerBody = [regex]::Match($deckSource, 'public enum RollerActionType\s*\{(?<body>[\s\S]*?)\n\}').Groups["body"].Value
+$audioBody = [regex]::Match($audioSource, 'enum AudioTargetType\s*\{(?<body>[\s\S]*?)\n\}').Groups["body"].Value
+if (-not $deckBody -or -not $rollerBody -or -not $audioBody) { throw "Could not read engine action enums." }
+$deckNames = @([regex]::Matches($deckBody, '(?m)^\s*([A-Za-z][A-Za-z0-9_]*)\s*(?:=\s*\d+)?\s*,?') | ForEach-Object { $_.Groups[1].Value })
+$rollerNames = @([regex]::Matches($rollerBody, '(?m)^\s*([A-Za-z][A-Za-z0-9_]*)\s*(?:=\s*\d+)?\s*,?') | ForEach-Object { $_.Groups[1].Value })
+$audioNames = @([regex]::Matches($audioBody, '(?m)^\s*([A-Za-z][A-Za-z0-9_]*)\s*(?:=\s*\d+)?\s*,?') | ForEach-Object { $_.Groups[1].Value })
+
 $profiles = @(
     @{ Path = Join-Path $root "Profiles/star-citizen-cockpit.json"; Id = "star-citizen-cockpit"; Name = "Star Citizen - Cockpit"; Other = "desktop" },
     @{ Path = Join-Path $root "Profiles/desktop.json"; Id = "desktop"; Name = "Desktop"; Other = "star-citizen-cockpit" }
@@ -14,6 +24,14 @@ foreach ($item in $profiles) {
     if (@($p.Sliders).Count -ne 5) { throw "$($item.Name) must contain 5 faders." }
     if (@($p.Rollers).Count -ne 2) { throw "$($item.Name) must contain 2 rollers." }
     if (@($p.Knobs).Count -ne 3) { throw "$($item.Name) must contain 3 knobs." }
+    $invalidDeckActions = @($p.Keys | Where-Object { $_.Action -notin $deckNames })
+    $invalidDeckActions += @($p.Knobs | Where-Object { $_.PressAction -notin $deckNames })
+    if ($p.Dial.PressAction -notin $deckNames) { throw "$($item.Name) has an invalid dial press action." }
+    if ($invalidDeckActions.Count -gt 0) { throw "$($item.Name) contains an unknown key/knob action." }
+    if (@($p.Rollers | Where-Object { $_.Action -notin $rollerNames }).Count -gt 0) { throw "$($item.Name) contains an unknown roller action." }
+    if (@($p.Knobs | Where-Object { $_.RotateAction -notin $rollerNames }).Count -gt 0) { throw "$($item.Name) contains an unknown knob rotation action." }
+    if ($p.Dial.RotateAction -notin $rollerNames) { throw "$($item.Name) contains an unknown dial rotation action." }
+    if (@($p.Sliders | Where-Object { $_.TargetType -notin $audioNames }).Count -gt 0) { throw "$($item.Name) contains an unknown fader target type." }
     if ($p.Dial.PressAction -ne "GoToProfile" -or $p.Dial.PressActionParameter -ne $item.Other) {
         throw "$($item.Name) dial must switch to $($item.Other)."
     }
