@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
   "Id": "star-citizen-cockpit",
-  "Name": "Star Citizen - Cockpit",
+  "Name": "Star Citizen - Ship Controls",
   "IsDefault": false,
   "AutoMade": false,
   "LedColorHex": "#28A9D6",
@@ -253,41 +253,41 @@
   "Sliders": [
     {
       "Index": 0,
-      "TargetType": "MasterPlayback",
+      "TargetType": "None",
       "TargetProcessName": "",
-      "DisplayTarget": "Master audio output",
+      "DisplayTarget": "Reserved for future in-game analog support",
       "ColorHex": "#28A9D6",
-      "Brightness": 80
+      "Brightness": 0
     },
     {
       "Index": 1,
-      "TargetType": "MasterRecording",
+      "TargetType": "None",
       "TargetProcessName": "",
-      "DisplayTarget": "Microphone level",
+      "DisplayTarget": "Reserved for future in-game analog support",
       "ColorHex": "#B56BFF",
-      "Brightness": 80
+      "Brightness": 0
     },
     {
       "Index": 2,
-      "TargetType": "ForegroundApp",
+      "TargetType": "None",
       "TargetProcessName": "",
-      "DisplayTarget": "Foreground application audio",
+      "DisplayTarget": "Reserved for future in-game analog support",
       "ColorHex": "#55C98A",
-      "Brightness": 70
+      "Brightness": 0
     },
     {
       "Index": 3,
-      "TargetType": "EverythingElse",
+      "TargetType": "None",
       "TargetProcessName": "",
-      "DisplayTarget": "Other applications audio",
+      "DisplayTarget": "Reserved for future in-game analog support",
       "ColorHex": "#E5A84B",
-      "Brightness": 65
+      "Brightness": 0
     },
     {
       "Index": 4,
       "TargetType": "None",
       "TargetProcessName": "",
-      "DisplayTarget": "Unassigned",
+      "DisplayTarget": "Reserved for future in-game analog support",
       "ColorHex": "#000000",
       "Brightness": 0
     }
@@ -295,57 +295,57 @@
   "Rollers": [
     {
       "Index": 0,
-      "Action": "MasterVolume",
+      "Action": "None",
       "ColorHex": "#28A9D6",
-      "Brightness": 80
+      "Brightness": 0
     },
     {
       "Index": 1,
-      "Action": "DeckBrightness",
+      "Action": "None",
       "ColorHex": "#E5A84B",
-      "Brightness": 70
+      "Brightness": 0
     }
   ],
   "Knobs": [
     {
       "Index": 0,
-      "RotateAction": "MasterVolume",
-      "PressAction": "MasterMute",
+      "RotateAction": "None",
+      "PressAction": "None",
       "PressActionParameter": "",
       "LedMode": "Static",
       "ColorHex": "#28A9D6",
-      "Brightness": 80,
+      "Brightness": 0,
       "Speed": 50
     },
     {
       "Index": 1,
-      "RotateAction": "ForegroundAppVolume",
+      "RotateAction": "None",
       "PressAction": "None",
       "PressActionParameter": "",
       "LedMode": "Static",
       "ColorHex": "#55C98A",
-      "Brightness": 70,
+      "Brightness": 0,
       "Speed": 50
     },
     {
       "Index": 2,
-      "RotateAction": "DeckBrightness",
+      "RotateAction": "None",
       "PressAction": "None",
       "PressActionParameter": "",
       "LedMode": "Static",
       "ColorHex": "#E5A84B",
-      "Brightness": 70,
+      "Brightness": 0,
       "Speed": 50
     }
   ],
   "Dial": {
-    "RotateAction": "MasterVolume",
+    "RotateAction": "None",
     "RotateModes": "",
     "PressAction": "GoToProfile",
-    "PressActionParameter": "desktop",
+    "PressActionParameter": "personal-controls",
     "Brightness": 80,
     "ColorHex": "#28A9D6",
-    "DisplayWidget": "Clock"
+    "DisplayWidget": "Image"
   },
   "Pages": [
     {
@@ -597,15 +597,7 @@
     }
   ],
   "Folders": [],
-  "SmartRules": [
-    {
-      "Id": "star-citizen-foreground",
-      "ProfileId": "star-citizen-cockpit",
-      "ProcessName": "StarCitizen.exe",
-      "WindowTitle": null,
-      "IsEnabled": true
-    }
-  ],
+  "SmartRules": [],
   "ObsHost": "localhost",
   "ObsPort": 4455,
   "ObsAutoConnect": false,
