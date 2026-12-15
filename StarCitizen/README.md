@@ -8,7 +8,7 @@ The 15 current LCD key assignments are a provisional draft: MOBIGLAS F1, STARMAP
 
 ## Personal Controls
 
-The 15 keys use published Alpha 4.10 default on-foot bindings: INTERACT F, INVENTORY I, MOBIGLAS F1, STARMAP F2, COMMS F11, CHAT F12, PRIMARY 2, SIDEARM 3, GADGET 4, GRENADE G, RELOAD R, FLASHLIGHT T, JUMP Space, CROUCH C, PRONE X. Verify them in Options → Keybindings if you use custom binds or a later patch.
+The 15 keys use published Alpha 4.10 default on-foot bindings: INTERACT F, INVENTORY I, MOBIGLAS F1, STARMAP F2, COMMS F11, CHAT F12, SIDEARM 1, PRIMARY 2, SECONDARY 3, GADGET 4, GRENADE G, RELOAD R, FLASHLIGHT T, JUMP Space, CROUCH C. Verify them in Options → Keybindings if you use custom binds or a later patch.
 
 ## Other controls
 
