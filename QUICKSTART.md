@@ -20,7 +20,7 @@ Launch MasterHub and choose **Star Citizen - Ship Controls** or **Star Citizen -
 
 Connect the base station and modules. Confirm MasterHub detects each connected module. Check the 15 LCD keys and dial profile switching before relying on them.
 
-The five faders, three knobs, and two rollers are intentionally unassigned in this revision. The current engine does not yet provide the required game analog-input path; the rollers are unused by design.
+The five faders and three knobs are intentionally unassigned in this revision. The two rollers are unused by design. The current engine does not yet provide the required game analog-input path; the rollers are unused by design.
 
 ## 5. First in-game checks
 
