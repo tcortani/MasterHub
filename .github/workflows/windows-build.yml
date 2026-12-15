@@ -80,7 +80,7 @@ jobs:
       - name: Package Star Citizen profile bundle
         shell: pwsh
         run: |
-          Compress-Archive -Path Profiles/desktop.json,Profiles/star-citizen-cockpit.json,INSTALL-PROFILES.ps1,Profiles/README.md,StarCitizen/PROFILE-LAYOUT.md -DestinationPath MasterHub-StarCitizen-Profiles.zip -CompressionLevel Optimal -Force
+          Compress-Archive -Path Profiles/desktop.json,Profiles/star-citizen-cockpit.json,INSTALL-PROFILES.ps1,Profiles/README.md,StarCitizen/PROFILE-LAYOUT.md,QUICKSTART.md -DestinationPath MasterHub-StarCitizen-Profiles.zip -CompressionLevel Optimal -Force
 
       - name: Upload Windows installer and portable build
         uses: actions/upload-artifact@v4
