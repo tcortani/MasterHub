@@ -28,12 +28,17 @@ jobs:
       - name: Run upstream test suite
         shell: pwsh
         run: |
-          $testScript = "engine/.github/scripts/run-tests.ps1"
-          if (Test-Path $testScript) {
-            & $testScript
-            if ($LASTEXITCODE -ne 0) { throw "Test suite failed." }
-          } else {
-            Write-Host "No upstream test runner is present at the pinned revision; build completed."
+          $testScript = ".github/scripts/run-tests.ps1"
+          Push-Location engine
+          try {
+            if (Test-Path $testScript) {
+              & $testScript
+              if ($LASTEXITCODE -ne 0) { throw "Test suite failed." }
+            } else {
+              Write-Host "No upstream test runner is present at the pinned revision; build completed."
+            }
+          } finally {
+            Pop-Location
           }
 
       - name: Publish portable Windows x64 programs
