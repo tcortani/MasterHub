@@ -1,31 +1,42 @@
 # MasterHub quick start
 
-## 1. Get the Windows application
+## 1. Download the one-click installer
 
-Open the repository's **Actions** tab and select the latest successful **Windows build and installer** run. Download the `MasterHub-Windows-x64` artifact and extract it. It contains the Windows installer, portable build, and Star Citizen profile bundle.
+Open the repository's **Actions** tab and select the latest successful **Windows build and installer** run. Download and extract the `MasterHub-Windows-x64` artifact. Run `MasterHub-Setup-*.exe`.
 
-The application is published self-contained for Windows x64; a separate .NET runtime installation should not be required.
+The installer installs MasterHub and both Star Citizen profiles in one pass. It backs up existing copies of the two profile files before replacing them, preserves the rest of your settings, then offers to launch MasterHub. No separate profile-install step is needed.
 
-## 2. Install the app
+The app is self-contained for Windows x64; a separate .NET runtime installation should not be required.
 
-Run the Windows installer. Do not launch MasterHub until the profiles are installed.
+## 2. Select your profile
 
-## 3. Install the two Star Citizen profiles
+Choose **Star Citizen - Ship Controls** or **Star Citizen - Personal Controls**. Press the dial to switch between them. Personal Controls means on-foot/general Star Citizen actions, not Windows desktop functions.
 
-Extract `MasterHub-StarCitizen-Profiles.zip`. Run `INSTALL-PROFILES.ps1` from that extracted folder. It copies the profiles to `%APPDATA%\MasterHub\profiles` and backs up any same-named profiles first.
+## 3. Connect the Creator Kit
 
-Launch MasterHub and choose **Star Citizen - Ship Controls** or **Star Citizen - Personal Controls**. Press the dial to switch between them. Both profiles are in-game profiles; Personal Controls means on-foot/general Star Citizen actions, not Windows desktop functions.
+Connect the base station and modules. Confirm MasterHub detects the 15 LCD keys and dial. Check that the dial press switches profiles.
 
-## 4. Connect and verify the Creator Kit
+The dial display is the **Command Bridge**. Rotate it to cycle Flight, Tactical, Engineering, and Navigation. It displays real telemetry only; if the game's local API is unavailable, it shows **NO TELEMETRY**.
 
-Connect the base station and modules. Confirm MasterHub detects each connected module. Check the 15 LCD keys and dial profile switching before relying on them.
+## 4. Enable Star Citizen telemetry
 
-The five faders and three knobs are intentionally unassigned in this revision. The two rollers are unused by design. The current engine does not yet provide the required game analog-input path; the rollers are unused by design.
+For Star Citizen **4.10.3 LIVE**, close the game and RSI Launcher completely, including the system-tray icon. Open PowerShell and run:
 
-## 5. First in-game checks
+```powershell
+setx GRPC_CLIENT_SERVER_ENABLED true
+```
 
-- Compare every configured ship key with the current Star Citizen keybindings.
-- Personal Controls keys are placeholders and remain unassigned until the preferred on-foot bindings are established.
-- Confirm the dial toggles profiles in both directions.
+Restart the RSI Launcher and game, then spawn your character. The game's local telemetry service should become available to MasterHub. This integration is read-only.
 
-**Do not use unverified mappings for flight-critical operations.**
+The current **5.0 PTU** builds may not start the local telemetry service at all. If the dial reports NO TELEMETRY on those builds, that is a game-side limitation, not a missing MasterHub setting. The local API is unofficial and can change between patches.
+
+## 5. Verify controls before relying on them
+
+- Ship Controls contains a provisional cockpit mapping. Compare it with your current in-game Keybindings.
+- Personal Controls uses published Alpha 4.10 default on-foot bindings. Verify them if you have custom bindings or a later patch.
+- The five faders and three knobs remain unassigned because the current game interface does not expose a safe analog-control path. The two rollers are unused by design.
+- Keep your normal keyboard/controller controls available until every key has been checked in game.
+
+## Optional profile-only install
+
+The separate `MasterHub-StarCitizen-Profiles.zip` is included for updating profiles without reinstalling the application. Extract it and run `INSTALL-PROFILES.ps1`.
