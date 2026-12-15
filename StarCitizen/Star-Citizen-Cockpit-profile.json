@@ -296,8 +296,8 @@
   "Dial": {
     "RotateAction": "Modes",
     "RotateModes": "MasterVolume,DeckBrightness,ForegroundAppVolume",
-    "PressAction": "MasterMute",
-    "PressActionParameter": "",
+    "PressAction": "GoToProfile",
+    "PressActionParameter": "desktop",
     "Brightness": 80,
     "ColorHex": "#28A9D6",
     "DisplayWidget": "Clock"
