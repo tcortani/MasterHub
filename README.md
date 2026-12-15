@@ -1,51 +1,39 @@
-# MasterHub — Star Citizen control-deck setup
+# MasterHub — independent Windows control deck
 
-This repository assembles a Windows control-deck setup for the Cooler Master MasterHUB Creator Kit.
+A Windows x64 application for the Cooler Master MasterHUB Creator Kit, based on the independent open-source MasterHub hardware engine.
 
-## Hardware engine
+## Included in this repository
 
-The independent hardware engine is included as a pinned Git submodule at `engine/`:
+- Windows desktop app and CLI build pipeline.
+- Self-contained Windows x64 installer and portable build.
+- Star Citizen cockpit profile with 15 LCD-key glyphs and a companion Desktop profile.
+- Five faders, two rollers, three knobs, and dial/encoder assignments.
+- Encoder press toggles between the Star Citizen and Desktop profiles.
+- Smart Profile rule for the foreground `StarCitizen.exe` process.
+- Safe profile installer that backs up matching existing profile files without changing user settings.
 
-- Upstream: https://github.com/Dreyark/MasterHub
-- License: MIT (upstream license and notice are retained in the submodule).
-- Pinned upstream revision: `72f42a9e5ae5a9f725700ae3804e1c632ed6ab3c`.
+## Quick start
 
-The engine communicates with the MasterHUB over USB HID and does not require Cooler Master's control software. It documents support for the 15-key LCD deck, five faders, two rollers, three knobs, base station, and dial display.
+Read [QUICKSTART.md](QUICKSTART.md). The latest successful Windows build is available under the repository's **Actions** tab as the `MasterHub-Windows-x64` artifact. It includes the Windows installer, portable ZIP, and Star Citizen profile bundle.
 
-## Windows application
+## Build
 
-The upstream project publishes Windows x64 installer and portable builds:
+- Automated: [Windows build and installer workflow](.github/workflows/windows-build.yml).
+- Local: run `BUILD-RELEASE-WINDOWS.ps1` from the repository root on Windows with .NET 10 SDK and Inno Setup 6 installed.
+- Profile validation: run `TEST-PROFILES.ps1`.
 
-https://github.com/Dreyark/MasterHub/releases
+See [BUILD-AND-TEST.md](BUILD-AND-TEST.md) for details.
 
-The upstream release available when this repository was assembled is **0.1.4 (pre-release)**. This repository does not contain a custom-built or signed executable. Review the upstream release notes and license before installing.
+## Profile setup
 
-## Star Citizen profile
+Run `INSTALL-PROFILES.ps1` from the extracted profile bundle. It installs profiles into `%APPDATA%\MasterHub\profiles` and backs up same-named files first. See [Profiles/README.md](Profiles/README.md) and [Star Citizen layout](StarCitizen/PROFILE-LAYOUT.md).
 
-The importable profile package is in [StarCitizen/Star-Citizen-Cockpit.mhdeck](StarCitizen/Star-Citizen-Cockpit.mhdeck). The matching editable JSON and instructions are in [StarCitizen/](StarCitizen/).
+## Important testing limits
 
-It configures 15 LCD keys with published default Star Citizen keyboard actions, plus a clock on the dial display. The faders, rollers, and knobs are intentionally left unassigned rather than guessing how the user wants them mapped. The profile package importer clears Smart Profile rules; the instructions explain how to add a local `StarCitizen.exe` auto-switch rule after importing.
-
-**Important:** the default keys can differ if the user has customized Star Citizen bindings. Verify every key in-game before relying on it, and test while safely landed. The profile has not been tested on the user's physical Creator Kit.
-
-## Build from source
-
-Requirements: Windows x64 and the .NET 10 SDK.
-
-1. Clone this repository with submodules:
-   `git clone --recurse-submodules https://github.com/tcortani/MasterHub.git`
-2. Open `engine/MasterHub.slnx` in Visual Studio, or run:
-   `dotnet build engine/MasterHub.slnx -c Release`
-3. The desktop application project is `engine/src/MasterHub.Avalonia`.
-
-## Status
-
-- [x] GitHub write access verified.
-- [x] Hardware-engine source pinned as a submodule.
-- [x] Windows build path documented.
-- [x] Star Citizen 15-key profile package created and added.
-- [ ] Fader, roller, and knob assignments tailored and tested.
-- [ ] Device-specific behavior tested on the actual Creator Kit.
-- [ ] Custom installer and signed release produced.
+The source build and profile structure can be validated in CI. Actual LCD rendering, module hot-plug, fader/knob/roller behavior, audio routing, process auto-switching, and Star Citizen keybinds still require the physical Creator Kit and the target Windows PC. Verify every flight action while safely landed before relying on it.
 
 No firmware flashing, factory reset, or calibration writes are part of this project.
+
+## Upstream attribution
+
+The hardware engine is pinned as a Git submodule from [Dreyark/MasterHub](https://github.com/Dreyark/MasterHub). Its MIT license and attribution notice are retained in the submodule. This repository's Star Citizen profiles and packaging scripts are maintained separately.
