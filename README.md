@@ -39,4 +39,4 @@ No firmware flashing, factory reset, or calibration writes are part of this proj
 
 ## Upstream attribution
 
-The hardware engine is pinned as a Git submodule from [Dreyark/MasterHub](https://github.com/Dreyark/MasterHub). Its MIT license and attribution notice are retained in the submodule.
+The hardware engine is maintained in the [tcortani/tcortani. fork](https://github.com/tcortani/tcortani.), based on [Dreyark/MasterHub](https://github.com/Dreyark/MasterHub). The upstream MIT license and attribution notice are retained in the fork.
