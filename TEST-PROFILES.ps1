@@ -11,8 +11,8 @@ $rollerNames = @([regex]::Matches($rollerBody, '(?m)^\s*([A-Za-z][A-Za-z0-9_]*)\
 $audioNames = @([regex]::Matches($audioBody, '(?m)^\s*([A-Za-z][A-Za-z0-9_]*)\s*(?:=\s*\d+)?\s*,?') | ForEach-Object { $_.Groups[1].Value })
 
 $profiles = @(
-    @{ Path = Join-Path $root "Profiles/star-citizen-cockpit.json"; Id = "star-citizen-cockpit"; Name = "Star Citizen - Cockpit"; Other = "desktop" },
-    @{ Path = Join-Path $root "Profiles/desktop.json"; Id = "desktop"; Name = "Desktop"; Other = "star-citizen-cockpit" }
+    @{ Path = Join-Path $root "Profiles/star-citizen-cockpit.json"; Id = "star-citizen-cockpit"; Name = "Star Citizen - Ship Controls"; Other = "personal-controls" },
+    @{ Path = Join-Path $root "Profiles/desktop.json"; Id = "personal-controls"; Name = "Star Citizen - Personal Controls"; Other = "star-citizen-cockpit" }
 )
 foreach ($item in $profiles) {
     if (-not (Test-Path $item.Path)) { throw "Missing profile: $($item.Path)" }
@@ -35,9 +35,10 @@ foreach ($item in $profiles) {
     if ($p.Dial.PressAction -ne "GoToProfile" -or $p.Dial.PressActionParameter -ne $item.Other) {
         throw "$($item.Name) dial must switch to $($item.Other)."
     }
-    if ($p.Dial.RotateAction -eq "Modes") {
-        throw "$($item.Name) dial cannot use Modes while its press is assigned to profile switching."
-    }
+    if ($p.Dial.RotateAction -ne "None") { throw "$($item.Name) dial rotation must remain unassigned." }
+    if (@($p.Sliders | Where-Object { $_.TargetType -ne "None" }).Count -gt 0) { throw "$($item.Name) faders must not control Windows audio." }
+    if (@($p.Rollers | Where-Object { $_.Action -ne "None" }).Count -gt 0) { throw "$($item.Name) rollers must remain unused." }
+    if (@($p.Knobs | Where-Object { $_.RotateAction -ne "None" -or $_.PressAction -ne "None" }).Count -gt 0) { throw "$($item.Name) knobs must remain unassigned until game input support exists." }
     if ($item.Id -eq "star-citizen-cockpit") {
         if (-not (@($p.SmartRules | Where-Object { $_.ProcessName -eq "StarCitizen.exe" -and $_.ProfileId -eq $item.Id -and $_.IsEnabled }).Count -gt 0)) {
             throw "Star Citizen profile must auto-activate for StarCitizen.exe."
@@ -47,5 +48,5 @@ foreach ($item in $profiles) {
     if (($indices -join ",") -ne "0,1,2,3,4,5,6,7,8,9,10,11,12,13,14") {
         throw "$($item.Name) key indices are not a complete 0-14 set."
     }
-    Write-Host "PASS: $($item.Name) — 15 keys, 5 faders, 2 rollers, 3 knobs, dial profile toggle."
+    Write-Host "PASS: $($item.Name) — 15 keys, game-only profile, no desktop controls, rollers unused, dial profile toggle."
 }
