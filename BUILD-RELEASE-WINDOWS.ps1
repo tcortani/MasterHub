@@ -20,15 +20,14 @@ foreach ($name in $required) {
 }
 Get-ChildItem publish -Recurse | Where-Object { -not $_.PSIsContainer -and $_.Name -notin $required } | Remove-Item -Force
 Get-ChildItem publish -Directory | Remove-Item -Recurse -Force
+New-Item -ItemType Directory -Path publish/profiles -Force | Out-Null
+Copy-Item Profiles/star-citizen-cockpit.json,Profiles/personal-controls.json -Destination publish/profiles
 
 $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
 if (-not (Test-Path $iscc)) { throw "Install Inno Setup 6 before building the installer." }
 $version = "0.1.4"
 $source = (Resolve-Path publish).Path
 $iss = "engine/installer/MasterHub.iss"
-$issText = Get-Content $iss -Raw
-$issText = $issText.Replace('Filename: "{app}\MasterHub.Avalonia.exe"; Description: "Start MasterHub"; Flags: nowait postinstall skipifsilent', '; Launch deferred until after profile setup.')
-Set-Content -Path $iss -Value $issText -NoNewline -Encoding utf8
 & $iscc "/DAppVersion=$version" "/DSourceDir=$source" $iss
 if ($LASTEXITCODE -ne 0) { throw "Installer build failed." }
 Compress-Archive -Path publish/MasterHub.Avalonia.exe,publish/masterhub-cli.exe -DestinationPath MasterHub-Windows-x64-Portable.zip -CompressionLevel Optimal -Force
