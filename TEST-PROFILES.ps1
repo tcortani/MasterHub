@@ -12,7 +12,7 @@ $audioNames = @([regex]::Matches($audioBody, '(?m)^\s*([A-Za-z][A-Za-z0-9_]*)\s*
 
 $profiles = @(
     @{ Path = Join-Path $root "Profiles/star-citizen-cockpit.json"; Id = "star-citizen-cockpit"; Name = "Star Citizen - Ship Controls"; Other = "personal-controls" },
-    @{ Path = Join-Path $root "Profiles/desktop.json"; Id = "personal-controls"; Name = "Star Citizen - Personal Controls"; Other = "star-citizen-cockpit" }
+    @{ Path = Join-Path $root "Profiles/personal-controls.json"; Id = "personal-controls"; Name = "Star Citizen - Personal Controls"; Other = "star-citizen-cockpit" }
 )
 foreach ($item in $profiles) {
     if (-not (Test-Path $item.Path)) { throw "Missing profile: $($item.Path)" }
