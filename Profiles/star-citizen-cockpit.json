@@ -339,8 +339,8 @@
     }
   ],
   "Dial": {
-    "RotateAction": "Modes",
-    "RotateModes": "MasterVolume,DeckBrightness,ForegroundAppVolume",
+    "RotateAction": "MasterVolume",
+    "RotateModes": "",
     "PressAction": "GoToProfile",
     "PressActionParameter": "desktop",
     "Brightness": 80,
