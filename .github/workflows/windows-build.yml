@@ -73,7 +73,7 @@ jobs:
           $source = (Resolve-Path publish).Path
           $iss = "engine/installer/MasterHub.iss"
           $issText = Get-Content $iss -Raw
-          $issText = $issText.Replace("Flags: nowait postinstall skipifsilent", "Flags: nowait skipifsilent")
+          $issText = $issText.Replace('Filename: "{app}\MasterHub.Avalonia.exe"; Description: "Start MasterHub"; Flags: nowait postinstall skipifsilent', '; Launch deferred until after profile setup.')
           Set-Content -Path $iss -Value $issText -NoNewline -Encoding utf8
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
           & $iscc "/DAppVersion=$version" "/DSourceDir=$source" $iss
