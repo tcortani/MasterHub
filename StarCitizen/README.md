@@ -8,14 +8,14 @@ The 15 current LCD key assignments are a provisional draft: MOBIGLAS F1, STARMAP
 
 ## Personal Controls
 
-The 15 keys are labeled for on-foot/general in-game actions. Their actions remain unassigned until the user's preferred Star Citizen keybindings are confirmed; labels do not imply an active binding.
+The 15 keys use published Alpha 4.10 default on-foot bindings: INTERACT F, INVENTORY I, MOBIGLAS F1, STARMAP F2, COMMS F11, CHAT F12, PRIMARY 2, SIDEARM 3, GADGET 4, GRENADE G, RELOAD R, FLASHLIGHT T, JUMP Space, CROUCH C, PRONE X. Verify them in Options → Keybindings if you use custom binds or a later patch.
 
 ## Other controls
 
-Both profiles leave all five faders and three knobs unassigned pending real game-input support. Both rollers are unused. The dial rotation is unassigned; pressing the dial changes profiles.
+Both profiles leave all five faders and three knobs unassigned pending safe, real game-input support. Both rollers are unused. The dial rotation selects Flight, Tactical, Engineering, or Navigation Command Bridge views; pressing the dial changes profiles.
 
 ## Command Bridge and telemetry
 
-The pinned engine does not currently expose a Star Citizen telemetry feed or a live Command Bridge UI. Engineering and Tactical modes remain implementation targets. No ship data should be simulated or fabricated.
+The maintained engine fork reads Star Citizen's local gRPC telemetry stream at 127.0.0.1:2942 and renders live values on the physical dial. Rotate the encoder to cycle Flight, Tactical, Engineering, and Navigation. The integration is read-only: it does not read game memory or issue game actions. If the game API is unavailable, the dial displays NO TELEMETRY rather than fabricated values. The API is unofficial and patch-sensitive; current 5.0 PTU builds may not start the service.
 
 **Keep tested keyboard/controller controls available for flight-critical actions until every deck mapping has been verified.**
