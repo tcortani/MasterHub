@@ -1,10 +1,17 @@
-# Star Citizen deck layout
+# Star Citizen MasterHUB layout
 
-The current profile file is `Star-Citizen-Cockpit-profile.json`. It is a configuration draft for the pinned MasterHub engine. It is not a verified in-game keybind export. Confirm each key against the current Star Citizen **Options → Keybindings** screen before relying on it.
+Both profiles are Star Citizen profiles. Neither contains Windows, audio, media, brightness, or desktop shortcuts.
 
-## LCD keys — 3 × 5
+## Profiles
+- **Ship Controls** (`star-citizen-cockpit`): in-cockpit and ship operation.
+- **Personal Controls** (`personal-controls`): on-foot and general in-game quick actions.
+- The dial press switches between the two profiles. The dial rotation is intentionally unassigned.
 
-| Position | Label | Current configured key |
+## Ship Controls — 15 LCD keys
+
+The current labels and key assignments are a draft inherited from the earlier cockpit layout. The keys use game-oriented hotkey mode, but the actual Star Citizen bindings have not been verified against the user's in-game Keybindings screen. Treat every assignment as provisional until checked.
+
+| Position | Label | Draft key |
 |---:|---|---|
 | 1 | MOBIGLAS | F1 |
 | 2 | STARMAP | F2 |
@@ -22,47 +29,36 @@ The current profile file is `Star-Citizen-Cockpit-profile.json`. It is a configu
 | 14 | ENGINES | I |
 | 15 | SHIELDS | O |
 
-All 15 keys use the engine's game-oriented hotkey send mode with a 50 ms hold. Their assignments must still be checked against the user's in-game bindings; do not assume every default remains unchanged across game updates or custom control profiles.
+## Personal Controls — 15 LCD keys
+
+The 15 positions are reserved for on-foot and general in-game actions. They are deliberately unassigned until the user's preferred Star Citizen keybindings are confirmed. Labels are layout placeholders, not claims about active bindings.
 
 ## Five faders
 
-| Fader | Assignment | Notes |
-|---:|---|---|
-| 1 | Windows master playback | Main speaker/headphone output level |
-| 2 | Windows master recording | Microphone input level |
-| 3 | Foreground application volume | Controls whichever app is in the foreground |
-| 4 | Everything else audio | Audio sessions not assigned to another profile slider |
-| 5 | Unassigned | Reserved; intentionally not mapped to an unknown function |
-
-These are Windows audio controls, not ship power, shield, or engine-throttle controls.
+All five are unassigned in both profiles. The current MasterHUB engine only routes faders to Windows audio targets; it does not expose analog game axes. They must not be presented as analog shield/power controls until a genuine game-input implementation exists and is validated.
 
 ## Two rollers
 
-- Roller 1: Windows master volume.
-- Roller 2: MasterHub device brightness.
+Both are unassigned. The user does not use the rollers.
 
 ## Three knobs
 
-- Knob 1: master volume; press toggles master mute.
-- Knob 2: foreground application volume.
-- Knob 3: MasterHub device brightness.
+All rotation and press actions are unassigned pending game-specific input support and final mapping. No knob controls Windows audio or brightness.
 
-## Dial display / encoder
+## Dial / Command Bridge
 
-- Display widget: clock.
-- Rotation adjusts Windows master volume.
-- Press switches to the Desktop profile; pressing again returns to Star Citizen - Cockpit.
+The dial press toggles between Ship Controls and Personal Controls. Rotation is unassigned. The upstream engine's existing dial display options do not provide a live Star Citizen Command Bridge or ship telemetry feed; that requires a separate implementation. Engineering and Tactical views are design targets, not currently functional telemetry modes.
 
-The dial press is configured to switch to the companion **Desktop** profile (`desktop`). Press it again in the Desktop profile to return to **Star Citizen - Cockpit** (`star-citizen-cockpit`). This is a two-profile toggle using the engine's `GoToProfile` action. The Star Citizen profile also contains an enabled Smart Profile rule for the foreground process `StarCitizen.exe`; with the app's global Auto Switch Profiles setting enabled (default: on), it activates when the game window becomes foreground and returns to the last manually selected profile when leaving the game. Select **Desktop** manually as the fallback before launching Star Citizen. Both profile files must be installed in `%APPDATA%\\MasterHub\\profiles` using `INSTALL-PROFILES.ps1`. Process detection still needs to be confirmed on the user's PC.
+## Implementation status
 
-## Pre-flight validation
+- [x] Remove Windows audio and brightness assignments from both profiles.
+- [x] Leave rollers unused.
+- [x] Make both profiles Star Citizen profiles.
+- [x] Configure dial press as the profile switch.
+- [ ] Add safe game-specific knob input.
+- [ ] Implement true analog fader output and verify anti-cheat compatibility before using it.
+- [ ] Establish a supported, real Star Citizen telemetry source before displaying ship data.
+- [ ] Implement the Command Bridge UI with Flight, Tactical, Engineering, and Navigation modes.
+- [ ] Confirm the user's actual in-game bindings before assigning Personal Controls keys.
 
-- [ ] Compare all 15 key assignments with the current in-game keybinding menu.
-- [ ] Check conflicts with the user's keyboard/controller bindings.
-- [ ] Test every key while safely landed before using it in flight or combat.
-- [ ] Verify Star Citizen process detection and automatic profile activation.
-- [ ] Verify the four assigned Windows audio faders against actual audio devices/sessions.
-- [ ] Test roller and knob direction, acceleration, and click behavior.
-- [ ] Confirm all LCD labels refresh when the active profile changes.
-
-**Safety:** keep emergency flight controls on a physical keyboard/controller until each MasterHUB binding is proven reliable.
+No telemetry values will be fabricated. Do not rely on unverified bindings for flight-critical operations.
