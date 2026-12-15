@@ -31,7 +31,7 @@ The current labels and key assignments are a draft inherited from the earlier co
 
 ## Personal Controls — 15 LCD keys
 
-The 15 positions are assigned to published Alpha 4.10 default on-foot actions: F, I, F1, F2, F11, F12, 1, 2, 3, 4, G, R, T, Space, and C. Verify them against the in-game Keybindings screen if custom binds or later patches have changed defaults.
+The 15 positions are assigned to published Alpha 4.10 default on-foot actions: F, I, F1, F2, F11, F12, 1, 2, 3, 4, G, R, T, Space, and Ctrl. The INTERACT F key sends a 500 ms hold to open the interaction interface. Verify them against the in-game Keybindings screen if custom binds or later patches have changed defaults.
 
 ## Five faders
 
