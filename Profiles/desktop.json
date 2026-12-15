@@ -1,0 +1,461 @@
+{
+  "SchemaVersion": 1,
+  "Id": "desktop",
+  "Name": "Desktop",
+  "IsDefault": false,
+  "AutoMade": false,
+  "LedColorHex": "#7B8DA8",
+  "BaseBrightness": 60,
+  "KeypadBrightness": 100,
+  "MasterBrightness": 100,
+  "Keys": [
+    {
+      "Index": 0,
+      "Action": "MediaPlayPause",
+      "ActionParameter": "",
+      "CustomTitle": "PLAY",
+      "CustomSubtitle": "MEDIA",
+      "BackgroundColorHex": "#234D65",
+      "TextColorHex": "#FFFFFF",
+      "PressMode": "OnPress",
+      "StateMode": "Static"
+    },
+    {
+      "Index": 1,
+      "Action": "MediaPrevious",
+      "ActionParameter": "",
+      "CustomTitle": "PREV",
+      "CustomSubtitle": "MEDIA",
+      "BackgroundColorHex": "#234D65",
+      "TextColorHex": "#FFFFFF",
+      "PressMode": "OnPress",
+      "StateMode": "Static"
+    },
+    {
+      "Index": 2,
+      "Action": "MediaNext",
+      "ActionParameter": "",
+      "CustomTitle": "NEXT",
+      "CustomSubtitle": "MEDIA",
+      "BackgroundColorHex": "#234D65",
+      "TextColorHex": "#FFFFFF",
+      "PressMode": "OnPress",
+      "StateMode": "Static"
+    },
+    {
+      "Index": 3,
+      "Action": "MasterMute",
+      "ActionParameter": "",
+      "CustomTitle": "MUTE",
+      "CustomSubtitle": "AUDIO",
+      "BackgroundColorHex": "#245B55",
+      "TextColorHex": "#FFFFFF",
+      "PressMode": "OnPress",
+      "StateMode": "Static"
+    },
+    {
+      "Index": 4,
+      "Action": "MicMute",
+      "ActionParameter": "",
+      "CustomTitle": "MIC",
+      "CustomSubtitle": "AUDIO",
+      "BackgroundColorHex": "#245B55",
+      "TextColorHex": "#FFFFFF",
+      "PressMode": "OnPress",
+      "StateMode": "Static"
+    },
+    {
+      "Index": 5,
+      "Action": "DisplayCpuUsage",
+      "ActionParameter": "",
+      "CustomTitle": "CPU",
+      "CustomSubtitle": "MONITOR",
+      "BackgroundColorHex": "#503D75",
+      "TextColorHex": "#FFFFFF",
+      "PressMode": "OnPress",
+      "StateMode": "Static"
+    },
+    {
+      "Index": 6,
+      "Action": "DisplayRamUsage",
+      "ActionParameter": "",
+      "CustomTitle": "RAM",
+      "CustomSubtitle": "MONITOR",
+      "BackgroundColorHex": "#503D75",
+      "TextColorHex": "#FFFFFF",
+      "PressMode": "OnPress",
+      "StateMode": "Static"
+    },
+    {
+      "Index": 7,
+      "Action": "DisplayGpuUsage",
+      "ActionParameter": "",
+      "CustomTitle": "GPU",
+      "CustomSubtitle": "MONITOR",
+      "BackgroundColorHex": "#503D75",
+      "TextColorHex": "#FFFFFF",
+      "PressMode": "OnPress",
+      "StateMode": "Static"
+    },
+    {
+      "Index": 8,
+      "Action": "DisplayCpuTemp",
+      "ActionParameter": "",
+      "CustomTitle": "CPU TEMP",
+      "CustomSubtitle": "MONITOR",
+      "BackgroundColorHex": "#503D75",
+      "TextColorHex": "#FFFFFF",
+      "PressMode": "OnPress",
+      "StateMode": "Static"
+    },
+    {
+      "Index": 9,
+      "Action": "DisplayGpuTemp",
+      "ActionParameter": "",
+      "CustomTitle": "GPU TEMP",
+      "CustomSubtitle": "MONITOR",
+      "BackgroundColorHex": "#503D75",
+      "TextColorHex": "#FFFFFF",
+      "PressMode": "OnPress",
+      "StateMode": "Static"
+    },
+    {
+      "Index": 10,
+      "Action": "DisplayNetworkSpeed",
+      "ActionParameter": "",
+      "CustomTitle": "NETWORK",
+      "CustomSubtitle": "MONITOR",
+      "BackgroundColorHex": "#503D75",
+      "TextColorHex": "#FFFFFF",
+      "PressMode": "OnPress",
+      "StateMode": "Static"
+    },
+    {
+      "Index": 11,
+      "Action": "DisplayClock",
+      "ActionParameter": "",
+      "CustomTitle": "CLOCK",
+      "CustomSubtitle": "MONITOR",
+      "BackgroundColorHex": "#503D75",
+      "TextColorHex": "#FFFFFF",
+      "PressMode": "OnPress",
+      "StateMode": "Static"
+    },
+    {
+      "Index": 12,
+      "Action": "Screenshot",
+      "ActionParameter": "",
+      "CustomTitle": "CAPTURE",
+      "CustomSubtitle": "SYSTEM",
+      "BackgroundColorHex": "#6B4A28",
+      "TextColorHex": "#FFFFFF",
+      "PressMode": "OnPress",
+      "StateMode": "Static"
+    },
+    {
+      "Index": 13,
+      "Action": "TaskManager",
+      "ActionParameter": "",
+      "CustomTitle": "TASKS",
+      "CustomSubtitle": "SYSTEM",
+      "BackgroundColorHex": "#6B4A28",
+      "TextColorHex": "#FFFFFF",
+      "PressMode": "OnPress",
+      "StateMode": "Static"
+    },
+    {
+      "Index": 14,
+      "Action": "GoToProfile",
+      "ActionParameter": "star-citizen-cockpit",
+      "CustomTitle": "STAR CITIZEN",
+      "CustomSubtitle": "SWITCH",
+      "BackgroundColorHex": "#173B5E",
+      "TextColorHex": "#FFFFFF",
+      "PressMode": "OnPress",
+      "StateMode": "Static"
+    }
+  ],
+  "Sliders": [
+    {
+      "Index": 0,
+      "TargetType": "MasterPlayback",
+      "TargetProcessName": "",
+      "DisplayTarget": "Master audio output",
+      "ColorHex": "#28A9D6",
+      "Brightness": 80
+    },
+    {
+      "Index": 1,
+      "TargetType": "MasterRecording",
+      "TargetProcessName": "",
+      "DisplayTarget": "Microphone level",
+      "ColorHex": "#B56BFF",
+      "Brightness": 80
+    },
+    {
+      "Index": 2,
+      "TargetType": "ForegroundApp",
+      "TargetProcessName": "",
+      "DisplayTarget": "Foreground application audio",
+      "ColorHex": "#55C98A",
+      "Brightness": 70
+    },
+    {
+      "Index": 3,
+      "TargetType": "EverythingElse",
+      "TargetProcessName": "",
+      "DisplayTarget": "Other applications audio",
+      "ColorHex": "#E5A84B",
+      "Brightness": 65
+    },
+    {
+      "Index": 4,
+      "TargetType": "None",
+      "TargetProcessName": "",
+      "DisplayTarget": "Unassigned",
+      "ColorHex": "#000000",
+      "Brightness": 0
+    }
+  ],
+  "Rollers": [
+    {
+      "Index": 0,
+      "Action": "MasterVolume",
+      "ColorHex": "#28A9D6",
+      "Brightness": 80
+    },
+    {
+      "Index": 1,
+      "Action": "DeckBrightness",
+      "ColorHex": "#E5A84B",
+      "Brightness": 70
+    }
+  ],
+  "Knobs": [
+    {
+      "Index": 0,
+      "RotateAction": "MasterVolume",
+      "PressAction": "MasterMute",
+      "PressActionParameter": "",
+      "LedMode": "Static",
+      "ColorHex": "#28A9D6",
+      "Brightness": 80,
+      "Speed": 50
+    },
+    {
+      "Index": 1,
+      "RotateAction": "ForegroundAppVolume",
+      "PressAction": "None",
+      "PressActionParameter": "",
+      "LedMode": "Static",
+      "ColorHex": "#55C98A",
+      "Brightness": 70,
+      "Speed": 50
+    },
+    {
+      "Index": 2,
+      "RotateAction": "DeckBrightness",
+      "PressAction": "None",
+      "PressActionParameter": "",
+      "LedMode": "Static",
+      "ColorHex": "#E5A84B",
+      "Brightness": 70,
+      "Speed": 50
+    }
+  ],
+  "Dial": {
+    "RotateAction": "Modes",
+    "RotateModes": "MasterVolume,DeckBrightness,ForegroundAppVolume",
+    "PressAction": "GoToProfile",
+    "PressActionParameter": "star-citizen-cockpit",
+    "Brightness": 80,
+    "ColorHex": "#7B8DA8",
+    "DisplayWidget": "Clock"
+  },
+  "Pages": [
+    {
+      "PageIndex": 0,
+      "Name": "Desktop",
+      "Keys": [
+        {
+          "Index": 0,
+          "Action": "MediaPlayPause",
+          "ActionParameter": "",
+          "CustomTitle": "PLAY",
+          "CustomSubtitle": "MEDIA",
+          "BackgroundColorHex": "#234D65",
+          "TextColorHex": "#FFFFFF",
+          "PressMode": "OnPress",
+          "StateMode": "Static"
+        },
+        {
+          "Index": 1,
+          "Action": "MediaPrevious",
+          "ActionParameter": "",
+          "CustomTitle": "PREV",
+          "CustomSubtitle": "MEDIA",
+          "BackgroundColorHex": "#234D65",
+          "TextColorHex": "#FFFFFF",
+          "PressMode": "OnPress",
+          "StateMode": "Static"
+        },
+        {
+          "Index": 2,
+          "Action": "MediaNext",
+          "ActionParameter": "",
+          "CustomTitle": "NEXT",
+          "CustomSubtitle": "MEDIA",
+          "BackgroundColorHex": "#234D65",
+          "TextColorHex": "#FFFFFF",
+          "PressMode": "OnPress",
+          "StateMode": "Static"
+        },
+        {
+          "Index": 3,
+          "Action": "MasterMute",
+          "ActionParameter": "",
+          "CustomTitle": "MUTE",
+          "CustomSubtitle": "AUDIO",
+          "BackgroundColorHex": "#245B55",
+          "TextColorHex": "#FFFFFF",
+          "PressMode": "OnPress",
+          "StateMode": "Static"
+        },
+        {
+          "Index": 4,
+          "Action": "MicMute",
+          "ActionParameter": "",
+          "CustomTitle": "MIC",
+          "CustomSubtitle": "AUDIO",
+          "BackgroundColorHex": "#245B55",
+          "TextColorHex": "#FFFFFF",
+          "PressMode": "OnPress",
+          "StateMode": "Static"
+        },
+        {
+          "Index": 5,
+          "Action": "DisplayCpuUsage",
+          "ActionParameter": "",
+          "CustomTitle": "CPU",
+          "CustomSubtitle": "MONITOR",
+          "BackgroundColorHex": "#503D75",
+          "TextColorHex": "#FFFFFF",
+          "PressMode": "OnPress",
+          "StateMode": "Static"
+        },
+        {
+          "Index": 6,
+          "Action": "DisplayRamUsage",
+          "ActionParameter": "",
+          "CustomTitle": "RAM",
+          "CustomSubtitle": "MONITOR",
+          "BackgroundColorHex": "#503D75",
+          "TextColorHex": "#FFFFFF",
+          "PressMode": "OnPress",
+          "StateMode": "Static"
+        },
+        {
+          "Index": 7,
+          "Action": "DisplayGpuUsage",
+          "ActionParameter": "",
+          "CustomTitle": "GPU",
+          "CustomSubtitle": "MONITOR",
+          "BackgroundColorHex": "#503D75",
+          "TextColorHex": "#FFFFFF",
+          "PressMode": "OnPress",
+          "StateMode": "Static"
+        },
+        {
+          "Index": 8,
+          "Action": "DisplayCpuTemp",
+          "ActionParameter": "",
+          "CustomTitle": "CPU TEMP",
+          "CustomSubtitle": "MONITOR",
+          "BackgroundColorHex": "#503D75",
+          "TextColorHex": "#FFFFFF",
+          "PressMode": "OnPress",
+          "StateMode": "Static"
+        },
+        {
+          "Index": 9,
+          "Action": "DisplayGpuTemp",
+          "ActionParameter": "",
+          "CustomTitle": "GPU TEMP",
+          "CustomSubtitle": "MONITOR",
+          "BackgroundColorHex": "#503D75",
+          "TextColorHex": "#FFFFFF",
+          "PressMode": "OnPress",
+          "StateMode": "Static"
+        },
+        {
+          "Index": 10,
+          "Action": "DisplayNetworkSpeed",
+          "ActionParameter": "",
+          "CustomTitle": "NETWORK",
+          "CustomSubtitle": "MONITOR",
+          "BackgroundColorHex": "#503D75",
+          "TextColorHex": "#FFFFFF",
+          "PressMode": "OnPress",
+          "StateMode": "Static"
+        },
+        {
+          "Index": 11,
+          "Action": "DisplayClock",
+          "ActionParameter": "",
+          "CustomTitle": "CLOCK",
+          "CustomSubtitle": "MONITOR",
+          "BackgroundColorHex": "#503D75",
+          "TextColorHex": "#FFFFFF",
+          "PressMode": "OnPress",
+          "StateMode": "Static"
+        },
+        {
+          "Index": 12,
+          "Action": "Screenshot",
+          "ActionParameter": "",
+          "CustomTitle": "CAPTURE",
+          "CustomSubtitle": "SYSTEM",
+          "BackgroundColorHex": "#6B4A28",
+          "TextColorHex": "#FFFFFF",
+          "PressMode": "OnPress",
+          "StateMode": "Static"
+        },
+        {
+          "Index": 13,
+          "Action": "TaskManager",
+          "ActionParameter": "",
+          "CustomTitle": "TASKS",
+          "CustomSubtitle": "SYSTEM",
+          "BackgroundColorHex": "#6B4A28",
+          "TextColorHex": "#FFFFFF",
+          "PressMode": "OnPress",
+          "StateMode": "Static"
+        },
+        {
+          "Index": 14,
+          "Action": "GoToProfile",
+          "ActionParameter": "star-citizen-cockpit",
+          "CustomTitle": "STAR CITIZEN",
+          "CustomSubtitle": "SWITCH",
+          "BackgroundColorHex": "#173B5E",
+          "TextColorHex": "#FFFFFF",
+          "PressMode": "OnPress",
+          "StateMode": "Static"
+        }
+      ],
+      "WallpaperMode": "PerKey"
+    }
+  ],
+  "Folders": [],
+  "SmartRules": [],
+  "ObsHost": "localhost",
+  "ObsPort": 4455,
+  "ObsAutoConnect": false,
+  "StreamlabsHost": "127.0.0.1",
+  "StreamlabsPort": 59650,
+  "StreamlabsAutoConnect": false,
+  "DiscordClientId": "207646673902501888",
+  "DiscordAutoConnect": false,
+  "TwitchAutoConnect": false,
+  "YouTubeAutoPoll": false
+}
