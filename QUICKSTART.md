@@ -18,7 +18,7 @@ Run `MasterHub-Setup-0.1.4.exe`. Launch MasterHub once, then close it.
 
 Extract `MasterHub-StarCitizen-Profiles.zip` to a folder. Run `INSTALL-PROFILES.ps1` from that extracted folder. It copies the profiles to `%APPDATA%\MasterHub\profiles` and backs up any same-named profiles first.
 
-Open MasterHub and select **Star Citizen - Cockpit**.
+Open MasterHub and select **Desktop** as your normal fallback profile. When Star Citizen becomes the foreground app, Smart Profiles switches to **Star Citizen - Cockpit**.
 
 ## 4. Connect and verify the Creator Kit
 
