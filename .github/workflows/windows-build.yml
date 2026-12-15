@@ -71,8 +71,12 @@ jobs:
           $version = (Select-String -Path engine/Directory.Build.props -Pattern '<Version>([^<]+)</Version>').Matches.Groups[1].Value
           if (-not $version) { $version = "0.1.4" }
           $source = (Resolve-Path publish).Path
+          $iss = "engine/installer/MasterHub.iss"
+          $issText = Get-Content $iss -Raw
+          $issText = $issText.Replace("Flags: nowait postinstall skipifsilent", "Flags: nowait skipifsilent")
+          Set-Content -Path $iss -Value $issText -NoNewline -Encoding utf8
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
-          & $iscc "/DAppVersion=$version" "/DSourceDir=$source" engine/installer/MasterHub.iss
+          & $iscc "/DAppVersion=$version" "/DSourceDir=$source" $iss
           if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed." }
           Compress-Archive -Path publish/MasterHub.Avalonia.exe,publish/masterhub-cli.exe -DestinationPath MasterHub-Windows-x64-Portable.zip -CompressionLevel Optimal
           Copy-Item engine/installer-out/*.exe -Destination .
