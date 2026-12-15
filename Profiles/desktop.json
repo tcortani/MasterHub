@@ -309,8 +309,8 @@
     }
   ],
   "Dial": {
-    "RotateAction": "Modes",
-    "RotateModes": "MasterVolume,DeckBrightness,ForegroundAppVolume",
+    "RotateAction": "MasterVolume",
+    "RotateModes": "",
     "PressAction": "GoToProfile",
     "PressActionParameter": "star-citizen-cockpit",
     "Brightness": 80,
