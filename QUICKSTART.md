@@ -16,7 +16,7 @@ Choose **Star Citizen - Ship Controls** or **Star Citizen - Personal Controls**.
 
 Connect the base station and modules. Confirm MasterHub detects the 15 LCD keys and dial. Check that the dial press switches profiles.
 
-The dial display is the **Command Bridge**. Rotate it to cycle Flight, Tactical, Engineering, and Navigation. It displays real telemetry only; if the game's local API is unavailable, it shows **NO TELEMETRY**.
+The dial display is the **Command Bridge**. Rotate it to cycle Flight, Combat, Navigation, Ground, Engineering, and Tactical. It displays real telemetry only; if the game's local API is unavailable, it shows **NO TELEMETRY**.
 
 ## 4. Enable Star Citizen telemetry
 

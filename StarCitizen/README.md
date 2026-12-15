@@ -12,10 +12,10 @@ The 15 keys use published Alpha 4.10 default on-foot bindings: INTERACT F, INVEN
 
 ## Other controls
 
-Both profiles leave all five faders and three knobs unassigned pending safe, real game-input support. Both rollers are unused. The dial rotation selects Flight, Tactical, Engineering, or Navigation Command Bridge views; pressing the dial changes profiles.
+Both profiles leave all five faders and three knobs unassigned pending safe, real game-input support. Both rollers are unused. The dial rotation selects Flight, Combat, Navigation, Ground, Engineering, and Tactical Command Bridge views; pressing the dial changes profiles.
 
 ## Command Bridge and telemetry
 
-The maintained engine fork reads Star Citizen's local gRPC telemetry stream at 127.0.0.1:2942 and renders live values on the physical dial. Rotate the encoder to cycle Flight, Tactical, Engineering, and Navigation. The integration is read-only: it does not read game memory or issue game actions. If the game API is unavailable, the dial displays NO TELEMETRY rather than fabricated values. The API is unofficial and patch-sensitive; current 5.0 PTU builds may not start the service.
+The maintained engine fork reads Star Citizen's local gRPC telemetry stream at 127.0.0.1:2942 and renders live values on the physical dial. Rotate the encoder to cycle Flight, Combat, Navigation, Ground, Engineering, and Tactical. The integration is read-only: it does not read game memory or issue game actions. If the game API is unavailable, the dial displays NO TELEMETRY rather than fabricated values. The API is unofficial and patch-sensitive; current 5.0 PTU builds may not start the service.
 
 **Keep tested keyboard/controller controls available for flight-critical actions until every deck mapping has been verified.**

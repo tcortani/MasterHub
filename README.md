@@ -13,7 +13,7 @@ A Windows x64 application for the Cooler Master MasterHUB Creator Kit, based on 
 
 ## Important implementation boundary
 
-The maintained engine fork reads Star Citizen's local gRPC telemetry stream and renders actual ship data on the physical dial in Flight, Tactical, Engineering, and Navigation views. Dial rotation selects the view; dial press switches between the two Star Citizen profiles. The integration is read-only and displays NO TELEMETRY if the game API is unavailable. Faders and knobs remain unassigned because the current game API does not provide a safe analog-control path; rollers remain unused.
+The maintained engine fork reads Star Citizen's local gRPC telemetry stream and renders actual ship data on the physical dial in Flight, Combat, Navigation, Ground, Engineering, and Tactical views. Dial rotation selects the view; dial press switches between the two Star Citizen profiles. The integration is read-only and displays NO TELEMETRY if the game API is unavailable. Faders and knobs remain unassigned because the current game API does not provide a safe analog-control path; rollers remain unused.
 
 ## Quick start
 

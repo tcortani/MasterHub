@@ -5,7 +5,7 @@ Both profiles are Star Citizen profiles. Neither contains Windows, audio, media,
 ## Profiles
 - **Ship Controls** (`star-citizen-cockpit`): in-cockpit and ship operation.
 - **Personal Controls** (`personal-controls`): on-foot and general in-game quick actions.
-- The dial press switches between the two profiles. The dial rotation is intentionally unassigned.
+- The dial press switches between the two profiles. The dial rotation selects Flight, Combat, Navigation, Ground, Engineering, and Tactical Command Bridge views.
 
 ## Ship Controls — 15 LCD keys
 
@@ -47,7 +47,7 @@ All rotation and press actions are unassigned pending game-specific input suppor
 
 ## Dial / Command Bridge
 
-The dial press toggles between Ship Controls and Personal Controls. Rotation is unassigned. The maintained engine fork reads the local Star Citizen gRPC stream at 127.0.0.1:2942 and renders actual ship values to the 240×240 dial display. Rotation selects Flight, Tactical, Engineering, and Navigation. The integration is read-only and reports NO TELEMETRY when the game does not expose data.
+The dial press toggles between Ship Controls and Personal Controls. Rotation cycles Flight, Combat, Navigation, Ground, Engineering, and Tactical views. The maintained engine fork reads the local Star Citizen gRPC stream at 127.0.0.1:2942 and renders actual ship values to the 240×240 dial display. Rotation selects Flight, Combat, Navigation, Ground, Engineering, and Tactical. The integration is read-only and reports NO TELEMETRY when the game does not expose data.
 
 ## Implementation status
 
@@ -58,7 +58,7 @@ The dial press toggles between Ship Controls and Personal Controls. Rotation is 
 - [ ] Add safe game-specific knob input.
 - [ ] Implement true analog fader output and verify anti-cheat compatibility before using it.
 - [x] Read the local Star Citizen telemetry gRPC stream without game-memory access or game modification.
-- [x] Render Command Bridge Flight, Tactical, Engineering, and Navigation modes on the physical dial.
+- [x] Render Command Bridge Flight, Combat, Navigation, Ground, Engineering, and Tactical modes on the physical dial.
 - [x] Assign published Alpha 4.10 default on-foot keybindings to Personal Controls; verify against the in-game keybinding screen before relying on them.
 
 No telemetry values will be fabricated. Do not rely on unverified bindings for flight-critical operations.
