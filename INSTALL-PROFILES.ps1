@@ -28,5 +28,5 @@ foreach ($file in $files) {
 }
 
 Write-Host ""
-Write-Host "Profiles installed. Open MasterHub and select 'Star Citizen - Cockpit' or 'Desktop'."
+Write-Host "Profiles installed. Open MasterHub and select 'Desktop' as the normal fallback profile. When Star Citizen becomes the foreground app, Smart Profiles switches to 'Star Citizen - Cockpit'."
 Write-Host "Press the dial/encoder to switch between them."
