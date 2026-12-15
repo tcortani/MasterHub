@@ -1,14 +1,14 @@
-# Installing the bundled profiles
+# Installing the Star Citizen profiles
 
-1. Install MasterHub, but do not launch it until after installing the profiles.
+1. Install MasterHub.
 2. Extract the repository or profile bundle ZIP.
-3. Right-click `INSTALL-PROFILES.ps1` and run with PowerShell, or open PowerShell in the extracted folder and run:
+3. Run `INSTALL-PROFILES.ps1` from the extracted folder:
    `powershell -ExecutionPolicy Bypass -File .\INSTALL-PROFILES.ps1`
-4. Open MasterHub and select **Desktop** as the normal fallback profile. When Star Citizen becomes the foreground app, Smart Profiles switches to **Star Citizen - Cockpit**.
-5. Press the dial/encoder to switch between **Star Citizen - Cockpit** and **Desktop**. Press it again to return.
+4. Open MasterHub and select **Star Citizen - Ship Controls** or **Star Citizen - Personal Controls**.
+5. Press the dial to switch between the two profiles.
 
-The script copies only the two bundled profile JSON files into `%APPDATA%\MasterHub\profiles`. If matching files already exist, it backs them up in a timestamped subfolder first. It does not alter `settings.json`, credentials, or other profiles.
+The installer copies the two bundled JSON profiles into `%APPDATA%\MasterHub\profiles`. It backs up same-named profile files before replacing them and does not alter settings, credentials, or unrelated profiles.
 
-The dial's rotation adjusts Windows master volume. Its press switches to the other profile. The knob assignments provide the separate foreground-app volume and device-brightness controls. The three knobs and two rollers have independent assignments as described in `StarCitizen/PROFILE-LAYOUT.md`.
+Both profiles are exclusively for Star Citizen. Windows audio, media, brightness, and desktop actions have been removed. The five faders and three knobs are currently unassigned because the pinned engine does not yet support the required in-game analog/knob input path. Both rollers are intentionally unused.
 
-The profile installer is separate from the application installer so it cannot silently overwrite existing user settings during a program upgrade.
+See [the Star Citizen layout and implementation status](../StarCitizen/PROFILE-LAYOUT.md) before relying on any mapping.
