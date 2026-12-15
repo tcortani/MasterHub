@@ -1,6 +1,6 @@
 # Installing the bundled profiles
 
-1. Install and launch MasterHub once, then close it.
+1. Install MasterHub, but do not launch it until after installing the profiles.
 2. Extract the repository or profile bundle ZIP.
 3. Right-click `INSTALL-PROFILES.ps1` and run with PowerShell, or open PowerShell in the extracted folder and run:
    `powershell -ExecutionPolicy Bypass -File .\INSTALL-PROFILES.ps1`
