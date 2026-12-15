@@ -345,7 +345,7 @@
     "PressActionParameter": "personal-controls",
     "Brightness": 80,
     "ColorHex": "#28A9D6",
-    "DisplayWidget": "Image"
+    "DisplayWidget": "CommandBridge"
   },
   "Pages": [
     {
