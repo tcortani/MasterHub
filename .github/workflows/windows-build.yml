@@ -41,6 +41,10 @@ jobs:
             Pop-Location
           }
 
+      - name: Validate bundled cockpit profiles
+        shell: pwsh
+        run: ./TEST-PROFILES.ps1
+
       - name: Publish portable Windows x64 programs
         shell: pwsh
         run: |
@@ -69,6 +73,11 @@ jobs:
           Compress-Archive -Path publish/MasterHub.Avalonia.exe,publish/masterhub-cli.exe -DestinationPath MasterHub-Windows-x64-Portable.zip -CompressionLevel Optimal
           Get-FileHash engine/installer-out/*.exe -Algorithm SHA256 | Format-Table
 
+      - name: Package Star Citizen profile bundle
+        shell: pwsh
+        run: |
+          Compress-Archive -Path Profiles/desktop.json,Profiles/star-citizen-cockpit.json,INSTALL-PROFILES.ps1,Profiles/README.md,StarCitizen/PROFILE-LAYOUT.md -DestinationPath MasterHub-StarCitizen-Profiles.zip -CompressionLevel Optimal -Force
+
       - name: Upload Windows installer and portable build
         uses: actions/upload-artifact@v4
         with:
@@ -76,5 +85,6 @@ jobs:
           path: |
             engine/installer-out/*.exe
             MasterHub-Windows-x64-Portable.zip
+            MasterHub-StarCitizen-Profiles.zip
           if-no-files-found: error
           retention-days: 30
