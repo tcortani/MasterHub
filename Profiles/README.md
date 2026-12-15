@@ -9,6 +9,6 @@
 
 The script copies only the two bundled profile JSON files into `%APPDATA%\MasterHub\profiles`. If matching files already exist, it backs them up in a timestamped subfolder first. It does not alter `settings.json`, credentials, or other profiles.
 
-The dial's rotation cycles master volume, device brightness, and foreground-app volume. Its press toggles the active profile. The three knobs and two rollers have independent assignments as described in `StarCitizen/PROFILE-LAYOUT.md`.
+The dial's rotation adjusts Windows master volume. Its press switches to the other profile. The knob assignments provide the separate foreground-app volume and device-brightness controls. The three knobs and two rollers have independent assignments as described in `StarCitizen/PROFILE-LAYOUT.md`.
 
 The profile installer is separate from the application installer so it cannot silently overwrite existing user settings during a program upgrade.
