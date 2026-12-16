@@ -168,15 +168,15 @@ foreach ($item in $profiles) {
             @{ Label = "STARMAP"; Hotkey = "F2"; Icon = "map" },
             @{ Label = "COMMS"; Hotkey = "F11"; Icon = "radio" },
             @{ Label = "CHAT"; Hotkey = "F12"; Icon = "message-circle" },
-            @{ Label = "SIDEARM"; Hotkey = "1"; Icon = "crosshair" },
-            @{ Label = "PRIMARY"; Hotkey = "2"; Icon = "swords" },
-            @{ Label = "SECONDARY"; Hotkey = "3"; Icon = "target" },
+            @{ Label = "SIDEARM"; Hotkey = "3"; Icon = "crosshair" },
+            @{ Label = "PRIMARY"; Hotkey = "1"; Icon = "swords" },
+            @{ Label = "SECONDARY"; Hotkey = "2"; Icon = "target" },
             @{ Label = "GADGET"; Hotkey = "4"; Icon = "package" },
             @{ Label = "GRENADE"; Hotkey = "G"; Icon = "bomb" },
             @{ Label = "RELOAD"; Hotkey = "R"; Icon = "refresh-cw" },
             @{ Label = "FLASHLIGHT"; Hotkey = "T"; Icon = "flashlight" },
             @{ Label = "JUMP"; Hotkey = "Space"; Icon = "move-up" },
-            @{ Label = "PRONE"; Hotkey = "X"; Icon = "person-standing" }
+            @{ Label = "PRONE"; Hotkey = "Ctrl"; Icon = "person-standing" }
         )
     }
     $expectedPageName = if ($item.Id -eq "star-citizen-cockpit") { "Flight" } else { "On Foot" }
