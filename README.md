@@ -2,39 +2,52 @@
 
 A Windows x64 application for the Cooler Master MasterHUB Creator Kit, based on the independent open-source MasterHub hardware engine.
 
-## Included in this repository
-- Windows desktop app and CLI build pipeline.
+## Included
 - Self-contained Windows x64 installer and portable build.
-- Two Star Citizen profiles: **Ship Controls** and **Personal Controls**.
+- Two dedicated Star Citizen profiles: **Ship Controls** (blue/cyan) and **Personal Controls** (amber/gold).
 - Fifteen LCD keys in each profile, with bundled Lucide vector icons.
-- Dial press toggles between the two in-game profiles.
-- Five Ship Controls faders send configured keyboard hotkeys only while Star Citizen is the foreground application; they are not analog axes.
+- Dial press switches between the two profiles; dial rotation cycles six Command Bridge views.
+- Five Ship Controls faders send configured keyboard hotkeys only while Star Citizen is the foreground application. They are stepped hotkey controls, **not analog axes**.
 - All three knobs and both rollers remain unassigned.
-- No Windows audio, media, brightness, or desktop shortcuts in either profile.
 
-## Important implementation boundary
+## Quick start and download
 
-The maintained engine fork reads Star Citizen's local gRPC telemetry stream and renders actual ship data on the physical dial in Flight, Combat, Navigation, Ground, Engineering, and Tactical views. Dial rotation selects the view; dial press switches between the two Star Citizen profiles. The integration is read-only and displays NO TELEMETRY if the game API is unavailable. Faders send configured keyboard hotkeys; knobs and rollers remain unassigned.
+Start with [QUICKSTART.md](QUICKSTART.md). To get the latest tested Windows package:
 
-## Quick start
+1. Open the [Windows build and installer workflow](https://github.com/tcortani/MasterHub/actions/workflows/windows-build.yml).
+2. Open the newest run marked **Success** (green check).
+3. In **Artifacts**, download **MasterHub-Windows-x64**.
+4. Extract the downloaded ZIP, then run `MasterHub-Setup-*.exe`.
 
-Read [QUICKSTART.md](QUICKSTART.md). The single Windows installer installs MasterHub and both Star Citizen profiles in one pass. The latest installer is available under the repository's **Actions** tab after the current workflow completes.
+The package contains the installer, portable build, and profile-only ZIP. GitHub Actions artifacts are retained for **90 days**; use the newest successful run rather than an older download.
 
-## Build
+## First-run checklist
+
+- Connect the Creator Kit and let Windows detect it.
+- Install and launch MasterHub.
+- Confirm the 15 LCD keys and dial are detected.
+- Select Ship Controls or Personal Controls; press the dial to switch.
+- Verify each key against your current in-game Keybindings before relying on it.
+- Test faders only in a safe situation after confirming the matching in-game increase/decrease bindings.
+- Confirm the Command Bridge shows real telemetry when the local game API is available. Telemetry is optional; controls do not depend on it.
+
+See [QUICKSTART.md](QUICKSTART.md) for the detailed sequence and [StarCitizen/PROFILE-LAYOUT.md](StarCitizen/PROFILE-LAYOUT.md) for every configured binding.
+
+## Build and validation
 
 - Automated: [Windows build and installer workflow](.github/workflows/windows-build.yml).
 - Local: run `BUILD-RELEASE-WINDOWS.ps1` on Windows with .NET 10 SDK and Inno Setup 6.
 - Profile validation: run `TEST-PROFILES.ps1`.
 
-See [BUILD-AND-TEST.md](BUILD-AND-TEST.md) for details.
+See [BUILD-AND-TEST.md](BUILD-AND-TEST.md).
 
-## Profile setup
+## Important implementation boundary
 
-Run `INSTALL-PROFILES.ps1` from the extracted profile bundle. It installs profiles into `%APPDATA%\MasterHub\profiles` and backs up same-named files first. See [Profiles/README.md](Profiles/README.md) and [Star Citizen layout](StarCitizen/PROFILE-LAYOUT.md).
+The maintained engine fork reads Star Citizen's local gRPC telemetry stream and renders available ship/game data on the physical dial in Flight, Combat, Navigation, Ground, Engineering, and Tactical views. The integration is read-only and displays a no-telemetry state if the game API is unavailable. Faders send configured keyboard hotkeys; knobs and rollers remain unassigned.
 
 ## Testing limits
 
-CI builds and tests the source, validates both profile JSON files and their key/icon/fader assignments, and packages the installer. Actual LCD rendering, module hot-plug, game keybinds, and physical control behavior still require the Creator Kit and target Windows PC. The current profiles are not presented as a finished analog-control implementation.
+CI builds and tests the source, validates both profile JSON files and their key/icon/fader assignments, and packages the installer. Automated checks cannot prove physical LCD rendering, module hot-plug, your personal in-game keybinds, or real-world fader feel. Those require testing with the actual Creator Kit and target PC. This project does not claim a finished analog-control implementation.
 
 No firmware flashing, factory reset, or calibration writes are part of this project.
 
