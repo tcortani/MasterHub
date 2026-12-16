@@ -36,7 +36,7 @@ Open Star Citizen's current **Options / Keybindings** screen and compare every c
 
 Test one key at a time in a safe location. In particular, verify all weapon slots, grenade, reload, flashlight, jump, and prone. Keep your keyboard/controller available. If an action does not match, correct the binding in Star Citizen or adjust the profile only after confirming which binding you want. Do not treat the published default list as proof of your personal configuration.
 
-Personal Controls' INTERACT key is configured as a 500 ms hold. Confirm that hold behavior feels right before depending on it.
+Personal Controls' INTERACT key is configured as a 500 ms hold. Ship Controls' NAV MODE key sends B as a 500 ms hold because the game's master-mode action is a long press. Confirm both behaviors in-game before relying on them.
 
 ## 5. Understand and test the faders
 
@@ -52,7 +52,7 @@ Ship Controls has five faders configured as 10-detent keyboard controls:
 
 These are **not analog axes** and do not read the game's current setting back into the slider. Moving a fader across detents sends the configured increase/decrease hotkey once per detent crossed. The app sends these hotkeys only while Star Citizen is the foreground application. Personal Controls leaves all five faders unassigned.
 
-Before testing, confirm that each increase/decrease key is actually bound to the intended action in your current game settings. Test small movements first in a safe situation. If a hotkey is unbound or does something unexpected, stop using that fader until the binding is corrected.
+The Engines, Shields, and Weapons fader pairs match published Alpha 4.10.2 defaults. The Speed Limiter and Acceleration Limiter pairs (Alt+F8/F9 and Alt+F10/F11) are custom keyboard bindings, not published defaults; assign those pairs to the intended limiter actions in Star Citizen before testing them. Confirm every increase/decrease key in your current game settings. Test small movements first in a safe situation. If a hotkey is unbound or does something unexpected, stop using that fader until the binding is corrected.
 
 All three knobs and both rollers are intentionally unassigned.
 
