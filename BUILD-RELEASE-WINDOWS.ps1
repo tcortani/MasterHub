@@ -1,4 +1,4 @@
-# Builds the pinned MasterHub engine and creates a Windows x64 installer.
+# Builds the pinned MasterControl engine and creates a Windows x64 installer.
 # Run from the repository root on Windows with .NET 10 and Inno Setup 6 installed.
 $ErrorActionPreference = "Stop"
 $solution = "engine/MasterHub.slnx"
@@ -30,6 +30,6 @@ $source = (Resolve-Path publish).Path
 $iss = "engine/installer/MasterHub.iss"
 & $iscc "/DAppVersion=$version" "/DSourceDir=$source" $iss
 if ($LASTEXITCODE -ne 0) { throw "Installer build failed." }
-Compress-Archive -Path publish/MasterHub.Avalonia.exe,publish/masterhub-cli.exe -DestinationPath MasterHub-Windows-x64-Portable.zip -CompressionLevel Optimal -Force
-Write-Host "Installer: engine/installer-out/MasterHub-Setup-$version.exe"
-Write-Host "Portable: MasterHub-Windows-x64-Portable.zip"
+Compress-Archive -Path publish/MasterHub.Avalonia.exe,publish/masterhub-cli.exe -DestinationPath MasterControl-Windows-x64-Portable.zip -CompressionLevel Optimal -Force
+Write-Host "Installer: engine/installer-out/MasterControl-Setup-$version.exe"
+Write-Host "Portable: MasterControl-Windows-x64-Portable.zip"
