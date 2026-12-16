@@ -23,8 +23,8 @@ jobs:
       - name: Pin MasterControl engine branding revision
         shell: pwsh
         run: |
-          git -C engine fetch origin cde7e330a98b0ba899bed1d9a6b31c187654a8ba
-          git -C engine checkout --detach cde7e330a98b0ba899bed1d9a6b31c187654a8ba
+          git -C engine fetch origin 67de7b8e800c097f991f293e9a482b40168aeebe
+          git -C engine checkout --detach 67de7b8e800c097f991f293e9a482b40168aeebe
 
       - name: Configure clean installer behavior
         shell: pwsh
