@@ -1,17 +1,16 @@
 # Star Citizen MasterHUB layout
 
-Both profiles are Star Citizen profiles. Neither contains Windows, audio, media, brightness, or desktop shortcuts.
+Both profiles are dedicated to Star Citizen. Both have 15 LCD keys with bundled Lucide vector icons, labels, and coordinated colors. The icon library is packaged with MasterHUB; no separate image files are required.
 
 ## Profiles
-- **Ship Controls** (`star-citizen-cockpit`): in-cockpit and ship operation.
-- **Personal Controls** (`personal-controls`): on-foot and general in-game quick actions.
-- The dial press switches between the two profiles. The dial rotation selects Flight, Combat, Navigation, Ground, Engineering, and Tactical Command Bridge views.
 
-## Ship Controls — 15 LCD keys
+- **Ship Controls** (`star-citizen-cockpit`): ship and cockpit actions.
+- **Personal Controls** (`personal-controls`): on-foot and general in-game actions.
+- Pressing the rotary dial switches between the two profiles.
 
-The current labels and key assignments are a draft inherited from the earlier cockpit layout. The keys use game-oriented hotkey mode, but the actual Star Citizen bindings have not been verified against the user's in-game Keybindings screen. Treat every assignment as provisional until checked.
+## Ship Controls — 15 keys
 
-| Position | Label | Draft key |
+| Position | Label | Configured key |
 |---:|---|---|
 | 1 | MOBIGLAS | F1 |
 | 2 | STARMAP | F2 |
@@ -29,36 +28,58 @@ The current labels and key assignments are a draft inherited from the earlier co
 | 14 | ENGINES | I |
 | 15 | SHIELDS | O |
 
-## Personal Controls — 15 LCD keys
+These are the configured profile bindings, not a claim that they match every player's current Star Citizen keybindings. Verify them in the game's Keybindings menu before relying on them.
 
-The 15 positions are assigned to published Alpha 4.10 default on-foot actions: F, I, F1, F2, F11, F12, 1, 2, 3, 4, G, R, T, Space, and Ctrl. The INTERACT F key sends a 500 ms hold to open the interaction interface. Verify them against the in-game Keybindings screen if custom binds or later patches have changed defaults.
+## Personal Controls — 15 keys
+
+| Position | Label | Configured key |
+|---:|---|---|
+| 1 | INTERACT | F (500 ms hold) |
+| 2 | INVENTORY | I |
+| 3 | MOBIGLAS | F1 |
+| 4 | STARMAP | F2 |
+| 5 | COMMS | F11 |
+| 6 | CHAT | F12 |
+| 7 | SIDEARM | 3 |
+| 8 | PRIMARY | 1 |
+| 9 | SECONDARY | 2 |
+| 10 | GADGET | 4 |
+| 11 | GRENADE | G |
+| 12 | RELOAD | R |
+| 13 | FLASHLIGHT | T |
+| 14 | JUMP | Space |
+| 15 | PRONE | Ctrl |
+
+These are the configured profile bindings. Check the in-game Keybindings menu if custom binds or game updates have changed the defaults.
 
 ## Five faders
 
-All five are unassigned in both profiles. The current MasterHUB engine only routes faders to Windows audio targets; it does not expose analog game axes. They must not be presented as analog shield/power controls until a genuine game-input implementation exists and is validated.
+The Ship Controls profile assigns five faders as 10-detent keyboard controls. They send one configured increase/decrease hotkey per detent crossed; they are not analog axes. Input is gated so hotkeys are sent only while Star Citizen is the foreground application.
 
-## Two rollers
+| Fader | Increase | Decrease |
+|---|---|---|
+| Engines | F6 | Alt+F6 |
+| Shields | F7 | Alt+F7 |
+| Weapons | F5 | Alt+F5 |
+| Speed limiter | Alt+F8 | Alt+F9 |
+| Acceleration limiter | Alt+F10 | Alt+F11 |
 
-Both are unassigned. The user does not use the rollers.
+Personal Controls leaves all five faders unassigned. These hotkeys must match the bindings configured in Star Citizen before use.
 
-## Three knobs
+## Knobs and rollers
 
-All rotation and press actions are unassigned pending game-specific input support and final mapping. No knob controls Windows audio or brightness.
+All three knobs remain unassigned. Both rollers remain unassigned, as requested.
 
-## Dial / Command Bridge
+## Rotary dial and circular HUD
 
-The dial press toggles between Ship Controls and Personal Controls. Rotation cycles Flight, Combat, Navigation, Ground, Engineering, and Tactical views. The maintained engine fork reads the local Star Citizen gRPC stream at 127.0.0.1:2942 and renders actual ship values to the 240×240 dial display. Rotation selects Flight, Combat, Navigation, Ground, Engineering, and Tactical. The integration is read-only and reports NO TELEMETRY when the game does not expose data.
+- The rotary display is a **small circular screen**. The HUD is clipped to a circular active area so its artwork and text stay inside the round display.
+- Rotate the dial to cycle Flight, Combat, Navigation, Ground, Engineering, and Tactical.
+- Press the dial to switch between Ship Controls and Personal Controls.
+- The HUD includes a segmented perimeter status ring for shields, engines, and weapons, with clear normal, caution/unavailable, and offline/critical colors.
+- Mode pages show live flight, combat, navigation, ground, engineering, and tactical telemetry when available.
 
-## Implementation status
+## Telemetry and safety
 
-- [x] Remove Windows audio and brightness assignments from both profiles.
-- [x] Leave rollers unused.
-- [x] Make both profiles Star Citizen profiles.
-- [x] Configure dial press as the profile switch.
-- [ ] Add safe game-specific knob input.
-- [ ] Implement true analog fader output and verify anti-cheat compatibility before using it.
-- [x] Read the local Star Citizen telemetry gRPC stream without game-memory access or game modification.
-- [x] Render Command Bridge Flight, Combat, Navigation, Ground, Engineering, and Tactical modes on the physical dial.
-- [x] Assign published Alpha 4.10 default on-foot keybindings to Personal Controls; verify against the in-game keybinding screen before relying on them.
+The engine reads Star Citizen's local gRPC telemetry endpoint at `127.0.0.1:2942`. The integration is read-only: it does not read game memory, modify game files, or send controls through the telemetry API. If telemetry is unavailable, the HUD shows a no-telemetry or standby state rather than inventing readings. The local telemetry API is unofficial and patch-sensitive.
 
-No telemetry values will be fabricated. Do not rely on unverified bindings for flight-critical operations.
+The faders send keyboard hotkeys, not analog axes. Keep existing keyboard/controller controls available until the bindings have been verified in-game and the physical MasterHUB has been tested.
