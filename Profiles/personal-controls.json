@@ -301,7 +301,7 @@
       "TargetType": "None",
       "TargetProcessName": "",
       "DisplayTarget": "UNASSIGNED",
-      "ColorHex": "#28A9D6",
+      "ColorHex": "#C58B45",
       "Brightness": 0
     },
     {
@@ -309,7 +309,7 @@
       "TargetType": "None",
       "TargetProcessName": "",
       "DisplayTarget": "UNASSIGNED",
-      "ColorHex": "#B56BFF",
+      "ColorHex": "#D49A4F",
       "Brightness": 0
     },
     {
@@ -317,7 +317,7 @@
       "TargetType": "None",
       "TargetProcessName": "",
       "DisplayTarget": "UNASSIGNED",
-      "ColorHex": "#55C98A",
+      "ColorHex": "#B87A36",
       "Brightness": 0
     },
     {
@@ -325,7 +325,7 @@
       "TargetType": "None",
       "TargetProcessName": "",
       "DisplayTarget": "UNASSIGNED",
-      "ColorHex": "#E5A84B",
+      "ColorHex": "#E0A75B",
       "Brightness": 0
     },
     {
@@ -333,7 +333,7 @@
       "TargetType": "None",
       "TargetProcessName": "",
       "DisplayTarget": "UNASSIGNED",
-      "ColorHex": "#000000",
+      "ColorHex": "#A96F32",
       "Brightness": 0
     }
   ],
