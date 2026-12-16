@@ -5,6 +5,8 @@ $solution = "engine/MasterHub.slnx"
 if (-not (Test-Path $solution)) {
   throw "Hardware engine submodule is missing. Run: git submodule update --init --recursive"
 }
+git -C engine fetch origin cde7e330a98b0ba899bed1d9a6b31c187654a8ba
+git -C engine checkout --detach cde7e330a98b0ba899bed1d9a6b31c187654a8ba
 dotnet build $solution --nologo -c Release
 if ($LASTEXITCODE -ne 0) { throw "Build failed." }
 
