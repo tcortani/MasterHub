@@ -152,7 +152,7 @@ foreach ($item in $profiles) {
             @{ Label = "VTOL"; Hotkey = "K"; Icon = "plane" },
             @{ Label = "LIGHTS"; Hotkey = "L"; Icon = "lightbulb" },
             @{ Label = "DECOUPLE"; Hotkey = "C"; Icon = "orbit" },
-            @{ Label = "NAV MODE"; Hotkey = "B"; Icon = "navigation" },
+            @{ Label = "NAV MODE"; Hotkey = "B"; Icon = "navigation"; HoldMs = 500 },
             @{ Label = "CHAFF"; Hotkey = "J"; Icon = "shield" },
             @{ Label = "DECOY"; Hotkey = "H"; Icon = "target" },
             @{ Label = "GIMBAL"; Hotkey = "G"; Icon = "crosshair" },
