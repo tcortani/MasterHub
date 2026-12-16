@@ -347,7 +347,7 @@
     {
       "Index": 1,
       "Action": "None",
-      "ColorHex": "#E5A84B",
+      "ColorHex": "#55B9E2",
       "Brightness": 0
     }
   ],
@@ -368,7 +368,7 @@
       "PressAction": "None",
       "PressActionParameter": "",
       "LedMode": "Static",
-      "ColorHex": "#55C98A",
+      "ColorHex": "#4F8EC4",
       "Brightness": 0,
       "Speed": 50
     },
@@ -378,7 +378,7 @@
       "PressAction": "None",
       "PressActionParameter": "",
       "LedMode": "Static",
-      "ColorHex": "#E5A84B",
+      "ColorHex": "#79C7E8",
       "Brightness": 0,
       "Speed": 50
     }
