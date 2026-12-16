@@ -87,7 +87,7 @@ jobs:
           $bundle = Join-Path $PWD "profile-bundle"
           New-Item -ItemType Directory -Path "$bundle/Profiles","$bundle/StarCitizen" -Force | Out-Null
           Copy-Item Profiles/star-citizen-cockpit.json,Profiles/personal-controls.json,Profiles/README.md -Destination "$bundle/Profiles"
-          Copy-Item INSTALL-PROFILES.ps1,QUICKSTART.md -Destination $bundle
+          Copy-Item INSTALL-PROFILES.ps1,QUICKSTART.md,CUSTOMIZING-PROFILES.md -Destination $bundle
           Copy-Item StarCitizen/PROFILE-LAYOUT.md,StarCitizen/README.md -Destination "$bundle/StarCitizen"
           Compress-Archive -Path "$bundle/*" -DestinationPath MasterHub-StarCitizen-Profiles.zip -CompressionLevel Optimal -Force
 
