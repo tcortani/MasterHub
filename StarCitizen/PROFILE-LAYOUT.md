@@ -63,6 +63,8 @@ These mappings were cross-checked against published Star Citizen 4.10.2 default-
 
 ## Five faders
 
+**Live icon states:** the LANDING and VTOL keys swap only their icon when the local telemetry stream reports the corresponding gear/VTOL state. If telemetry is unavailable or a state is unknown, the profile's original icon remains visible. No weapon names or personal loadout items are inferred; the current telemetry feed does not expose those reliably.
+
 The Ship Controls profile assigns five faders as 10-detent keyboard controls. They send one configured increase/decrease hotkey per detent crossed; they are **not analog axes**, do not transmit a continuous value, and do not read the game's current value back into the fader. Input is gated so hotkeys are sent only while Star Citizen is the foreground application.
 
 | Fader | Increase | Decrease |
