@@ -183,7 +183,7 @@
     {
       "Index": 9,
       "Action": "Hotkey",
-      "ActionParameter": "4",
+      "ActionParameter": "5",
       "CustomTitle": "",
       "CustomSubtitle": "GADGET",
       "BackgroundColorHex": "#80521B",
@@ -571,7 +571,7 @@
         {
           "Index": 9,
           "Action": "Hotkey",
-          "ActionParameter": "4",
+          "ActionParameter": "5",
           "CustomTitle": "",
           "CustomSubtitle": "GADGET",
           "BackgroundColorHex": "#80521B",
