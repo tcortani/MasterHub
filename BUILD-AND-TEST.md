@@ -1,4 +1,4 @@
-# Building MasterHub for Windows
+# Building MasterControl for Windows
 
 The GitHub Actions workflow **Windows build and installer** runs on every push to `main` and can also be started manually from the Actions tab.
 
@@ -6,7 +6,7 @@ It checks out the maintained hardware-engine fork, builds the .NET solution, run
 
 ## Downloading a tested build
 
-Open the [workflow page](https://github.com/tcortani/MasterHub/actions/workflows/windows-build.yml), choose the newest successful run, and download the `MasterHub-Windows-x64` artifact. Extract the downloaded ZIP before running `MasterHub-Setup-*.exe`. The artifact contains the installer, portable ZIP, and profile-only ZIP. Artifacts are retained for 90 days; use a successful run and avoid expired or failed runs.
+Open the [workflow page](https://github.com/tcortani/MasterHub/actions/workflows/windows-build.yml), choose the newest successful run, and download the `MasterControl-Windows-x64` artifact. Extract the downloaded ZIP before running `MasterControl-Setup-*.exe`. The artifact contains the installer, portable ZIP, and profile-only ZIP. Artifacts are retained for 90 days; use a successful run and avoid expired or failed runs.
 
 The workflow currently publishes Actions artifacts rather than a separately versioned GitHub Release. This avoids presenting an untagged or unverified build as a stable release. A release asset should only be published after an explicit version/tag and release process are established.
 
