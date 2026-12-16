@@ -333,7 +333,7 @@
       "TargetType": "Process",
       "TargetProcessName": "SC|ACCELERATION LIMITER|Alt+F10|Alt+F11",
       "DisplayTarget": "ACCELERATION LIMITER",
-      "ColorHex": "#000000",
+      "ColorHex": "#E8755A",
       "Brightness": 0
     }
   ],
