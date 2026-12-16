@@ -7,6 +7,7 @@ A Windows x64 application for the Cooler Master MasterHUB Creator Kit, based on 
 - Two dedicated Star Citizen profiles: **Ship Controls** (blue/cyan) and **Personal Controls** (amber/gold).
 - Fifteen LCD keys in each profile, with bundled Lucide vector icons.
 - Dial press switches between the two profiles; dial rotation cycles six Command Bridge views.
+- Ship Controls LANDING and VTOL icons reflect live telemetry when those states are reliably reported; unknown states retain the original icon.
 - Five Ship Controls faders send configured keyboard hotkeys only while Star Citizen is the foreground application. They are stepped hotkey controls, **not analog axes**.
 - All three knobs and both rollers remain unassigned.
 
