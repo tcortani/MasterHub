@@ -9,4 +9,4 @@ The Windows installer installs both profiles automatically. The optional `Master
 
 The script copies the two Star Citizen JSON profiles into `%APPDATA%\MasterHub\profiles`, backing up same-named files first. It does not alter unrelated profiles, credentials, or other settings.
 
-Both profiles are exclusively for Star Citizen. The Command Bridge dial shows real telemetry and rotates through Flight, Combat, Navigation, Ground, Engineering, and Tactical. The five faders and three knobs remain unassigned until safe game-input support exists; both rollers are unused by design.
+Both profiles are exclusively for Star Citizen. The Command Bridge dial shows live telemetry when the game's local API is available and rotates through Flight, Combat, Navigation, Ground, Engineering, and Tactical. The Ship Controls profile assigns five keyboard-hotkey faders; they are not analog axes. Personal Controls leaves the faders unassigned. All three knobs and both rollers remain unassigned.
