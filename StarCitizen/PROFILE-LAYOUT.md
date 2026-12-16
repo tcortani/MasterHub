@@ -15,6 +15,8 @@ Both profiles are dedicated to Star Citizen. Both have 15 LCD keys with bundled 
 - **Personal Controls** (`personal-controls`): on-foot and general in-game actions.
 - Pressing the rotary dial switches between the two profiles.
 
+For adding other game, home-computer, or family layouts, see the [customization guide](../CUSTOMIZING-PROFILES.md). It explains how to change button and dial artwork, create profiles, link apps for automatic switching, and package images with a profile.
+
 ## Ship Controls — 15 keys
 
 | Position | Label | Configured key |
