@@ -1,42 +1,80 @@
 # MasterHub quick start
 
-## 1. Download the one-click installer
+This guide takes you from download to a cautious first in-game test. Keep your normal keyboard/controller controls available until the Creator Kit mappings have been verified.
 
-Open the repository's **Actions** tab and select the latest successful **Windows build and installer** run. Download and extract the `MasterHub-Windows-x64` artifact. Run `MasterHub-Setup-*.exe`.
+## 1. Download and install
 
-The installer installs MasterHub and both Star Citizen profiles in one pass. It backs up existing copies of the two profile files before replacing them, preserves the rest of your settings, then offers to launch MasterHub. No separate profile-install step is needed.
+1. Open the [Windows build and installer workflow](https://github.com/tcortani/MasterHub/actions/workflows/windows-build.yml).
+2. Open the newest run with a green **Success** status.
+3. Scroll to **Artifacts** and download **MasterHub-Windows-x64**.
+4. Extract the ZIP you downloaded.
+5. Run `MasterHub-Setup-*.exe` and follow the installer.
 
-The app is self-contained for Windows x64; a separate .NET runtime installation should not be required.
+The package includes MasterHub and both Star Citizen profiles. The installer backs up existing copies of the two profile files before replacing them and preserves unrelated settings. A separate profile-install step is not required. The app is published self-contained for Windows x64, so a separate .NET runtime installation should not be needed.
 
-## 2. Select your profile
+If Windows displays a security prompt, verify that the installer came from the repository's successful workflow artifact before choosing whether to run it.
 
-On a fresh install, **Star Citizen - Personal Controls** opens first. If you already have MasterHub settings, your existing active profile is preserved. Choose **Star Citizen - Ship Controls** for cockpit actions; press the dial to switch between the two. Personal Controls means on-foot/general Star Citizen actions, not Windows desktop functions.
+## 2. Connect and confirm the hardware
 
-## 3. Connect the Creator Kit
+- Connect the MasterHUB base and the modules you intend to use.
+- Launch MasterHub.
+- Confirm that the expected 15 LCD keys and rotary dial appear.
+- If the hardware is not detected, stop here; do not change firmware, reset the device, or alter calibration as a troubleshooting shortcut.
 
-Connect the base station and modules. Confirm MasterHub detects the 15 LCD keys and dial. Check that the dial press switches profiles.
+## 3. Choose a profile
 
-The dial display is the **Command Bridge**, rendered for the small circular screen. Rotate it to cycle Flight, Combat, Navigation, Ground, Engineering, and Tactical. Press the dial to switch profiles. It displays real telemetry only; if the game's local API is unavailable, it shows **NO TELEMETRY**.
+- **Star Citizen - Ship Controls** is the blue/cyan cockpit profile.
+- **Star Citizen - Personal Controls** is the amber/gold on-foot/general in-game profile.
+- Press the dial to switch between the two profiles.
+- Rotate the dial to cycle the Command Bridge pages: Flight, Combat, Navigation, Ground, Engineering, and Tactical.
 
-## 4. Enable Star Citizen telemetry
+The profiles are dedicated to Star Citizen; they are not Windows desktop shortcut profiles. On a fresh install Personal Controls may open first. If MasterHub already has settings, the existing active profile may be preserved.
 
-For Star Citizen **4.10.3 LIVE**, close the game and RSI Launcher completely, including the system-tray icon. Open PowerShell and run:
+## 4. Verify key bindings before flying
 
-```powershell
-setx GRPC_CLIENT_SERVER_ENABLED true
-```
+Open Star Citizen's current **Options / Keybindings** screen and compare the configured keys with your actual bindings. The profiles are configurations, not a guarantee that every key matches your custom setup or the current game patch.
 
-Restart the RSI Launcher and game, then spawn your character. The game's local telemetry service should become available to MasterHub. This integration is read-only.
+Test one key at a time in a safe location. Keep your keyboard/controller available. If an action does not match, correct the binding in Star Citizen or adjust the profile only after confirming which binding you want.
 
-The current **5.0 PTU** builds may not start the local telemetry service at all. If the dial reports NO TELEMETRY on those builds, that is a game-side limitation, not a missing MasterHub setting. The local API is unofficial and can change between patches.
+Personal Controls' INTERACT key is configured as a 500 ms hold. Confirm that hold behavior feels right before depending on it.
 
-## 5. Verify controls before relying on them
+## 5. Understand and test the faders
 
-- Ship Controls contains a provisional cockpit mapping. Compare it with your current in-game Keybindings.
-- Personal Controls uses published Alpha 4.10 default on-foot bindings. Verify them if you have custom bindings or a later patch.
-- Ship Controls assigns five 10-detent keyboard faders: Engines F6 / Alt+F6; Shields F7 / Alt+F7; Weapons F5 / Alt+F5; Speed limiter Alt+F8 / Alt+F9; Acceleration limiter Alt+F10 / Alt+F11. They send hotkeys only while Star Citizen is the foreground app; they are not analog axes. Personal Controls leaves the faders unassigned. All three knobs and both rollers remain unassigned.
-- Keep your normal keyboard/controller controls available until every key has been checked in game.
+Ship Controls has five faders configured as 10-detent keyboard controls:
+
+| Fader | Increase hotkey | Decrease hotkey |
+|---|---|---|
+| Engines | F6 | Alt+F6 |
+| Shields | F7 | Alt+F7 |
+| Weapons | F5 | Alt+F5 |
+| Speed limiter | Alt+F8 | Alt+F9 |
+| Acceleration limiter | Alt+F10 | Alt+F11 |
+
+These are **not analog axes** and do not read the game's current setting back into the slider. Moving a fader across detents sends the configured increase/decrease hotkey once per detent crossed. The app sends these hotkeys only while Star Citizen is the foreground application. Personal Controls leaves all five faders unassigned.
+
+Before testing, confirm that each increase/decrease key is actually bound to the intended action in your current game settings. Test small movements first in a safe situation. If a hotkey is unbound or does something unexpected, stop using that fader until the binding is corrected.
+
+All three knobs and both rollers are intentionally unassigned.
+
+## 6. Telemetry and the Command Bridge
+
+The Command Bridge reads the game's local telemetry service when that service is available. Telemetry is read-only and optional: it does not control the ship, and the LCD key profiles/fader hotkeys do not depend on telemetry.
+
+The local Star Citizen telemetry interface is unofficial and can change between game versions. **Do not rely on old version-specific instructions, registry edits, environment-variable commands, or PTU workarounds.** First confirm that the current Star Citizen client/build exposes the local telemetry service and that any required setup is documented for that exact build by a current RSI source. Then launch the game and check the dial. If the service is unavailable, MasterHub should show a no-telemetry/standby state rather than inventing readings. This does not by itself mean the key controls are broken.
+
+## 7. First-session sign-off
+
+Before relying on the setup, check each item:
+
+- [ ] MasterHub detects the Creator Kit and all intended modules.
+- [ ] Both profiles load and dial press switches between them.
+- [ ] Dial rotation changes the Command Bridge page.
+- [ ] Every key tested matches its intended in-game action.
+- [ ] The INTERACT hold behaves as expected.
+- [ ] Each fader's increase/decrease binding is verified and tested with a small movement.
+- [ ] Knobs and rollers remain unassigned.
+- [ ] Telemetry either displays live data or clearly reports that it is unavailable.
 
 ## Optional profile-only install
 
-The separate `MasterHub-StarCitizen-Profiles.zip` is included for updating profiles without reinstalling the application. Extract it and run `INSTALL-PROFILES.ps1`.
+The separate `MasterHub-StarCitizen-Profiles.zip` is for updating the profile files without reinstalling the application. Extract it and run `INSTALL-PROFILES.ps1`.
