@@ -10,7 +10,7 @@ $iconResourcePath = Join-Path $root "engine/src/MasterHub.Core/Rendering/Icons/l
 if ($faderSource -notmatch "IsStarCitizenForeground" -or $faderSource -notmatch "HandleStarCitizenFader" -or $faderSource -notmatch "HotkeySendMode.ForGames" -or $faderSource -notmatch "GetWindowThreadProcessId") {
     throw "Star Citizen fader handling must use foreground-window gating and game scan-code hotkeys."
 }
-if ($dialInputSource -notmatch "DisplayWidget, \\"CommandBridge\\"" -or $dialInputSource -notmatch "CycleCommandBridgeMode\(delta\)") {
+if ($dialInputSource -notmatch 'DisplayWidget,\s*"CommandBridge"' -or $dialInputSource -notmatch 'CycleCommandBridgeMode\(delta\)') {
     throw "Dial rotation must cycle the Command Bridge modes through the hardware event handler."
 }
 if ($initSource -notmatch "_starCitizenTelemetry\.Updated \+= OnStarCitizenTelemetryUpdated" -or $initSource -notmatch "_starCitizenTelemetry\.Start\(\)") {
