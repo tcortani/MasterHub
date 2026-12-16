@@ -32,9 +32,9 @@ The profiles are dedicated to Star Citizen; they are not Windows desktop shortcu
 
 ## 4. Verify key bindings before flying
 
-Open Star Citizen's current **Options / Keybindings** screen and compare the configured keys with your actual bindings. The profiles are configurations, not a guarantee that every key matches your custom setup or the current game patch.
+Open Star Citizen's current **Options / Keybindings** screen and compare every configured key with your actual bindings. The Personal Controls defaults now use Sidearm 1, Primary 2, Secondary 3, and Prone X, cross-checked against published Alpha 4.10.2 default-key references. If you changed any bindings, your local settings take precedence. The profiles cannot inspect or automatically import your personal keymap.
 
-Test one key at a time in a safe location. Keep your keyboard/controller available. If an action does not match, correct the binding in Star Citizen or adjust the profile only after confirming which binding you want.
+Test one key at a time in a safe location. In particular, verify all weapon slots, grenade, reload, flashlight, jump, and prone. Keep your keyboard/controller available. If an action does not match, correct the binding in Star Citizen or adjust the profile only after confirming which binding you want. Do not treat the published default list as proof of your personal configuration.
 
 Personal Controls' INTERACT key is configured as a 500 ms hold. Confirm that hold behavior feels right before depending on it.
 
@@ -67,6 +67,11 @@ The local Star Citizen telemetry interface is unofficial and can change between 
 Before relying on the setup, check each item:
 
 - [ ] MasterControl detects the Creator Kit and all intended modules.
+- [ ] Press every LCD key once and confirm the matching key index is received; confirm no key is stuck or double-triggering.
+- [ ] Rotate and press the dial; confirm each detent and press is registered once.
+- [ ] Move each fader through its range; confirm smooth readings and no unexpected hotkeys outside Star Citizen.
+- [ ] Rotate and press each knob and roller; confirm input is detected even though these controls are intentionally unassigned in the profiles.
+- [ ] Disconnect and reconnect the Creator Kit once; confirm modules recover without restarting Windows.
 - [ ] Both profiles load and dial press switches between them.
 - [ ] Dial rotation changes the Command Bridge page.
 - [ ] Every key tested matches its intended in-game action.
