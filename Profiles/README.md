@@ -5,7 +5,7 @@ The Windows installer installs both Star Citizen profiles automatically. The opt
 1. Extract the profile bundle.
 2. Run `INSTALL-PROFILES.ps1`.
 3. Open MasterHub and select **Star Citizen - Ship Controls** or **Star Citizen - Personal Controls**.
-4. Press the dial to switch profiles.
+4. **Personal Controls** is the editable Home/default profile and opens first; **Ship Controls** is the built-in companion profile. Press the dial to switch profiles.
 
 The script copies the two Star Citizen JSON profiles into `%APPDATA%\MasterHub\profiles`, backing up same-named files first. It does not alter unrelated profiles, credentials, or other settings.
 
