@@ -31,6 +31,23 @@ $iconFile = [IO.File]::OpenRead($iconResourcePath)
 $iconGzip = [IO.Compression.GzipStream]::new($iconFile, [IO.Compression.CompressionMode]::Decompress)
 $iconReader = [IO.StreamReader]::new($iconGzip)
 try { $iconText = $iconReader.ReadToEnd() } finally { $iconReader.Dispose(); $iconGzip.Dispose(); $iconFile.Dispose() }
+function Get-RelativeLuminance([string]$hex) {
+    $channels = @(
+        [Convert]::ToInt32($hex.Substring(1, 2), 16) / 255.0,
+        [Convert]::ToInt32($hex.Substring(3, 2), 16) / 255.0,
+        [Convert]::ToInt32($hex.Substring(5, 2), 16) / 255.0
+    )
+    $linear = @($channels | ForEach-Object {
+        if ($_ -le 0.04045) { $_ / 12.92 } else { [Math]::Pow(($_ + 0.055) / 1.055, 2.4) }
+    })
+    return (0.2126 * $linear[0]) + (0.7152 * $linear[1]) + (0.0722 * $linear[2])
+}
+function Get-ContrastRatio([string]$foreground, [string]$background) {
+    $a = Get-RelativeLuminance $foreground
+    $b = Get-RelativeLuminance $background
+    if ($a -lt $b) { $swap = $a; $a = $b; $b = $swap }
+    return ($a + 0.05) / ($b + 0.05)
+}
 $iconNames = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
 foreach ($line in ($iconText -split "`n")) {
     $parts = $line.TrimEnd("`r") -split '\|', 3
@@ -61,8 +78,20 @@ foreach ($item in $profiles) {
     foreach ($key in (@($p.Keys) + @($p.Pages[0].Keys))) {
         if ([string]$key.ImagePath -notmatch "^lucide:([a-z0-9-]+)$") { throw "$($item.Name) key $($key.Index) is missing its bundled icon image." }
         if (-not $iconNames.Contains($Matches[1])) { throw "$($item.Name) key $($key.Index) references unknown icon $($Matches[1])." }
+        foreach ($colorField in @("BackgroundColorHex", "TextColorHex", "SubtitleColorHex")) {
+            if ([string]$key.$colorField -notmatch "^#[0-9A-Fa-f]{6}$") { throw "$($item.Name) key $($key.Index) has an invalid $colorField." }
+        }
+        foreach ($colorField in @("TextColorHex", "SubtitleColorHex")) {
+            $contrast = Get-ContrastRatio ([string]$key.$colorField) ([string]$key.BackgroundColorHex)
+            if ($contrast -lt 4.5) { throw "$($item.Name) key $($key.Index) $colorField contrast is below 4.5:1 ($([Math]::Round($contrast, 2)):1)." }
+        }
     }
     if (@($p.Sliders).Count -ne 5) { throw "$($item.Name) must contain 5 faders." }
+    foreach ($slider in $p.Sliders) {
+        if ([string]$slider.ColorHex -notmatch "^#[0-9A-Fa-f]{6}$" -or $slider.ColorHex -eq "#000000") {
+            throw "$($item.Name) fader $($slider.Index + 1) must have a visible non-black color."
+        }
+    }
     if (@($p.Rollers).Count -ne 2) { throw "$($item.Name) must contain 2 rollers." }
     if (@($p.Knobs).Count -ne 3) { throw "$($item.Name) must contain 3 knobs." }
     $invalidDeckActions = @($p.Keys | Where-Object { $_.Action -notin $deckNames })
