@@ -89,7 +89,8 @@ foreach ($item in $profiles) {
     if (@($p.Sliders).Count -ne 5) { throw "$($item.Name) must contain 5 faders." }
     foreach ($slider in $p.Sliders) {
         if ([string]$slider.ColorHex -notmatch "^#[0-9A-Fa-f]{6}$" -or $slider.ColorHex -eq "#000000") {
-            throw "$($item.Name) fader $($slider.Index + 1) must have a visible non-black color."
+            $faderNumber = [int]$slider.Index + 1
+            throw "$($item.Name) fader $faderNumber must have a visible non-black color."
         }
     }
     if (@($p.Rollers).Count -ne 2) { throw "$($item.Name) must contain 2 rollers." }
@@ -132,6 +133,64 @@ foreach ($item in $profiles) {
     $indices = @($p.Keys | ForEach-Object { [int]$_.Index } | Sort-Object)
     if (($indices -join ",") -ne "0,1,2,3,4,5,6,7,8,9,10,11,12,13,14") {
         throw "$($item.Name) key indices are not a complete 0-14 set."
+    }
+    if (@($p.Pages).Count -ne 1) { throw "$($item.Name) must keep the single 15-key control page; HUD modes are separate." }
+    $expectedKeys = if ($item.Id -eq "star-citizen-cockpit") {
+        @(
+            @{ Label = "MOBIGLAS"; Hotkey = "F1"; Icon = "compass" },
+            @{ Label = "STARMAP"; Hotkey = "F2"; Icon = "map" },
+            @{ Label = "COMMS"; Hotkey = "F11"; Icon = "radio" },
+            @{ Label = "CAMERA"; Hotkey = "F4"; Icon = "camera" },
+            @{ Label = "LANDING"; Hotkey = "N"; Icon = "plane-landing" },
+            @{ Label = "VTOL"; Hotkey = "K"; Icon = "plane" },
+            @{ Label = "LIGHTS"; Hotkey = "L"; Icon = "lightbulb" },
+            @{ Label = "DECOUPLE"; Hotkey = "C"; Icon = "orbit" },
+            @{ Label = "NAV MODE"; Hotkey = "B"; Icon = "navigation" },
+            @{ Label = "CHAFF"; Hotkey = "J"; Icon = "shield" },
+            @{ Label = "DECOY"; Hotkey = "H"; Icon = "target" },
+            @{ Label = "GIMBAL"; Hotkey = "G"; Icon = "crosshair" },
+            @{ Label = "POWER"; Hotkey = "U"; Icon = "zap" },
+            @{ Label = "ENGINES"; Hotkey = "I"; Icon = "gauge" },
+            @{ Label = "SHIELDS"; Hotkey = "O"; Icon = "shield-check" }
+        )
+    } else {
+        @(
+            @{ Label = "INTERACT"; Hotkey = "F"; Icon = "hand"; HoldMs = 500 },
+            @{ Label = "INVENTORY"; Hotkey = "I"; Icon = "backpack" },
+            @{ Label = "MOBIGLAS"; Hotkey = "F1"; Icon = "watch" },
+            @{ Label = "STARMAP"; Hotkey = "F2"; Icon = "map" },
+            @{ Label = "COMMS"; Hotkey = "F11"; Icon = "radio" },
+            @{ Label = "CHAT"; Hotkey = "F12"; Icon = "message-circle" },
+            @{ Label = "SIDEARM"; Hotkey = "3"; Icon = "crosshair" },
+            @{ Label = "PRIMARY"; Hotkey = "1"; Icon = "swords" },
+            @{ Label = "SECONDARY"; Hotkey = "2"; Icon = "target" },
+            @{ Label = "GADGET"; Hotkey = "4"; Icon = "package" },
+            @{ Label = "GRENADE"; Hotkey = "G"; Icon = "bomb" },
+            @{ Label = "RELOAD"; Hotkey = "R"; Icon = "refresh-cw" },
+            @{ Label = "FLASHLIGHT"; Hotkey = "T"; Icon = "flashlight" },
+            @{ Label = "JUMP"; Hotkey = "Space"; Icon = "move-up" },
+            @{ Label = "PRONE"; Hotkey = "Ctrl"; Icon = "person-standing" }
+        )
+    }
+    if ($p.Pages[0].Name -ne $(if ($item.Id -eq "star-citizen-cockpit") { "Flight" } else { "On Foot" })) {
+        throw "$($item.Name) has an unexpected control page name."
+    }
+    for ($i = 0; $i -lt 15; $i++) {
+        $key = $p.Keys[$i]
+        $expected = $expectedKeys[$i]
+        if ($key.CustomSubtitle -ne $expected.Label -or $key.Action -ne "Hotkey" -or $key.ActionParameter -ne $expected.Hotkey -or $key.ImagePath -ne "lucide:$($expected.Icon)") {
+            throw "$($item.Name) key $($i + 1) does not match its approved label, hotkey, and icon."
+        }
+        if ($key.HotkeySendMode -ne "ForGames" -or $key.PressMode -ne "OnPress" -or $key.StateMode -ne "Static") {
+            throw "$($item.Name) key $($i + 1) must remain a static game-only press action."
+        }
+        $expectedHold = if ($expected.ContainsKey("HoldMs")) { [int]$expected.HoldMs } else { 50 }
+        if ([int]$key.HotkeyHoldMs -ne $expectedHold) {
+            throw "$($item.Name) key $($i + 1) has an unexpected hotkey hold duration."
+        }
+    }
+    if ($p.LedColorHex -eq $null -or $p.LedColorHex -notmatch "^#[0-9A-Fa-f]{6}$") {
+        throw "$($item.Name) must have a valid profile LED color."
     }
     Write-Host "PASS: $($item.Name) — 15 keys, game-only profile, no desktop controls, rollers unused, dial profile toggle."
 }
