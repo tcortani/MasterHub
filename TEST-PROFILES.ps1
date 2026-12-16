@@ -5,6 +5,7 @@ $audioSource = Get-Content (Join-Path $root "engine/src/MasterHub.Core/Audio/Aud
 $dialInputSource = Get-Content (Join-Path $root "engine/src/MasterHub.Avalonia/ViewModels/Canvas/CanvasViewModel.ControlInput.cs") -Raw
 $bridgeSource = Get-Content (Join-Path $root "engine/src/MasterHub.Core/Rendering/ButtonImageRenderer.CommandBridge.cs") -Raw
 $initSource = Get-Content (Join-Path $root "engine/src/MasterHub.Avalonia/ViewModels/Canvas/CanvasViewModel.Initialization.cs") -Raw
+$faderSource = (Get-ChildItem (Join-Path $root "engine/src") -Recurse -File -Filter "*.cs" | ForEach-Object { Get-Content $_.FullName -Raw }) -join "`n"
 $iconResourcePath = Join-Path $root "engine/src/MasterHub.Core/Rendering/Icons/lucide.txt.gz"
 if ($faderSource -notmatch "IsStarCitizenForeground" -or $faderSource -notmatch "HandleStarCitizenFader" -or $faderSource -notmatch "HotkeySendMode.ForGames" -or $faderSource -notmatch "GetWindowThreadProcessId") {
     throw "Star Citizen fader handling must use foreground-window gating and game scan-code hotkeys."
