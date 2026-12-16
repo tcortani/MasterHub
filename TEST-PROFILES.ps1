@@ -2,7 +2,6 @@ $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $deckSource = Get-Content (Join-Path $root "engine/src/MasterHub.Core/Actions/DeckActionType.cs") -Raw
 $audioSource = Get-Content (Join-Path $root "engine/src/MasterHub.Core/Audio/AudioSessionItem.cs") -Raw
-$faderSource = Get-Content (Join-Path $root "engine/src/MasterHub.Avalonia/ViewModels/Canvas/CanvasViewModel.ControlInput.cs") -Raw
 $dialInputSource = Get-Content (Join-Path $root "engine/src/MasterHub.Avalonia/ViewModels/Canvas/CanvasViewModel.ControlInput.cs") -Raw
 $bridgeSource = Get-Content (Join-Path $root "engine/src/MasterHub.Core/Rendering/ButtonImageRenderer.CommandBridge.cs") -Raw
 $initSource = Get-Content (Join-Path $root "engine/src/MasterHub.Avalonia/ViewModels/Canvas/CanvasViewModel.Initialization.cs") -Raw
@@ -55,6 +54,9 @@ foreach ($item in $profiles) {
     if ($p.Name -ne $item.Name) { throw "Unexpected profile name in $($item.Path)" }
     if (@($p.Keys).Count -ne 15) { throw "$($item.Name) must contain exactly 15 keys." }
     if (@($p.Pages).Count -lt 1 -or @($p.Pages[0].Keys).Count -ne 15) { throw "$($item.Name) page 1 must contain 15 keys." }
+    $topLevelKeys = ConvertTo-Json -InputObject @($p.Keys) -Depth 20 -Compress
+    $pageKeys = ConvertTo-Json -InputObject @($p.Pages[0].Keys) -Depth 20 -Compress
+    if ($topLevelKeys -ne $pageKeys) { throw "$($item.Name) top-level keys and page 1 keys must match exactly." }
     foreach ($key in (@($p.Keys) + @($p.Pages[0].Keys))) {
         if ([string]$key.ImagePath -notmatch "^lucide:([a-z0-9-]+)$") { throw "$($item.Name) key $($key.Index) is missing its bundled icon image." }
         if (-not $iconNames.Contains($Matches[1])) { throw "$($item.Name) key $($key.Index) references unknown icon $($Matches[1])." }
