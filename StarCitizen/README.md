@@ -8,7 +8,7 @@ MOBIGLAS F1 · STARMAP F2 · COMMS F11 · CAMERA F4 · LANDING N · VTOL K · LI
 
 ## Personal Controls
 
-INTERACT F (500 ms hold) · INVENTORY I · MOBIGLAS F1 · STARMAP F2 · COMMS F11 · CHAT F12 · SIDEARM 1 · PRIMARY 2 · SECONDARY 3 · GADGET 4 · GRENADE G · RELOAD R · FLASHLIGHT T · JUMP Space · PRONE X.
+INTERACT F (500 ms hold) · INVENTORY I · MOBIGLAS F1 · STARMAP F2 · COMMS F11 · CHAT F12 · SIDEARM 3 · PRIMARY 1 · SECONDARY 2 · GADGET 4 · GRENADE G · RELOAD R · FLASHLIGHT T · JUMP Space · PRONE Ctrl.
 
 These are the profile's configured bindings. Verify them in the current in-game Keybindings menu if custom binds or patches have changed the defaults.
 
