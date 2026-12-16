@@ -2,6 +2,10 @@ $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $deckSource = Get-Content (Join-Path $root "engine/src/MasterHub.Core/Actions/DeckActionType.cs") -Raw
 $audioSource = Get-Content (Join-Path $root "engine/src/MasterHub.Core/Audio/AudioSessionItem.cs") -Raw
+$faderSource = Get-Content (Join-Path $root "engine/src/MasterHub.Avalonia/ViewModels/Canvas/CanvasViewModel.ControlInput.cs") -Raw
+if ($faderSource -notmatch "IsStarCitizenForeground" -or $faderSource -notmatch "HandleStarCitizenFader" -or $faderSource -notmatch "HotkeySendMode.ForGames" -or $faderSource -notmatch "GetWindowThreadProcessId") {
+    throw "Star Citizen fader handling must use foreground-window gating and game scan-code hotkeys."
+}
 $deckBody = [regex]::Match($deckSource, 'public enum DeckActionType\s*\{(?<body>[\s\S]*?)\n\}').Groups["body"].Value
 $rollerBody = [regex]::Match($deckSource, 'public enum RollerActionType\s*\{(?<body>[\s\S]*?)\n\}').Groups["body"].Value
 $audioBody = [regex]::Match($audioSource, 'enum AudioTargetType\s*\{(?<body>[\s\S]*?)\n\}').Groups["body"].Value
@@ -41,7 +45,22 @@ foreach ($item in $profiles) {
         if (@($p.Keys | Where-Object { $_.Action -ne "Hotkey" -or [string]::IsNullOrWhiteSpace($_.ActionParameter) }).Count -gt 0) { throw "Personal Controls must have 15 assigned Star Citizen hotkeys." }
         if (@($p.Pages[0].Keys | Where-Object { $_.Action -ne "Hotkey" -or [string]::IsNullOrWhiteSpace($_.ActionParameter) }).Count -gt 0) { throw "Personal Controls page 1 must have 15 assigned Star Citizen hotkeys." }
     }
-    if (@($p.Sliders | Where-Object { $_.TargetType -ne "None" }).Count -gt 0) { throw "$($item.Name) faders must not control Windows audio." }
+    if ($item.Id -eq "star-citizen-cockpit") {
+        $expectedFaders = @(
+            "SC|ENGINES|F6|Alt+F6",
+            "SC|SHIELDS|F7|Alt+F7",
+            "SC|WEAPONS|F5|Alt+F5",
+            "SC|SPEED LIMITER|Alt+F8|Alt+F9",
+            "SC|ACCELERATION LIMITER|Alt+F10|Alt+F11"
+        )
+        for ($i = 0; $i -lt 5; $i++) {
+            if ($p.Sliders[$i].Index -ne $i -or $p.Sliders[$i].TargetType -ne "Process" -or $p.Sliders[$i].TargetProcessName -ne $expectedFaders[$i]) {
+                throw "$($item.Name) fader $($i + 1) does not match its approved Star Citizen assignment."
+            }
+        }
+    } else {
+        if (@($p.Sliders | Where-Object { $_.TargetType -ne "None" }).Count -gt 0) { throw "$($item.Name) faders must remain unassigned outside the Star Citizen cockpit profile." }
+    }
     if (@($p.Rollers | Where-Object { $_.Action -ne "None" }).Count -gt 0) { throw "$($item.Name) rollers must remain unused." }
     if (@($p.Knobs | Where-Object { $_.RotateAction -ne "None" -or $_.PressAction -ne "None" }).Count -gt 0) { throw "$($item.Name) knobs must remain unassigned until game input support exists." }
     $indices = @($p.Keys | ForEach-Object { [int]$_.Index } | Sort-Object)
