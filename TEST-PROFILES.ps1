@@ -3,8 +3,35 @@ $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $deckSource = Get-Content (Join-Path $root "engine/src/MasterHub.Core/Actions/DeckActionType.cs") -Raw
 $audioSource = Get-Content (Join-Path $root "engine/src/MasterHub.Core/Audio/AudioSessionItem.cs") -Raw
 $faderSource = Get-Content (Join-Path $root "engine/src/MasterHub.Avalonia/ViewModels/Canvas/CanvasViewModel.ControlInput.cs") -Raw
+$dialInputSource = Get-Content (Join-Path $root "engine/src/MasterHub.Avalonia/ViewModels/Canvas/CanvasViewModel.ControlInput.cs") -Raw
+$bridgeSource = Get-Content (Join-Path $root "engine/src/MasterHub.Core/Rendering/ButtonImageRenderer.CommandBridge.cs") -Raw
+$initSource = Get-Content (Join-Path $root "engine/src/MasterHub.Avalonia/ViewModels/Canvas/CanvasViewModel.Initialization.cs") -Raw
+$iconResourcePath = Join-Path $root "engine/src/MasterHub.Core/Rendering/Icons/lucide.txt.gz"
 if ($faderSource -notmatch "IsStarCitizenForeground" -or $faderSource -notmatch "HandleStarCitizenFader" -or $faderSource -notmatch "HotkeySendMode.ForGames" -or $faderSource -notmatch "GetWindowThreadProcessId") {
     throw "Star Citizen fader handling must use foreground-window gating and game scan-code hotkeys."
+}
+if ($dialInputSource -notmatch "DisplayWidget, \\"CommandBridge\\"" -or $dialInputSource -notmatch "CycleCommandBridgeMode\(delta\)") {
+    throw "Dial rotation must cycle the Command Bridge modes through the hardware event handler."
+}
+if ($initSource -notmatch "_starCitizenTelemetry\.Updated \+= OnStarCitizenTelemetryUpdated" -or $initSource -notmatch "_starCitizenTelemetry\.Start\(\)") {
+    throw "Command Bridge must subscribe to and start the live Star Citizen telemetry service."
+}
+$requiredModes = @("FLIGHT", "COMBAT", "NAVIGATION", "GROUND", "ENGINEERING", "TACTICAL")
+foreach ($mode in $requiredModes) {
+    if ($bridgeSource -notmatch [regex]::Escape($mode)) { throw "Command Bridge is missing its $mode view." }
+}
+if ($bridgeSource -notmatch "DrawSystemRing" -or $bridgeSource -notmatch "BridgeRed" -or $bridgeSource -notmatch "DrawSystemLegend") {
+    throw "Command Bridge must render the perimeter shield/engine/weapons status ring with warning colors."
+}
+if (-not (Test-Path $iconResourcePath)) { throw "Bundled Lucide icon library is missing." }
+$iconFile = [IO.File]::OpenRead($iconResourcePath)
+$iconGzip = [IO.Compression.GzipStream]::new($iconFile, [IO.Compression.CompressionMode]::Decompress)
+$iconReader = [IO.StreamReader]::new($iconGzip)
+try { $iconText = $iconReader.ReadToEnd() } finally { $iconReader.Dispose(); $iconGzip.Dispose(); $iconFile.Dispose() }
+$iconNames = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+foreach ($line in ($iconText -split "`n")) {
+    $parts = $line.TrimEnd("`r") -split \\|, 3
+    if ($parts.Count -ge 3 -and -not [string]::IsNullOrWhiteSpace($parts[0])) { [void]$iconNames.Add($parts[0]) }
 }
 $deckBody = [regex]::Match($deckSource, 'public enum DeckActionType\s*\{(?<body>[\s\S]*?)\n\}').Groups["body"].Value
 $rollerBody = [regex]::Match($deckSource, 'public enum RollerActionType\s*\{(?<body>[\s\S]*?)\n\}').Groups["body"].Value
@@ -25,6 +52,10 @@ foreach ($item in $profiles) {
     if ($p.Name -ne $item.Name) { throw "Unexpected profile name in $($item.Path)" }
     if (@($p.Keys).Count -ne 15) { throw "$($item.Name) must contain exactly 15 keys." }
     if (@($p.Pages).Count -lt 1 -or @($p.Pages[0].Keys).Count -ne 15) { throw "$($item.Name) page 1 must contain 15 keys." }
+    foreach ($key in (@($p.Keys) + @($p.Pages[0].Keys))) {
+        if ([string]$key.ImagePath -notmatch "^lucide:([a-z0-9-]+)$") { throw "$($item.Name) key $($key.Index) is missing its bundled icon image." }
+        if (-not $iconNames.Contains($Matches[1])) { throw "$($item.Name) key $($key.Index) references unknown icon $($Matches[1])." }
+    }
     if (@($p.Sliders).Count -ne 5) { throw "$($item.Name) must contain 5 faders." }
     if (@($p.Rollers).Count -ne 2) { throw "$($item.Name) must contain 2 rollers." }
     if (@($p.Knobs).Count -ne 3) { throw "$($item.Name) must contain 3 knobs." }
@@ -39,7 +70,7 @@ foreach ($item in $profiles) {
     if ($p.Dial.PressAction -ne "GoToProfile" -or $p.Dial.PressActionParameter -ne $item.Other) {
         throw "$($item.Name) dial must switch to $($item.Other)."
     }
-    if ($p.Dial.RotateAction -ne "None") { throw "$($item.Name) dial rotation must remain unassigned." }
+    if ($p.Dial.RotateAction -ne "None") { throw "$($item.Name) must leave generic dial actions disabled; Command Bridge owns encoder rotation." }
     if ($p.Dial.DisplayWidget -ne "CommandBridge") { throw "$($item.Name) must enable the Command Bridge dial display." }
     if ($item.Id -eq "personal-controls") {
         if (@($p.Keys | Where-Object { $_.Action -ne "Hotkey" -or [string]::IsNullOrWhiteSpace($_.ActionParameter) }).Count -gt 0) { throw "Personal Controls must have 15 assigned Star Citizen hotkeys." }
