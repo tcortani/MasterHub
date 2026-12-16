@@ -4,7 +4,7 @@
   "Name": "Star Citizen - Personal Controls",
   "IsDefault": false,
   "AutoMade": false,
-  "LedColorHex": "#55C98A",
+  "LedColorHex": "#D49A4F",
   "BaseBrightness": 65,
   "KeypadBrightness": 100,
   "MasterBrightness": 100,
@@ -341,13 +341,13 @@
     {
       "Index": 0,
       "Action": "None",
-      "ColorHex": "#28A9D6",
+      "ColorHex": "#C58B45",
       "Brightness": 0
     },
     {
       "Index": 1,
       "Action": "None",
-      "ColorHex": "#E5A84B",
+      "ColorHex": "#E0A75B",
       "Brightness": 0
     }
   ],
@@ -358,7 +358,7 @@
       "PressAction": "None",
       "PressActionParameter": "",
       "LedMode": "Static",
-      "ColorHex": "#28A9D6",
+      "ColorHex": "#B87A36",
       "Brightness": 0,
       "Speed": 50
     },
@@ -368,7 +368,7 @@
       "PressAction": "None",
       "PressActionParameter": "",
       "LedMode": "Static",
-      "ColorHex": "#55C98A",
+      "ColorHex": "#D49A4F",
       "Brightness": 0,
       "Speed": 50
     },
@@ -389,7 +389,7 @@
     "PressAction": "GoToProfile",
     "PressActionParameter": "star-citizen-cockpit",
     "Brightness": 80,
-    "ColorHex": "#55C98A",
+    "ColorHex": "#D49A4F",
     "DisplayWidget": "CommandBridge"
   },
   "Pages": [
