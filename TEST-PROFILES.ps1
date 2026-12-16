@@ -139,19 +139,19 @@ foreach ($item in $profiles) {
     if (@($p.Pages).Count -ne 1) { throw "$($item.Name) must keep the single 15-key control page; HUD modes are separate." }
     $expectedKeys = if ($item.Id -eq "star-citizen-cockpit") {
         @(
-            @{ Label = "MOBIGLAS"; Hotkey = "F1"; Icon = "compass" },
-            @{ Label = "STARMAP"; Hotkey = "F2"; Icon = "map" },
-            @{ Label = "COMMS"; Hotkey = "F11"; Icon = "radio" },
+            @{ Label = "MOBIGLAS"; Hotkey = "F1"; Icon = "scan-eye" },
+            @{ Label = "STARMAP"; Hotkey = "F2"; Icon = "map-pinned" },
+            @{ Label = "COMMS"; Hotkey = "F11"; Icon = "radio-tower" },
             @{ Label = "CAMERA"; Hotkey = "F4"; Icon = "camera" },
             @{ Label = "LANDING"; Hotkey = "N"; Icon = "plane-landing" },
             @{ Label = "VTOL"; Hotkey = "K"; Icon = "plane" },
-            @{ Label = "LIGHTS"; Hotkey = "L"; Icon = "lightbulb" },
+            @{ Label = "LIGHTS"; Hotkey = "L"; Icon = "spotlight" },
             @{ Label = "DECOUPLE"; Hotkey = "C"; Icon = "orbit" },
             @{ Label = "NAV MODE"; Hotkey = "B"; Icon = "navigation" },
             @{ Label = "CHAFF"; Hotkey = "J"; Icon = "shield" },
             @{ Label = "DECOY"; Hotkey = "H"; Icon = "target" },
             @{ Label = "GIMBAL"; Hotkey = "G"; Icon = "crosshair" },
-            @{ Label = "POWER"; Hotkey = "U"; Icon = "zap" },
+            @{ Label = "POWER"; Hotkey = "U"; Icon = "power" },
             @{ Label = "ENGINES"; Hotkey = "I"; Icon = "gauge" },
             @{ Label = "SHIELDS"; Hotkey = "O"; Icon = "shield-check" }
         )
@@ -159,10 +159,10 @@ foreach ($item in $profiles) {
         @(
             @{ Label = "INTERACT"; Hotkey = "F"; Icon = "hand"; HoldMs = 500 },
             @{ Label = "INVENTORY"; Hotkey = "I"; Icon = "backpack" },
-            @{ Label = "MOBIGLAS"; Hotkey = "F1"; Icon = "watch" },
+            @{ Label = "MOBIGLAS"; Hotkey = "F1"; Icon = "scan-eye" },
             @{ Label = "STARMAP"; Hotkey = "F2"; Icon = "map" },
             @{ Label = "COMMS"; Hotkey = "F11"; Icon = "radio" },
-            @{ Label = "CHAT"; Hotkey = "F12"; Icon = "message-circle" },
+            @{ Label = "CHAT"; Hotkey = "F12"; Icon = "messages-square" },
             @{ Label = "SIDEARM"; Hotkey = "3"; Icon = "crosshair" },
             @{ Label = "PRIMARY"; Hotkey = "1"; Icon = "swords" },
             @{ Label = "SECONDARY"; Hotkey = "2"; Icon = "target" },
