@@ -192,5 +192,9 @@ foreach ($item in $profiles) {
     if ($p.LedColorHex -eq $null -or $p.LedColorHex -notmatch "^#[0-9A-Fa-f]{6}$") {
         throw "$($item.Name) must have a valid profile LED color."
     }
+    $expectedAccent = if ($item.Id -eq "star-citizen-cockpit") { "#28A9D6" } else { "#D49A4F" }
+    if ($p.LedColorHex -ne $expectedAccent -or $p.Dial.ColorHex -ne $expectedAccent) {
+        throw "$($item.Name) profile and dial accents must match the approved blue/amber identity."
+    }
     Write-Host "PASS: $($item.Name) — 15 keys, game-only profile, no desktop controls, rollers unused, dial profile toggle."
 }
