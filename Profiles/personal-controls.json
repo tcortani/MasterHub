@@ -301,40 +301,40 @@
       "TargetType": "None",
       "TargetProcessName": "",
       "DisplayTarget": "UNASSIGNED",
-      "ColorHex": "#C58B45",
-      "Brightness": 0
+      "ColorHex": "#91E5DB",
+      "Brightness": 75
     },
     {
       "Index": 1,
       "TargetType": "None",
       "TargetProcessName": "",
       "DisplayTarget": "UNASSIGNED",
-      "ColorHex": "#D49A4F",
-      "Brightness": 0
+      "ColorHex": "#91DDF4",
+      "Brightness": 75
     },
     {
       "Index": 2,
       "TargetType": "None",
       "TargetProcessName": "",
       "DisplayTarget": "UNASSIGNED",
-      "ColorHex": "#B87A36",
-      "Brightness": 0
+      "ColorHex": "#C8B7FF",
+      "Brightness": 75
     },
     {
       "Index": 3,
       "TargetType": "None",
       "TargetProcessName": "",
       "DisplayTarget": "UNASSIGNED",
-      "ColorHex": "#E0A75B",
-      "Brightness": 0
+      "ColorHex": "#FFD58A",
+      "Brightness": 75
     },
     {
       "Index": 4,
       "TargetType": "None",
       "TargetProcessName": "",
       "DisplayTarget": "UNASSIGNED",
-      "ColorHex": "#A96F32",
-      "Brightness": 0
+      "ColorHex": "#A8EBC7",
+      "Brightness": 75
     }
   ],
   "Rollers": [
@@ -358,8 +358,8 @@
       "PressAction": "None",
       "PressActionParameter": "",
       "LedMode": "Static",
-      "ColorHex": "#B87A36",
-      "Brightness": 0,
+      "ColorHex": "#91E5DB",
+      "Brightness": 70,
       "Speed": 50
     },
     {
@@ -368,8 +368,8 @@
       "PressAction": "None",
       "PressActionParameter": "",
       "LedMode": "Static",
-      "ColorHex": "#D49A4F",
-      "Brightness": 0,
+      "ColorHex": "#FFD58A",
+      "Brightness": 70,
       "Speed": 50
     },
     {
@@ -378,8 +378,8 @@
       "PressAction": "None",
       "PressActionParameter": "",
       "LedMode": "Static",
-      "ColorHex": "#E5A84B",
-      "Brightness": 0,
+      "ColorHex": "#A8EBC7",
+      "Brightness": 70,
       "Speed": 50
     }
   ],
@@ -389,7 +389,7 @@
     "PressAction": "GoToProfile",
     "PressActionParameter": "star-citizen-cockpit",
     "Brightness": 80,
-    "ColorHex": "#D49A4F",
+    "ColorHex": "#91E5DB",
     "DisplayWidget": "CommandBridge"
   },
   "Pages": [
