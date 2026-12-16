@@ -2,7 +2,8 @@ name: Windows build and installer
 
 on:
   push:
-    branches: [main]
+    branches: [main, feature/star-citizen-cockpit-artwork]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -16,15 +17,15 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
-      - name: Check out MasterControl and its hardware engine
+      - name: Check out Master-Control and its hardware engine
         uses: actions/checkout@v7
         with:
           submodules: recursive
-      - name: Pin MasterControl engine branding revision
+      - name: Pin Master-Control engine branding revision
         shell: pwsh
         run: |
-          git -C engine fetch origin cde7e330a98b0ba899bed1d9a6b31c187654a8ba
-          git -C engine checkout --detach cde7e330a98b0ba899bed1d9a6b31c187654a8ba
+          git -C engine fetch origin 0f68b9a8e5d2ad66c03deae6e99a6e34a8bd018e
+          git -C engine checkout --detach 0f68b9a8e5d2ad66c03deae6e99a6e34a8bd018e
 
       - name: Configure clean installer behavior
         shell: pwsh
@@ -88,9 +89,9 @@ jobs:
           $iss = "engine/installer/MasterHub.iss"
           & $iscc "/DAppVersion=$version" "/DSourceDir=$source" $iss
           if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed." }
-          Compress-Archive -Path publish/MasterHub.Avalonia.exe,publish/masterhub-cli.exe -DestinationPath MasterControl-Windows-x64-Portable.zip -CompressionLevel Optimal
+          Compress-Archive -Path publish/MasterHub.Avalonia.exe,publish/masterhub-cli.exe -DestinationPath Master-Control-Windows-x64-Portable.zip -CompressionLevel Optimal
           Copy-Item engine/installer-out/*.exe -Destination .
-          Get-FileHash MasterControl-Setup-*.exe -Algorithm SHA256 | Format-Table
+          Get-FileHash Master-Control-Setup-*.exe -Algorithm SHA256 | Format-Table
 
       - name: Package Star Citizen profile bundle
         shell: pwsh
@@ -100,16 +101,16 @@ jobs:
           Copy-Item Profiles/star-citizen-cockpit.json,Profiles/personal-controls.json,Profiles/README.md -Destination "$bundle/Profiles"
           Copy-Item INSTALL-PROFILES.ps1,QUICKSTART.md,CUSTOMIZING-PROFILES.md -Destination $bundle
           Copy-Item StarCitizen/PROFILE-LAYOUT.md,StarCitizen/README.md -Destination "$bundle/StarCitizen"
-          Compress-Archive -Path "$bundle/*" -DestinationPath MasterControl-StarCitizen-Profiles.zip -CompressionLevel Optimal -Force
+          Compress-Archive -Path "$bundle/*" -DestinationPath Master-Control-StarCitizen-Profiles.zip -CompressionLevel Optimal -Force
 
       - name: Upload Windows installer and portable build
         uses: actions/upload-artifact@v6
         with:
-          name: MasterControl-Windows-x64
+          name: Master-Control-Windows-x64
           path: |
-            MasterControl-Setup-*.exe
-            MasterControl-Windows-x64-Portable.zip
-            MasterControl-StarCitizen-Profiles.zip
+            Master-Control-Setup-*.exe
+            Master-Control-Windows-x64-Portable.zip
+            Master-Control-StarCitizen-Profiles.zip
           if-no-files-found: error
           retention-days: 90
 
@@ -117,9 +118,9 @@ jobs:
         shell: pwsh
         run: |
           @'
-          ## MasterControl Windows package
+          ## Master-Control Windows package
 
-          Download the **MasterControl-Windows-x64** artifact above, extract the ZIP, then run `MasterControl-Setup-*.exe`.
+          Download the **Master-Control-Windows-x64** artifact above, extract the ZIP, then run `Master-Control-Setup-*.exe`.
 
           The installer starts with clean MasterHub user data. Any existing `%APPDATA%\MasterHub` folder is moved to a timestamped `MasterHub-backup-before-clean-install-*` folder and is not imported. Personal Controls is the editable Home/default profile; Ship Controls is included as the built-in companion profile.
 
