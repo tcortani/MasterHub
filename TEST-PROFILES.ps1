@@ -70,8 +70,8 @@ foreach ($item in $profiles) {
     $p = Get-Content $item.Path -Raw | ConvertFrom-Json
     if ($p.Id -ne $item.Id) { throw "Unexpected profile id in $($item.Path)" }
     if ($p.Name -ne $item.Name) { throw "Unexpected profile name in $($item.Path)" }
-    if ($item.Id -eq "star-citizen-cockpit" -and -not $p.IsDefault) { throw "Star Citizen Ship Controls must be the editable Home/default profile." }
-    if ($item.Id -eq "personal-controls" -and $p.IsDefault) { throw "Star Citizen Personal Controls must remain a normal companion profile, not a second default." }
+    if ($item.Id -eq "personal-controls" -and -not $p.IsDefault) { throw "Star Citizen Personal Controls must be the editable Home/default profile." }
+    if ($item.Id -eq "star-citizen-cockpit" -and $p.IsDefault) { throw "Star Citizen Ship Controls must remain a built-in companion profile, not the starting default." }
     if (@($p.Keys).Count -ne 15) { throw "$($item.Name) must contain exactly 15 keys." }
     if (@($p.Pages).Count -lt 1 -or @($p.Pages[0].Keys).Count -ne 15) { throw "$($item.Name) page 1 must contain 15 keys." }
     $topLevelKeys = ConvertTo-Json -InputObject @($p.Keys) -Depth 20 -Compress
