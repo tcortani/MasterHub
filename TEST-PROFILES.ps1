@@ -83,7 +83,7 @@ foreach ($item in $profiles) {
         }
         foreach ($colorField in @("TextColorHex", "SubtitleColorHex")) {
             $contrast = Get-ContrastRatio ([string]$key.$colorField) ([string]$key.BackgroundColorHex)
-            if ($contrast -lt 4.5) { throw "$($item.Name) key $($key.Index) $colorField contrast is below 4.5:1 ($([Math]::Round($contrast, 2)):1)." }
+            if ($contrast -lt 5.5) { throw "$($item.Name) key $($key.Index) $colorField contrast is below 5.5:1 ($([Math]::Round($contrast, 2)):1)." }
         }
     }
     if (@($p.Sliders).Count -ne 5) { throw "$($item.Name) must contain 5 faders." }
