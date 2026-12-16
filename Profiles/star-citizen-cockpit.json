@@ -26,7 +26,7 @@
       "IsBold": true,
       "ImagePath": "lucide:compass",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#8FB9D6"
+      "SubtitleColorHex": "#B7D8F1"
     },
     {
       "Index": 1,
@@ -45,7 +45,7 @@
       "IsBold": true,
       "ImagePath": "lucide:map",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#8FB9D6"
+      "SubtitleColorHex": "#B7D8F1"
     },
     {
       "Index": 2,
@@ -64,7 +64,7 @@
       "IsBold": true,
       "ImagePath": "lucide:radio",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#8FB9D6"
+      "SubtitleColorHex": "#B7D8F1"
     },
     {
       "Index": 3,
@@ -83,7 +83,7 @@
       "IsBold": true,
       "ImagePath": "lucide:camera",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#8FB9D6"
+      "SubtitleColorHex": "#B7D8F1"
     },
     {
       "Index": 4,
@@ -102,7 +102,7 @@
       "IsBold": true,
       "ImagePath": "lucide:plane-landing",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#A9D9E8"
+      "SubtitleColorHex": "#B7D8F1"
     },
     {
       "Index": 5,
@@ -121,7 +121,7 @@
       "IsBold": true,
       "ImagePath": "lucide:plane",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#A9D9E8"
+      "SubtitleColorHex": "#B7D8F1"
     },
     {
       "Index": 6,
@@ -140,7 +140,7 @@
       "IsBold": true,
       "ImagePath": "lucide:lightbulb",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#A9D9E8"
+      "SubtitleColorHex": "#B7D8F1"
     },
     {
       "Index": 7,
@@ -159,7 +159,7 @@
       "IsBold": true,
       "ImagePath": "lucide:orbit",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#A9D9E8"
+      "SubtitleColorHex": "#B7D8F1"
     },
     {
       "Index": 8,
@@ -178,7 +178,7 @@
       "IsBold": true,
       "ImagePath": "lucide:navigation",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#9DB4E8"
+      "SubtitleColorHex": "#B7D8F1"
     },
     {
       "Index": 9,
@@ -197,7 +197,7 @@
       "IsBold": true,
       "ImagePath": "lucide:shield",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#A2D4E5"
+      "SubtitleColorHex": "#B7D8F1"
     },
     {
       "Index": 10,
@@ -216,7 +216,7 @@
       "IsBold": true,
       "ImagePath": "lucide:target",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#A2D4E5"
+      "SubtitleColorHex": "#B7D8F1"
     },
     {
       "Index": 11,
@@ -235,7 +235,7 @@
       "IsBold": true,
       "ImagePath": "lucide:crosshair",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#A2D4E5"
+      "SubtitleColorHex": "#B7D8F1"
     },
     {
       "Index": 12,
@@ -254,7 +254,7 @@
       "IsBold": true,
       "ImagePath": "lucide:zap",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#A2D4E5"
+      "SubtitleColorHex": "#B7D8F1"
     },
     {
       "Index": 13,
@@ -273,7 +273,7 @@
       "IsBold": true,
       "ImagePath": "lucide:gauge",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#A2D4E5"
+      "SubtitleColorHex": "#B7D8F1"
     },
     {
       "Index": 14,
@@ -292,7 +292,7 @@
       "IsBold": true,
       "ImagePath": "lucide:shield-check",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#A2D4E5"
+      "SubtitleColorHex": "#B7D8F1"
     }
   ],
   "Sliders": [
@@ -414,7 +414,7 @@
           "IsBold": true,
           "ImagePath": "lucide:compass",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#8FB9D6"
+          "SubtitleColorHex": "#B7D8F1"
         },
         {
           "Index": 1,
@@ -433,7 +433,7 @@
           "IsBold": true,
           "ImagePath": "lucide:map",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#8FB9D6"
+          "SubtitleColorHex": "#B7D8F1"
         },
         {
           "Index": 2,
@@ -452,7 +452,7 @@
           "IsBold": true,
           "ImagePath": "lucide:radio",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#8FB9D6"
+          "SubtitleColorHex": "#B7D8F1"
         },
         {
           "Index": 3,
@@ -471,7 +471,7 @@
           "IsBold": true,
           "ImagePath": "lucide:camera",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#8FB9D6"
+          "SubtitleColorHex": "#B7D8F1"
         },
         {
           "Index": 4,
@@ -490,7 +490,7 @@
           "IsBold": true,
           "ImagePath": "lucide:plane-landing",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#A9D9E8"
+          "SubtitleColorHex": "#B7D8F1"
         },
         {
           "Index": 5,
@@ -509,7 +509,7 @@
           "IsBold": true,
           "ImagePath": "lucide:plane",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#A9D9E8"
+          "SubtitleColorHex": "#B7D8F1"
         },
         {
           "Index": 6,
@@ -528,7 +528,7 @@
           "IsBold": true,
           "ImagePath": "lucide:lightbulb",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#A9D9E8"
+          "SubtitleColorHex": "#B7D8F1"
         },
         {
           "Index": 7,
@@ -547,7 +547,7 @@
           "IsBold": true,
           "ImagePath": "lucide:orbit",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#A9D9E8"
+          "SubtitleColorHex": "#B7D8F1"
         },
         {
           "Index": 8,
@@ -566,7 +566,7 @@
           "IsBold": true,
           "ImagePath": "lucide:navigation",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#9DB4E8"
+          "SubtitleColorHex": "#B7D8F1"
         },
         {
           "Index": 9,
@@ -585,7 +585,7 @@
           "IsBold": true,
           "ImagePath": "lucide:shield",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#A2D4E5"
+          "SubtitleColorHex": "#B7D8F1"
         },
         {
           "Index": 10,
@@ -604,7 +604,7 @@
           "IsBold": true,
           "ImagePath": "lucide:target",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#A2D4E5"
+          "SubtitleColorHex": "#B7D8F1"
         },
         {
           "Index": 11,
@@ -623,7 +623,7 @@
           "IsBold": true,
           "ImagePath": "lucide:crosshair",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#A2D4E5"
+          "SubtitleColorHex": "#B7D8F1"
         },
         {
           "Index": 12,
@@ -642,7 +642,7 @@
           "IsBold": true,
           "ImagePath": "lucide:zap",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#A2D4E5"
+          "SubtitleColorHex": "#B7D8F1"
         },
         {
           "Index": 13,
@@ -661,7 +661,7 @@
           "IsBold": true,
           "ImagePath": "lucide:gauge",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#A2D4E5"
+          "SubtitleColorHex": "#B7D8F1"
         },
         {
           "Index": 14,
@@ -680,7 +680,7 @@
           "IsBold": true,
           "ImagePath": "lucide:shield-check",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#A2D4E5"
+          "SubtitleColorHex": "#B7D8F1"
         }
       ],
       "WallpaperMode": "PerKey"
