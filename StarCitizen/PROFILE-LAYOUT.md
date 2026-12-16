@@ -29,7 +29,7 @@ For adding other game, home-computer, or family layouts, see the [customization 
 | 6 | VTOL | K |
 | 7 | LIGHTS | L |
 | 8 | DECOUPLE | C |
-| 9 | NAV MODE | B |
+| 9 | NAV MODE | B (500 ms hold) |
 | 10 | CHAFF | J |
 | 11 | DECOY | H |
 | 12 | GIMBAL | G |
@@ -37,7 +37,7 @@ For adding other game, home-computer, or family layouts, see the [customization 
 | 14 | ENGINES | I |
 | 15 | SHIELDS | O |
 
-These are the configured profile bindings, not a claim that they match every player's current Star Citizen keybindings. Verify them in the game's Keybindings menu before relying on them.
+These are the configured profile bindings. NAV MODE sends B as a 500 ms hold to satisfy the game's long-press master-mode action. They were cross-checked against published Alpha 4.10.2 defaults, but each player's actual in-game keymap must still be verified. Verify them in the game's Keybindings menu before relying on them.
 
 ## Personal Controls — 15 keys
 
