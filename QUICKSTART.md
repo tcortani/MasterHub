@@ -10,7 +10,7 @@ The app is self-contained for Windows x64; a separate .NET runtime installation 
 
 ## 2. Select your profile
 
-Choose **Star Citizen - Ship Controls** or **Star Citizen - Personal Controls**. Press the dial to switch between them. Personal Controls means on-foot/general Star Citizen actions, not Windows desktop functions.
+On a fresh install, **Star Citizen - Personal Controls** opens first. If you already have MasterHub settings, your existing active profile is preserved. Choose **Star Citizen - Ship Controls** for cockpit actions; press the dial to switch between the two. Personal Controls means on-foot/general Star Citizen actions, not Windows desktop functions.
 
 ## 3. Connect the Creator Kit
 
