@@ -6,7 +6,7 @@ This guide takes you from download to a cautious first in-game test. Keep your n
 
 1. Open the [Windows build and installer workflow](https://github.com/tcortani/MasterHub/actions/workflows/windows-build.yml).
 2. Open the newest run with a green **Success** status.
-3. Scroll to **Artifacts** and download **MasterHub-Windows-x64**.
+3. Scroll to **Artifacts** and download **MasterControl-Windows-x64**.
 4. Extract the ZIP you downloaded.
 5. Run `MasterControl-Setup-*.exe` and follow the installer.
 
