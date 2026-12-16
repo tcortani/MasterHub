@@ -30,7 +30,7 @@ foreach ($file in $files) {
 $settingsPath = Join-Path (Split-Path $destination -Parent) "settings.json"
 if (-not (Test-Path $settingsPath)) {
     $firstRunSettings = @{
-        ActiveProfileId = "star-citizen-cockpit"
+        ActiveProfileId = "personal-controls"
         AppSettings = @{
             LanguageCode = "en"
             AutoSwitchProfiles = $false
@@ -38,11 +38,11 @@ if (-not (Test-Path $settingsPath)) {
     }
     $json = $firstRunSettings | ConvertTo-Json -Depth 5
     [System.IO.File]::WriteAllText($settingsPath, $json, [System.Text.UTF8Encoding]::new($false))
-    Write-Host "Created first-run settings: English interface and Star Citizen Ship Controls as the editable home profile."
+    Write-Host "Created first-run settings: English interface and Star Citizen Personal Controls as the editable home profile."
 } else {
     Write-Host "Existing settings.json preserved."
 }
 
 Write-Host ""
-Write-Host "Both Star Citizen profiles are installed. Open MasterHub and select Star Citizen - Ship Controls or Star Citizen - Personal Controls. Press the dial to switch between them."
+Write-Host "Both Star Citizen profiles are installed. Open MasterHub: Star Citizen - Personal Controls is the starting profile. Star Citizen - Ship Controls is included as a built-in companion profile. Both can be edited; press the dial to switch between them."
 
