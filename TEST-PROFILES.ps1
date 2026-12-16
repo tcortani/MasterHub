@@ -33,9 +33,9 @@ $iconReader = [IO.StreamReader]::new($iconGzip)
 try { $iconText = $iconReader.ReadToEnd() } finally { $iconReader.Dispose(); $iconGzip.Dispose(); $iconFile.Dispose() }
 function Get-RelativeLuminance([string]$hex) {
     $channels = @(
-        [Convert]::ToInt32($hex.Substring(1, 2), 16) / 255.0,
-        [Convert]::ToInt32($hex.Substring(3, 2), 16) / 255.0,
-        [Convert]::ToInt32($hex.Substring(5, 2), 16) / 255.0
+        ([Convert]::ToInt32($hex.Substring(1, 2), 16) / 255.0),
+        ([Convert]::ToInt32($hex.Substring(3, 2), 16) / 255.0),
+        ([Convert]::ToInt32($hex.Substring(5, 2), 16) / 255.0)
     )
     $linear = @($channels | ForEach-Object {
         if ($_ -le 0.04045) { $_ / 12.92 } else { [Math]::Pow(($_ + 0.055) / 1.055, 2.4) }
