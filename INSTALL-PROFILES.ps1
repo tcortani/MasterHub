@@ -30,7 +30,7 @@ foreach ($file in $files) {
 $settingsPath = Join-Path (Split-Path $destination -Parent) "settings.json"
 if (-not (Test-Path $settingsPath)) {
     $firstRunSettings = @{
-        ActiveProfileId = "personal-controls"
+        ActiveProfileId = "star-citizen-cockpit"
         AppSettings = @{
             LanguageCode = "en"
             AutoSwitchProfiles = $false
@@ -38,7 +38,7 @@ if (-not (Test-Path $settingsPath)) {
     }
     $json = $firstRunSettings | ConvertTo-Json -Depth 5
     [System.IO.File]::WriteAllText($settingsPath, $json, [System.Text.UTF8Encoding]::new($false))
-    Write-Host "Created first-run settings: English interface and Star Citizen Personal Controls fallback."
+    Write-Host "Created first-run settings: English interface and Star Citizen Ship Controls as the editable home profile."
 } else {
     Write-Host "Existing settings.json preserved."
 }
