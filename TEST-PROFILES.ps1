@@ -4,6 +4,8 @@ $deckSource = Get-Content (Join-Path $root "engine/src/MasterHub.Core/Actions/De
 $audioSource = Get-Content (Join-Path $root "engine/src/MasterHub.Core/Audio/AudioSessionItem.cs") -Raw
 $dialInputSource = Get-Content (Join-Path $root "engine/src/MasterHub.Avalonia/ViewModels/Canvas/CanvasViewModel.ControlInput.cs") -Raw
 $bridgeSource = Get-Content (Join-Path $root "engine/src/MasterHub.Core/Rendering/ButtonImageRenderer.CommandBridge.cs") -Raw
+$starCitizenIconResolverSource = Get-Content (Join-Path $root "engine/src/MasterHub.Core/StarCitizen/StarCitizenKeyIconResolver.cs") -Raw
+$starCitizenViewModelSource = Get-Content (Join-Path $root "engine/src/MasterHub.Avalonia/ViewModels/Canvas/CanvasViewModel.StarCitizen.cs") -Raw
 $initSource = Get-Content (Join-Path $root "engine/src/MasterHub.Avalonia/ViewModels/Canvas/CanvasViewModel.Initialization.cs") -Raw
 $faderSource = (Get-ChildItem (Join-Path $root "engine/src") -Recurse -File -Filter "*.cs" | ForEach-Object { Get-Content $_.FullName -Raw }) -join "`n"
 $iconResourcePath = Join-Path $root "engine/src/MasterHub.Core/Rendering/Icons/lucide.txt.gz"
@@ -12,6 +14,9 @@ if ($faderSource -notmatch "IsStarCitizenForeground" -or $faderSource -notmatch 
 }
 if ($dialInputSource -notmatch 'DisplayWidget,\s*"CommandBridge"' -or $dialInputSource -notmatch 'CycleCommandBridgeMode\(delta\)') {
     throw "Dial rotation must cycle the Command Bridge modes through the hardware event handler."
+}
+if ($starCitizenIconResolverSource -notmatch '"LANDING"' -or $starCitizenIconResolverSource -notmatch 'GearDeployed' -or $starCitizenIconResolverSource -notmatch '"VTOL"' -or $starCitizenIconResolverSource -notmatch 'VtolDeployed' -or $starCitizenViewModelSource -notmatch 'ApplyStarCitizenLiveKeyIcons') {
+    throw "Star Citizen live key icons must be driven only by detected landing-gear and VTOL telemetry."
 }
 if ($initSource -notmatch "_starCitizenTelemetry\.Updated \+= OnStarCitizenTelemetryUpdated" -or $initSource -notmatch "_starCitizenTelemetry\.Start\(\)") {
     throw "Command Bridge must subscribe to and start the live Star Citizen telemetry service."
@@ -184,8 +189,9 @@ foreach ($item in $profiles) {
         if ($key.CustomSubtitle -ne $expected.Label -or $key.Action -ne "Hotkey" -or $key.ActionParameter -ne $expected.Hotkey -or $key.ImagePath -ne "lucide:$($expected.Icon)") {
             throw "$($item.Name) key $($i + 1) does not match its approved label, hotkey, and icon."
         }
-        if ($key.HotkeySendMode -ne "ForGames" -or $key.PressMode -ne "OnPress" -or $key.StateMode -ne "Static") {
-            throw "$($item.Name) key $($i + 1) must remain a static game-only press action."
+        $expectedStateMode = if ($item.Id -eq "star-citizen-cockpit" -and $expected.Label -in @("LANDING", "VTOL")) { "LiveFeedback" } else { "Static" }
+        if ($key.HotkeySendMode -ne "ForGames" -or $key.PressMode -ne "OnPress" -or $key.StateMode -ne $expectedStateMode) {
+            throw "$($item.Name) key $($i + 1) must use the approved game-only press and visual-state mode ($expectedStateMode)."
         }
         $expectedHold = if ($expected.ContainsKey("HoldMs")) { [int]$expected.HoldMs } else { 50 }
         if ([int]$key.HotkeyHoldMs -ne $expectedHold) {
