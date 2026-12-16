@@ -52,7 +52,7 @@ These are the configured profile bindings. NAV MODE sends B as a 500 ms hold to 
 | 7 | SIDEARM | 3 |
 | 8 | PRIMARY | 1 |
 | 9 | SECONDARY | 2 |
-| 10 | GADGET | 4 |
+| 10 | GADGET | 5 |
 | 11 | GRENADE | G |
 | 12 | RELOAD | R |
 | 13 | FLASHLIGHT | T |
