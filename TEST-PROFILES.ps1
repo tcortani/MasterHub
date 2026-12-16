@@ -30,7 +30,7 @@ $iconReader = [IO.StreamReader]::new($iconGzip)
 try { $iconText = $iconReader.ReadToEnd() } finally { $iconReader.Dispose(); $iconGzip.Dispose(); $iconFile.Dispose() }
 $iconNames = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
 foreach ($line in ($iconText -split "`n")) {
-    $parts = $line.TrimEnd("`r") -split \\|, 3
+    $parts = $line.TrimEnd("`r") -split '\|', 3
     if ($parts.Count -ge 3 -and -not [string]::IsNullOrWhiteSpace($parts[0])) { [void]$iconNames.Add($parts[0]) }
 }
 $deckBody = [regex]::Match($deckSource, 'public enum DeckActionType\s*\{(?<body>[\s\S]*?)\n\}').Groups["body"].Value
