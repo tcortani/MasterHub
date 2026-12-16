@@ -172,7 +172,8 @@ foreach ($item in $profiles) {
             @{ Label = "PRONE"; Hotkey = "Ctrl"; Icon = "person-standing" }
         )
     }
-    if ($p.Pages[0].Name -ne $(if ($item.Id -eq "star-citizen-cockpit") { "Flight" } else { "On Foot" })) {
+    $expectedPageName = if ($item.Id -eq "star-citizen-cockpit") { "Flight" } else { "On Foot" }
+    if ($p.Pages[0].Name -ne $expectedPageName) {
         throw "$($item.Name) has an unexpected control page name."
     }
     for ($i = 0; $i -lt 15; $i++) {
