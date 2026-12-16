@@ -23,6 +23,9 @@ foreach ($mode in $requiredModes) {
 if ($bridgeSource -notmatch "DrawSystemRing" -or $bridgeSource -notmatch "BridgeRed" -or $bridgeSource -notmatch "DrawSystemLegend") {
     throw "Command Bridge must render the perimeter shield/engine/weapons status ring with warning colors."
 }
+if ($bridgeSource -notmatch "SKPath" -or $bridgeSource -notmatch "AddCircle" -or $bridgeSource -notmatch "ClipPath") {
+    throw "Command Bridge HUD must be clipped to the small circular rotary screen."
+}
 if (-not (Test-Path $iconResourcePath)) { throw "Bundled Lucide icon library is missing." }
 $iconFile = [IO.File]::OpenRead($iconResourcePath)
 $iconGzip = [IO.Compression.GzipStream]::new($iconFile, [IO.Compression.CompressionMode]::Decompress)
