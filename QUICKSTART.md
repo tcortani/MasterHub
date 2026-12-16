@@ -75,6 +75,12 @@ Before relying on the setup, check each item:
 - [ ] Knobs and rollers remain unassigned.
 - [ ] Telemetry either displays live data or clearly reports that it is unavailable.
 
+## 8. Customize artwork or add profiles
+
+You can change button icons/images and the rotary dial artwork inside MasterHub, then create separate profiles for other games, apps, home-computer tasks, or family members. No code edit or rebuild is required for normal profile and image changes.
+
+Follow the step-by-step [Customize buttons, dial artwork, and profiles](CUSTOMIZING-PROFILES.md) guide. Use a `.mhdeck` export when you want a backup that includes supported pictures; JSON exports settings only.
+
 ## Optional profile-only install
 
 The separate `MasterHub-StarCitizen-Profiles.zip` is for updating the profile files without reinstalling the application. Extract it and run `INSTALL-PROFILES.ps1`.
