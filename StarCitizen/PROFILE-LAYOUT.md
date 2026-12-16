@@ -4,10 +4,10 @@ Both profiles are dedicated to Star Citizen. Both have 15 LCD keys with bundled 
 
 ## Visual design and legibility
 
-- **Ship Controls:** deep navy and layered blue/cyan surfaces, with cool high-contrast labels.
-- **Personal Controls:** dark bronze and amber surfaces, with warm high-contrast labels.
-- Each key uses a bundled Lucide vector icon and bold label. Automated profile validation checks text and subtitle contrast against each key background at a minimum of 5.5:1.
-- Fader indicators use a distinct functional palette in Ship Controls; the unused Personal Controls faders stay within the amber profile palette.
+- Both profiles share one dark cockpit visual language rather than separate blue and bronze themes: deep graphite/navy instrument surfaces, high-contrast off-white labels, and luminous functional accent colors.
+- Accent colors communicate control families: cyan for navigation/communications, mint for flight/movement/engines, violet for imaging/precision, amber for utilities/power, and coral red for defensive/combat controls.
+- Every key uses a distinct bundled Lucide vector symbol and a readable label. The icon and label remain legible on the LCD; the accent is reserved for the functional subtitle.
+- The fader indicators retain their own functional colors. The three-knob rings, circular dial, and base lightbar use hardware-supported lighting controls; the two-roller module has no RGB lighting and therefore has no color controls.
 
 ## Profiles
 
