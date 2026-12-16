@@ -100,4 +100,17 @@ jobs:
             MasterHub-Windows-x64-Portable.zip
             MasterHub-StarCitizen-Profiles.zip
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 90
+
+      - name: Publish download instructions in workflow summary
+        shell: pwsh
+        run: |
+          @'
+          ## MasterHub Windows package
+
+          Download the **MasterHub-Windows-x64** artifact above, extract the ZIP, then run `MasterHub-Setup-*.exe`.
+
+          The package also includes the portable Windows build and profile-only ZIP. Use this artifact only when the workflow run is marked successful.
+
+          Physical Creator Kit detection, personal Star Citizen keybinds, fader behavior, and patch-specific telemetry still require testing on the target PC.
+          '@ | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
