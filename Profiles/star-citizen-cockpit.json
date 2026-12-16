@@ -301,40 +301,40 @@
       "TargetType": "Process",
       "TargetProcessName": "SC|ENGINES|F6|Alt+F6",
       "DisplayTarget": "ENGINES",
-      "ColorHex": "#28A9D6",
-      "Brightness": 0
+      "ColorHex": "#A8EBC7",
+      "Brightness": 75
     },
     {
       "Index": 1,
       "TargetType": "Process",
       "TargetProcessName": "SC|SHIELDS|F7|Alt+F7",
       "DisplayTarget": "SHIELDS",
-      "ColorHex": "#B56BFF",
-      "Brightness": 0
+      "ColorHex": "#91DDF4",
+      "Brightness": 75
     },
     {
       "Index": 2,
       "TargetType": "Process",
       "TargetProcessName": "SC|WEAPONS|F5|Alt+F5",
       "DisplayTarget": "WEAPONS",
-      "ColorHex": "#55C98A",
-      "Brightness": 0
+      "ColorHex": "#FFAAAA",
+      "Brightness": 75
     },
     {
       "Index": 3,
       "TargetType": "Process",
       "TargetProcessName": "SC|SPEED LIMITER|Alt+F8|Alt+F9",
       "DisplayTarget": "SPEED LIMITER",
-      "ColorHex": "#E5A84B",
-      "Brightness": 0
+      "ColorHex": "#FFD58A",
+      "Brightness": 75
     },
     {
       "Index": 4,
       "TargetType": "Process",
       "TargetProcessName": "SC|ACCELERATION LIMITER|Alt+F10|Alt+F11",
       "DisplayTarget": "ACCELERATION LIMITER",
-      "ColorHex": "#E8755A",
-      "Brightness": 0
+      "ColorHex": "#C8B7FF",
+      "Brightness": 75
     }
   ],
   "Rollers": [
@@ -358,8 +358,8 @@
       "PressAction": "None",
       "PressActionParameter": "",
       "LedMode": "Static",
-      "ColorHex": "#28A9D6",
-      "Brightness": 0,
+      "ColorHex": "#91DDF4",
+      "Brightness": 70,
       "Speed": 50
     },
     {
@@ -368,8 +368,8 @@
       "PressAction": "None",
       "PressActionParameter": "",
       "LedMode": "Static",
-      "ColorHex": "#4F8EC4",
-      "Brightness": 0,
+      "ColorHex": "#A8EBC7",
+      "Brightness": 70,
       "Speed": 50
     },
     {
@@ -378,8 +378,8 @@
       "PressAction": "None",
       "PressActionParameter": "",
       "LedMode": "Static",
-      "ColorHex": "#79C7E8",
-      "Brightness": 0,
+      "ColorHex": "#C8B7FF",
+      "Brightness": 70,
       "Speed": 50
     }
   ],
@@ -389,7 +389,7 @@
     "PressAction": "GoToProfile",
     "PressActionParameter": "personal-controls",
     "Brightness": 80,
-    "ColorHex": "#28A9D6",
+    "ColorHex": "#91DDF4",
     "DisplayWidget": "CommandBridge"
   },
   "Pages": [
