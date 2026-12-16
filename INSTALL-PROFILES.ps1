@@ -24,7 +24,7 @@ foreach ($file in $files) {
 }
 
 $firstRunSettings = @{
-    ActiveProfileId = "personal-controls"
+    ActiveProfileId = "star-citizen-cockpit"
     AppSettings = @{
         LanguageCode = "en"
         AutoSwitchProfiles = $false
@@ -35,4 +35,4 @@ $settingsPath = Join-Path $dataRoot "settings.json"
 [System.IO.File]::WriteAllText($settingsPath, $json, [System.Text.UTF8Encoding]::new($false))
 
 Write-Host ""
-Write-Host "Clean Star Citizen setup complete. Personal Controls is the editable Home/default profile; Ship Controls is included as its built-in companion. Both are editable; press the dial to switch."
+Write-Host "Clean Star Citizen setup complete. Ship Controls is the editable Home/default profile; Personal Controls is included as its built-in companion. Both are editable; press the dial to switch."
