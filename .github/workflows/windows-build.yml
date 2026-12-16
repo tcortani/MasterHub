@@ -39,7 +39,7 @@ jobs:
               & $testScript
               if ($LASTEXITCODE -ne 0) { throw "Test suite failed." }
             } else {
-              Write-Host "No upstream test runner is present at the pinned revision; build completed."
+              throw "Required upstream test runner is missing from the pinned engine revision."
             }
           } finally {
             Pop-Location
