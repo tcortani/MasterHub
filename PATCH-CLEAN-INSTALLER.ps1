@@ -8,11 +8,18 @@ if ($content -notmatch $codeMarker) { throw "Could not locate the installer [Cod
 
 $cleanInstallCode = @'
 [Code]
+function HasCleanDataBaseline(): Boolean;
+var
+  BaselineVersion: String;
+begin
+  Result := RegQueryStringValue(HKCU, 'Software\Master Control', 'DataBaselineVersion', BaselineVersion);
+end;
+
 procedure CurStepChanged(CurStep: TSetupStep);
 var
   ExistingDataDir, BackupDir: String;
 begin
-  if CurStep = ssInstall then
+  if (CurStep = ssInstall) and not HasCleanDataBaseline() then
   begin
     ExistingDataDir := ExpandConstant('{userappdata}\MasterHub');
     if DirExists(ExistingDataDir) then
@@ -22,13 +29,15 @@ begin
       if not RenameFile(ExistingDataDir, BackupDir) then
         RaiseException('Could not move the previous MasterHub data folder out of the way: ' + ExistingDataDir);
     end;
+    if not RegWriteStringValue(HKCU, 'Software\Master Control', 'DataBaselineVersion', '{#AppVersion}') then
+      RaiseException('Could not record the clean data baseline; setup cannot safely continue.');
   end;
 end;
 '@
 
 $content = [regex]::Replace($content, $codeMarker, $cleanInstallCode)
-if ($content -notmatch "backup-before-clean-install" -or $content -match "BackupOneProfile") {
+if ($content -notmatch "backup-before-clean-install" -or $content -match "BackupOneProfile" -or $content -notmatch "HasCleanDataBaseline") {
     throw "Installer clean-install patch did not apply correctly."
 }
 [IO.File]::WriteAllText($installer, $content, [Text.UTF8Encoding]::new($false))
-Write-Host "Installer configured for a clean MasterHub data start; previous data is archived, not imported."
+Write-Host "First install archives legacy data once; later updates preserve settings and profiles."
