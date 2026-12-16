@@ -171,7 +171,7 @@ foreach ($item in $profiles) {
             @{ Label = "SIDEARM"; Hotkey = "3"; Icon = "crosshair" },
             @{ Label = "PRIMARY"; Hotkey = "1"; Icon = "swords" },
             @{ Label = "SECONDARY"; Hotkey = "2"; Icon = "target" },
-            @{ Label = "GADGET"; Hotkey = "4"; Icon = "package" },
+            @{ Label = "GADGET"; Hotkey = "5"; Icon = "package" },
             @{ Label = "GRENADE"; Hotkey = "G"; Icon = "bomb" },
             @{ Label = "RELOAD"; Hotkey = "R"; Icon = "refresh-cw" },
             @{ Label = "FLASHLIGHT"; Hotkey = "T"; Icon = "flashlight" },
