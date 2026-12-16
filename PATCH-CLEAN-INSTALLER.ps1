@@ -8,12 +8,11 @@ if ($content -notmatch $codeMarker) { throw "Could not locate the installer [Cod
 
 $cleanInstallCode = @'
 [Code]
-function IsExistingMasterControlInstall(): Boolean;
+function HasCleanDataBaseline(): Boolean;
 var
-  UninstallKey: String;
+  BaselineVersion: String;
 begin
-  UninstallKey := 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{6F0B1B7B-5E0C-4C57-9B52-7A4D3E2C9A11}_is1';
-  Result := RegKeyExists(HKCU, UninstallKey) or RegKeyExists(HKLM, UninstallKey);
+  Result := RegQueryStringValue(HKCU, 'Software\Master Control', 'DataBaselineVersion', BaselineVersion);
 end;
 
 procedure CurStepChanged(CurStep: TSetupStep);
@@ -22,15 +21,15 @@ var
 begin
   if (CurStep = ssInstall) and not HasCleanDataBaseline() then
   begin
-    ExistingDataDir := ExpandConstant('{userappdata}\\MasterHub');
+    ExistingDataDir := ExpandConstant('{userappdata}\MasterHub');
     if DirExists(ExistingDataDir) then
     begin
-      BackupDir := ExpandConstant('{userappdata}\\MasterHub-backup-before-clean-install-' +
+      BackupDir := ExpandConstant('{userappdata}\MasterHub-backup-before-clean-install-' +
         GetDateTimeString('yyyymmdd-hhnnss', '-', '-'));
       if not RenameFile(ExistingDataDir, BackupDir) then
         RaiseException('Could not move the previous MasterHub data folder out of the way: ' + ExistingDataDir);
     end;
-    if not RegWriteStringValue(HKCU, 'Software\\Master Control', 'DataBaselineVersion', '{#AppVersion}') then
+    if not RegWriteStringValue(HKCU, 'Software\Master Control', 'DataBaselineVersion', '{#AppVersion}') then
       RaiseException('Could not record the clean data baseline; setup cannot safely continue.');
   end;
 end;
