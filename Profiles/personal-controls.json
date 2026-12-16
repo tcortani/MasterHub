@@ -2,7 +2,7 @@
   "SchemaVersion": 1,
   "Id": "personal-controls",
   "Name": "Star Citizen - Personal Controls",
-  "IsDefault": true,
+  "IsDefault": false,
   "AutoMade": false,
   "LedColorHex": "#D49A4F",
   "BaseBrightness": 65,
