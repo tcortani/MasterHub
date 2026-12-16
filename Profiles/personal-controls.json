@@ -126,7 +126,7 @@
     {
       "Index": 6,
       "Action": "Hotkey",
-      "ActionParameter": "1",
+      "ActionParameter": "3",
       "CustomTitle": "",
       "CustomSubtitle": "SIDEARM",
       "BackgroundColorHex": "#80521B",
@@ -145,7 +145,7 @@
     {
       "Index": 7,
       "Action": "Hotkey",
-      "ActionParameter": "2",
+      "ActionParameter": "1",
       "CustomTitle": "",
       "CustomSubtitle": "PRIMARY",
       "BackgroundColorHex": "#80521B",
@@ -164,7 +164,7 @@
     {
       "Index": 8,
       "Action": "Hotkey",
-      "ActionParameter": "3",
+      "ActionParameter": "2",
       "CustomTitle": "",
       "CustomSubtitle": "SECONDARY",
       "BackgroundColorHex": "#80521B",
@@ -278,7 +278,7 @@
     {
       "Index": 14,
       "Action": "Hotkey",
-      "ActionParameter": "X",
+      "ActionParameter": "Ctrl",
       "CustomTitle": "",
       "CustomSubtitle": "PRONE",
       "BackgroundColorHex": "#70451B",
@@ -514,7 +514,7 @@
         {
           "Index": 6,
           "Action": "Hotkey",
-          "ActionParameter": "1",
+          "ActionParameter": "3",
           "CustomTitle": "",
           "CustomSubtitle": "SIDEARM",
           "BackgroundColorHex": "#80521B",
@@ -533,7 +533,7 @@
         {
           "Index": 7,
           "Action": "Hotkey",
-          "ActionParameter": "2",
+          "ActionParameter": "1",
           "CustomTitle": "",
           "CustomSubtitle": "PRIMARY",
           "BackgroundColorHex": "#80521B",
@@ -552,7 +552,7 @@
         {
           "Index": 8,
           "Action": "Hotkey",
-          "ActionParameter": "3",
+          "ActionParameter": "2",
           "CustomTitle": "",
           "CustomSubtitle": "SECONDARY",
           "BackgroundColorHex": "#80521B",
@@ -666,7 +666,7 @@
         {
           "Index": 14,
           "Action": "Hotkey",
-          "ActionParameter": "X",
+          "ActionParameter": "Ctrl",
           "CustomTitle": "",
           "CustomSubtitle": "PRONE",
           "BackgroundColorHex": "#70451B",
