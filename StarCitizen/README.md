@@ -1,21 +1,27 @@
-# Star Citizen profiles
+# Star Citizen MasterHUB profiles
 
-There are two profiles: **Star Citizen - Ship Controls** and **Star Citizen - Personal Controls**. The dial press toggles between them. Personal Controls is the on-foot/general in-game profile, not a desktop profile.
+There are two dedicated profiles: **Star Citizen - Ship Controls** and **Star Citizen - Personal Controls**. Press the rotary dial to switch between them. Both profiles have 15 labeled LCD keys with bundled Lucide vector icons.
 
-## Ship Controls key map
+## Ship Controls
 
-The 15 current LCD key assignments are a provisional draft: MOBIGLAS F1, STARMAP F2, COMMS F11, CAMERA F4, LANDING N, VTOL K, LIGHTS L, DECOUPLE C, NAV MODE B, CHAFF J, DECOY H, GIMBAL G, POWER U, ENGINES I, SHIELDS O. Verify these against the current in-game Keybindings menu; custom binds and game updates may differ.
+MOBIGLAS F1 · STARMAP F2 · COMMS F11 · CAMERA F4 · LANDING N · VTOL K · LIGHTS L · DECOUPLE C · NAV MODE B · CHAFF J · DECOY H · GIMBAL G · POWER U · ENGINES I · SHIELDS O.
 
 ## Personal Controls
 
-The 15 keys use published Alpha 4.10 default on-foot bindings: INTERACT F (500 ms hold), INVENTORY I, MOBIGLAS F1, STARMAP F2, COMMS F11, CHAT F12, PRIMARY 1, SECONDARY 2, SIDEARM 3, GADGET 4, GRENADE G, RELOAD R, FLASHLIGHT T, JUMP Space, PRONE Ctrl. Verify them in Options → Keybindings if you use custom binds or a later patch.
+INTERACT F (500 ms hold) · INVENTORY I · MOBIGLAS F1 · STARMAP F2 · COMMS F11 · CHAT F12 · SIDEARM 3 · PRIMARY 1 · SECONDARY 2 · GADGET 4 · GRENADE G · RELOAD R · FLASHLIGHT T · JUMP Space · PRONE Ctrl.
 
-## Other controls
+These are the profile's configured bindings. Verify them in the current in-game Keybindings menu if custom binds or patches have changed the defaults.
 
-Both profiles leave all five faders and three knobs unassigned pending safe, real game-input support. Both rollers are unused. The dial rotation selects Flight, Combat, Navigation, Ground, Engineering, and Tactical Command Bridge views; pressing the dial changes profiles.
+## Faders, knobs, and rollers
 
-## Command Bridge and telemetry
+Ship Controls assigns the five faders to 10-detent keyboard controls: Engines F6 / Alt+F6; Shields F7 / Alt+F7; Weapons F5 / Alt+F5; Speed limiter Alt+F8 / Alt+F9; Acceleration limiter Alt+F10 / Alt+F11. The increase key is listed first. Faders send one hotkey per detent crossed and only while Star Citizen is the foreground application; they are not analog axes.
 
-The maintained engine fork reads Star Citizen's local gRPC telemetry stream at 127.0.0.1:2942 and renders live values on the physical dial. Rotate the encoder to cycle Flight, Combat, Navigation, Ground, Engineering, and Tactical. The integration is read-only: it does not read game memory or issue game actions. If the game API is unavailable, the dial displays NO TELEMETRY rather than fabricated values. The API is unofficial and patch-sensitive; current 5.0 PTU builds may not start the service.
+Personal Controls leaves all five faders unassigned. All three knobs and both rollers remain unassigned in both profiles.
 
-**Keep tested keyboard/controller controls available for flight-critical actions until every deck mapping has been verified.**
+## Rotary dial / Command Bridge HUD
+
+The dial screen is a small circular display, and the HUD renderer clips the interface to a round active area. Rotate to cycle **Flight → Combat → Navigation → Ground → Engineering → Tactical**. Press the dial to switch profiles.
+
+The circular HUD shows a segmented shield/engine/weapons status ring and mode-specific telemetry. The maintained engine fork reads the local Star Citizen gRPC telemetry endpoint at `127.0.0.1:2942`. It is read-only and does not read game memory or modify game files. When telemetry is unavailable, the display reports that state rather than fabricating values. The API is unofficial and patch-sensitive.
+
+Keep tested keyboard/controller controls available until all bindings have been checked in-game and the physical MasterHUB has been tested.
