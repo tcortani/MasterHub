@@ -5,10 +5,22 @@ $audioSource = Get-Content (Join-Path $root "engine/src/MasterHub.Core/Audio/Aud
 $dialInputSource = Get-Content (Join-Path $root "engine/src/MasterHub.Avalonia/ViewModels/Canvas/CanvasViewModel.ControlInput.cs") -Raw
 $bridgeSource = Get-Content (Join-Path $root "engine/src/MasterHub.Core/Rendering/ButtonImageRenderer.CommandBridge.cs") -Raw
 $initSource = Get-Content (Join-Path $root "engine/src/MasterHub.Avalonia/ViewModels/Canvas/CanvasViewModel.Initialization.cs") -Raw
+$profileLoadSource = Get-Content (Join-Path $root "engine/src/MasterHub.Avalonia/ViewModels/Canvas/CanvasViewModel.Profile.cs") -Raw
+$sliderInspectorSource = Get-Content (Join-Path $root "engine/src/MasterHub.Avalonia/Views/Inspector/SliderInspectorView.axaml") -Raw
+$sliderViewModelSource = Get-Content (Join-Path $root "engine/src/MasterHub.Avalonia/ViewModels/SliderItemViewModel.cs") -Raw
 $faderSource = (Get-ChildItem (Join-Path $root "engine/src") -Recurse -File -Filter "*.cs" | ForEach-Object { Get-Content $_.FullName -Raw }) -join "`n"
 $iconResourcePath = Join-Path $root "engine/src/MasterHub.Core/Rendering/Icons/lucide.txt.gz"
 if ($faderSource -notmatch "IsStarCitizenForeground" -or $faderSource -notmatch "HandleStarCitizenFader" -or $faderSource -notmatch "HotkeySendMode.ForGames" -or $faderSource -notmatch "GetWindowThreadProcessId") {
     throw "Star Citizen fader handling must use foreground-window gating and game scan-code hotkeys."
+}
+if ($profileLoadSource -notmatch "targetSlider.SetTarget\(s.TargetType, s.TargetProcessName" -or $profileLoadSource -match "targetSlider.SelectedTarget = s.DisplayTarget") {
+    throw "Loading a profile must preserve the typed fader target and Star Citizen hotkey payload."
+}
+if ($sliderInspectorSource -notmatch "StarCitizenIncreaseHotkey" -or $sliderInspectorSource -notmatch "StarCitizenDecreaseHotkey" -or $sliderInspectorSource -notmatch "Binding Red" -or $sliderInspectorSource -notmatch "Binding Green" -or $sliderInspectorSource -notmatch "Binding Blue") {
+    throw "The fader inspector must expose editable increase/decrease hotkeys and direct RGB channel controls."
+}
+if ($sliderViewModelSource -notmatch "SetStarCitizenHotkey" -or $sliderViewModelSource -notmatch "WriteColorChannel") {
+    throw "Fader hotkey and RGB channel edits must update the saved view model."
 }
 if ($dialInputSource -notmatch 'DisplayWidget,\s*"CommandBridge"' -or $dialInputSource -notmatch 'CycleCommandBridgeMode\(delta\)') {
     throw "Dial rotation must cycle the Command Bridge modes through the hardware event handler."
@@ -95,6 +107,9 @@ foreach ($item in $profiles) {
             throw "$($item.Name) fader $faderNumber must have a visible non-black color."
         }
     }
+    if (@($p.Sliders | Where-Object { [int]$_.Brightness -lt 1 }).Count -gt 0) { throw "$($item.Name) fader LEDs must be enabled with non-zero brightness." }
+    if (@($p.Knobs | Where-Object { [int]$_.Brightness -lt 1 }).Count -gt 0) { throw "$($item.Name) knob RGB rings must be enabled with non-zero brightness." }
+    if ([int]$p.Dial.Brightness -lt 1) { throw "$($item.Name) dial lighting must be enabled with non-zero brightness." }
     if (@($p.Rollers).Count -ne 2) { throw "$($item.Name) must contain 2 rollers." }
     if (@($p.Knobs).Count -ne 3) { throw "$($item.Name) must contain 3 knobs." }
     $invalidDeckActions = @($p.Keys | Where-Object { $_.Action -notin $deckNames })
