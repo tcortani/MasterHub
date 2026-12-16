@@ -79,6 +79,7 @@ Before relying on the setup, check each item:
 - [ ] Each fader's increase/decrease binding is verified and tested with a small movement.
 - [ ] Knobs and rollers remain unassigned.
 - [ ] Telemetry either displays live data or clearly reports that it is unavailable.
+- [ ] With live telemetry, LANDING and VTOL icons reflect detected states; with unavailable/unknown telemetry, their original icons remain.
 
 ## 8. Customize artwork or add profiles
 
