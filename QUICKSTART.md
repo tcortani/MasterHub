@@ -16,7 +16,7 @@ Choose **Star Citizen - Ship Controls** or **Star Citizen - Personal Controls**.
 
 Connect the base station and modules. Confirm MasterHub detects the 15 LCD keys and dial. Check that the dial press switches profiles.
 
-The dial display is the **Command Bridge**. Rotate it to cycle Flight, Combat, Navigation, Ground, Engineering, and Tactical. It displays real telemetry only; if the game's local API is unavailable, it shows **NO TELEMETRY**.
+The dial display is the **Command Bridge**, rendered for the small circular screen. Rotate it to cycle Flight, Combat, Navigation, Ground, Engineering, and Tactical. Press the dial to switch profiles. It displays real telemetry only; if the game's local API is unavailable, it shows **NO TELEMETRY**.
 
 ## 4. Enable Star Citizen telemetry
 
@@ -34,7 +34,7 @@ The current **5.0 PTU** builds may not start the local telemetry service at all.
 
 - Ship Controls contains a provisional cockpit mapping. Compare it with your current in-game Keybindings.
 - Personal Controls uses published Alpha 4.10 default on-foot bindings. Verify them if you have custom bindings or a later patch.
-- The five faders and three knobs remain unassigned because the current game interface does not expose a safe analog-control path. The two rollers are unused by design.
+- Ship Controls assigns five 10-detent keyboard faders: Engines F6 / Alt+F6; Shields F7 / Alt+F7; Weapons F5 / Alt+F5; Speed limiter Alt+F8 / Alt+F9; Acceleration limiter Alt+F10 / Alt+F11. They send hotkeys only while Star Citizen is the foreground app; they are not analog axes. Personal Controls leaves the faders unassigned. All three knobs and both rollers remain unassigned.
 - Keep your normal keyboard/controller controls available until every key has been checked in game.
 
 ## Optional profile-only install
