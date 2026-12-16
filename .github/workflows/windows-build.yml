@@ -26,6 +26,10 @@ jobs:
           git -C engine fetch origin cde7e330a98b0ba899bed1d9a6b31c187654a8ba
           git -C engine checkout --detach cde7e330a98b0ba899bed1d9a6b31c187654a8ba
 
+      - name: Configure clean installer behavior
+        shell: pwsh
+        run: ./PATCH-CLEAN-INSTALLER.ps1
+
       - name: Install .NET 10
         uses: actions/setup-dotnet@v6
         with:
@@ -116,6 +120,8 @@ jobs:
           ## MasterControl Windows package
 
           Download the **MasterControl-Windows-x64** artifact above, extract the ZIP, then run `MasterControl-Setup-*.exe`.
+
+          The installer starts with clean MasterHub user data. Any existing `%APPDATA%\MasterHub` folder is moved to a timestamped `MasterHub-backup-before-clean-install-*` folder and is not imported. Personal Controls is the editable Home/default profile; Ship Controls is included as the built-in companion profile.
 
           The package also includes the portable Windows build and profile-only ZIP. Use this artifact only when the workflow run is marked successful.
 
