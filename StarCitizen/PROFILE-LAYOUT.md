@@ -1,6 +1,6 @@
 # Star Citizen MasterHUB layout
 
-Both profiles are dedicated to Star Citizen. Both have 15 LCD keys with bundled Lucide vector icons, labels, and coordinated colors. The icon library is packaged with MasterHUB; no separate image files are required.
+Both profiles are dedicated to Star Citizen. Both have 15 LCD keys with bundled Lucide vector icons, labels, and coordinated colors. The icon library is packaged with MasterHub; no separate image files are required.
 
 ## Visual design and legibility
 
@@ -61,7 +61,7 @@ These are the configured profile bindings. Check the in-game Keybindings menu if
 
 ## Five faders
 
-The Ship Controls profile assigns five faders as 10-detent keyboard controls. They send one configured increase/decrease hotkey per detent crossed; they are not analog axes. Input is gated so hotkeys are sent only while Star Citizen is the foreground application.
+The Ship Controls profile assigns five faders as 10-detent keyboard controls. They send one configured increase/decrease hotkey per detent crossed; they are **not analog axes**, do not transmit a continuous value, and do not read the game's current value back into the fader. Input is gated so hotkeys are sent only while Star Citizen is the foreground application.
 
 | Fader | Increase | Decrease |
 |---|---|---|
@@ -71,7 +71,7 @@ The Ship Controls profile assigns five faders as 10-detent keyboard controls. Th
 | Speed limiter | Alt+F8 | Alt+F9 |
 | Acceleration limiter | Alt+F10 | Alt+F11 |
 
-Personal Controls leaves all five faders unassigned. These hotkeys must match the bindings configured in Star Citizen before use.
+Personal Controls leaves all five faders unassigned. These hotkeys must match the bindings configured in Star Citizen before use. Test each one with a small movement in a safe situation.
 
 ## Knobs and rollers
 
@@ -82,11 +82,11 @@ All three knobs remain unassigned. Both rollers remain unassigned, as requested.
 - The rotary display is a **small circular screen**. The HUD is clipped to a circular active area so its artwork and text stay inside the round display.
 - Rotate the dial to cycle Flight, Combat, Navigation, Ground, Engineering, and Tactical.
 - Press the dial to switch between Ship Controls and Personal Controls.
-- The HUD includes a segmented perimeter status ring for shields, engines, and weapons, with clear normal, caution/unavailable, and offline/critical colors.
-- Mode pages show live flight, combat, navigation, ground, engineering, and tactical telemetry when available.
+- The HUD includes a segmented perimeter status ring for shields, engines, and weapons, with normal, caution/unavailable, and offline/critical visual states.
+- Mode pages show available flight, combat, navigation, ground, engineering, and tactical telemetry.
 
 ## Telemetry and safety
 
-The engine reads Star Citizen's local gRPC telemetry endpoint at `127.0.0.1:2942`. The integration is read-only: it does not read game memory, modify game files, or send controls through the telemetry API. If telemetry is unavailable, the HUD shows a no-telemetry or standby state rather than inventing readings. The local telemetry API is unofficial and patch-sensitive.
+The engine reads Star Citizen's local gRPC telemetry endpoint at `127.0.0.1:2942`. The integration is read-only: it does not read game memory, modify game files, or send controls through the telemetry API. If telemetry is unavailable, the HUD shows a no-telemetry or standby state rather than inventing readings. The local telemetry API is unofficial and patch-sensitive. Do not use old version-specific setup commands; confirm current requirements for the exact game build using current RSI documentation.
 
 The faders send keyboard hotkeys, not analog axes. Keep existing keyboard/controller controls available until the bindings have been verified in-game and the physical MasterHUB has been tested.
