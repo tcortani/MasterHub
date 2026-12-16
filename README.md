@@ -1,4 +1,4 @@
-# MasterHub — Star Citizen control deck
+# MasterControl — Star Citizen control deck
 
 A Windows x64 application for the Cooler Master MasterHUB Creator Kit, based on the independent open-source MasterHub hardware engine.
 
@@ -16,15 +16,15 @@ Start with [QUICKSTART.md](QUICKSTART.md). To get the latest tested Windows pack
 
 1. Open the [Windows build and installer workflow](https://github.com/tcortani/MasterHub/actions/workflows/windows-build.yml).
 2. Open the newest run marked **Success** (green check).
-3. In **Artifacts**, download **MasterHub-Windows-x64**.
-4. Extract the downloaded ZIP, then run `MasterHub-Setup-*.exe`.
+3. In **Artifacts**, download **MasterControl-Windows-x64**.
+4. Extract the downloaded ZIP, then run `MasterControl-Setup-*.exe`.
 
 The package contains the installer, portable build, and profile-only ZIP. GitHub Actions artifacts are retained for **90 days**; use the newest successful run rather than an older download.
 
 ## First-run checklist
 
 - Connect the Creator Kit and let Windows detect it.
-- Install and launch MasterHub.
+- Install and launch MasterControl.
 - Confirm the 15 LCD keys and dial are detected.
 - Select Ship Controls or Personal Controls; press the dial to switch.
 - Verify each key against your current in-game Keybindings before relying on it.
