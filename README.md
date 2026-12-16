@@ -31,7 +31,7 @@ The package contains the installer, portable build, and profile-only ZIP. GitHub
 - Test faders only in a safe situation after confirming the matching in-game increase/decrease bindings.
 - Confirm the Command Bridge shows real telemetry when the local game API is available. Telemetry is optional; controls do not depend on it.
 
-See [QUICKSTART.md](QUICKSTART.md) for the detailed sequence and [StarCitizen/PROFILE-LAYOUT.md](StarCitizen/PROFILE-LAYOUT.md) for every configured binding.
+See [QUICKSTART.md](QUICKSTART.md) for the detailed sequence, [CUSTOMIZING-PROFILES.md](CUSTOMIZING-PROFILES.md) for adding profiles and changing artwork, and [StarCitizen/PROFILE-LAYOUT.md](StarCitizen/PROFILE-LAYOUT.md) for every configured binding.
 
 ## Build and validation
 
