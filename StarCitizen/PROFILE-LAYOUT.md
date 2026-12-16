@@ -49,17 +49,17 @@ These are the configured profile bindings, not a claim that they match every pla
 | 4 | STARMAP | F2 |
 | 5 | COMMS | F11 |
 | 6 | CHAT | F12 |
-| 7 | SIDEARM | 1 |
-| 8 | PRIMARY | 2 |
-| 9 | SECONDARY | 3 |
+| 7 | SIDEARM | 3 |
+| 8 | PRIMARY | 1 |
+| 9 | SECONDARY | 2 |
 | 10 | GADGET | 4 |
 | 11 | GRENADE | G |
 | 12 | RELOAD | R |
 | 13 | FLASHLIGHT | T |
 | 14 | JUMP | Space |
-| 15 | PRONE | X |
+| 15 | PRONE | Ctrl |
 
-These mappings were cross-checked against published Star Citizen 4.10.2 default-key references. Personal rebinding and future game updates can still differ; verify the actual Options → Keybindings screen before relying on them.
+These mappings were cross-checked against a published Alpha 4.10.2 default-key reference updated 14 October 2026. Personal rebinding and future game updates can still differ; verify the actual Options → Keybindings screen before relying on them.
 
 ## Five faders
 
