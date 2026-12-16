@@ -6,14 +6,15 @@ A Windows x64 application for the Cooler Master MasterHUB Creator Kit, based on 
 - Windows desktop app and CLI build pipeline.
 - Self-contained Windows x64 installer and portable build.
 - Two Star Citizen profiles: **Ship Controls** and **Personal Controls**.
-- Fifteen LCD keys in each profile.
+- Fifteen LCD keys in each profile, with bundled Lucide vector icons.
 - Dial press toggles between the two in-game profiles.
-- Rollers intentionally unused.
+- Five Ship Controls faders send configured keyboard hotkeys only while Star Citizen is the foreground application; they are not analog axes.
+- All three knobs and both rollers remain unassigned.
 - No Windows audio, media, brightness, or desktop shortcuts in either profile.
 
 ## Important implementation boundary
 
-The maintained engine fork reads Star Citizen's local gRPC telemetry stream and renders actual ship data on the physical dial in Flight, Combat, Navigation, Ground, Engineering, and Tactical views. Dial rotation selects the view; dial press switches between the two Star Citizen profiles. The integration is read-only and displays NO TELEMETRY if the game API is unavailable. Faders and knobs remain unassigned because the current game API does not provide a safe analog-control path; rollers remain unused.
+The maintained engine fork reads Star Citizen's local gRPC telemetry stream and renders actual ship data on the physical dial in Flight, Combat, Navigation, Ground, Engineering, and Tactical views. Dial rotation selects the view; dial press switches between the two Star Citizen profiles. The integration is read-only and displays NO TELEMETRY if the game API is unavailable. Faders send configured keyboard hotkeys; knobs and rollers remain unassigned.
 
 ## Quick start
 
@@ -33,7 +34,7 @@ Run `INSTALL-PROFILES.ps1` from the extracted profile bundle. It installs profil
 
 ## Testing limits
 
-CI can validate the source build and profile structure. Actual LCD rendering, module hot-plug, game keybinds, and physical control behavior still require the Creator Kit and target Windows PC. The current profiles are not presented as a finished analog-control or telemetry implementation.
+CI builds and tests the source, validates both profile JSON files and their key/icon/fader assignments, and packages the installer. Actual LCD rendering, module hot-plug, game keybinds, and physical control behavior still require the Creator Kit and target Windows PC. The current profiles are not presented as a finished analog-control implementation.
 
 No firmware flashing, factory reset, or calibration writes are part of this project.
 
