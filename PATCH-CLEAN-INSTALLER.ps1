@@ -8,16 +8,24 @@ if ($content -notmatch $codeMarker) { throw "Could not locate the installer [Cod
 
 $cleanInstallCode = @'
 [Code]
+function IsExistingMasterControlInstall(): Boolean;
+var
+  UninstallKey: String;
+begin
+  UninstallKey := 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{6F0B1B7B-5E0C-4C57-9B52-7A4D3E2C9A11}_is1';
+  Result := RegKeyExists(HKCU, UninstallKey) or RegKeyExists(HKLM, UninstallKey);
+end;
+
 procedure CurStepChanged(CurStep: TSetupStep);
 var
   ExistingDataDir, BackupDir: String;
 begin
-  if CurStep = ssInstall then
+  if (CurStep = ssInstall) and not IsExistingMasterControlInstall() then
   begin
-    ExistingDataDir := ExpandConstant('{userappdata}\MasterHub');
+    ExistingDataDir := ExpandConstant('{userappdata}\\MasterHub');
     if DirExists(ExistingDataDir) then
     begin
-      BackupDir := ExpandConstant('{userappdata}\MasterHub-backup-before-clean-install-' +
+      BackupDir := ExpandConstant('{userappdata}\\MasterHub-backup-before-clean-install-' +
         GetDateTimeString('yyyymmdd-hhnnss', '-', '-'));
       if not RenameFile(ExistingDataDir, BackupDir) then
         RaiseException('Could not move the previous MasterHub data folder out of the way: ' + ExistingDataDir);
@@ -27,8 +35,8 @@ end;
 '@
 
 $content = [regex]::Replace($content, $codeMarker, $cleanInstallCode)
-if ($content -notmatch "backup-before-clean-install" -or $content -match "BackupOneProfile") {
+if ($content -notmatch "backup-before-clean-install" -or $content -match "BackupOneProfile" -or $content -notmatch "IsExistingMasterControlInstall") {
     throw "Installer clean-install patch did not apply correctly."
 }
 [IO.File]::WriteAllText($installer, $content, [Text.UTF8Encoding]::new($false))
-Write-Host "Installer configured for a clean MasterHub data start; previous data is archived, not imported."
+Write-Host "First install archives legacy data; updates preserve existing settings and profiles."
