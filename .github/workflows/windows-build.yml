@@ -121,7 +121,7 @@ jobs:
 
           Download the **MasterControl-Windows-x64** artifact above, extract the ZIP, then run `MasterControl-Setup-*.exe`.
 
-          The installer starts with clean MasterHub user data. Any existing `%APPDATA%\MasterHub` folder is moved to a timestamped `MasterHub-backup-before-clean-install-*` folder and is not imported. Personal Controls is the editable Home/default profile; Ship Controls is included as the built-in companion profile.
+          The installer starts with clean MasterHub user data. Any existing `%APPDATA%\MasterHub` folder is moved to a timestamped `MasterHub-backup-before-clean-install-*` folder and is not imported. Ship Controls is the editable Home/default profile; Personal Controls is included as the built-in companion profile.
 
           The package also includes the portable Windows build and profile-only ZIP. Use this artifact only when the workflow run is marked successful.
 
