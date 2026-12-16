@@ -28,7 +28,7 @@ If Windows displays a security prompt, verify that the installer came from the r
 - Press the dial to switch between the two profiles.
 - Rotate the dial to cycle the Command Bridge pages: Flight, Combat, Navigation, Ground, Engineering, and Tactical.
 
-The profiles are dedicated to Star Citizen; they are not Windows desktop shortcut profiles. Personal Controls is the editable Home/default profile and opens first. Ship Controls is included as the built-in companion profile. Press the dial to switch between them. Setup does not import the prior MasterHub settings or profiles; it archives the old data folder separately.
+The profiles are dedicated to Star Citizen; they are not Windows desktop shortcut profiles. Ship Controls is the editable Home/default profile and opens first. Personal Controls is included as the built-in companion profile. Press the dial to switch between them. Setup does not import the prior MasterHub settings or profiles; it archives the old data folder separately.
 
 ## 4. Verify key bindings before flying
 
