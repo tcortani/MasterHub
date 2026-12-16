@@ -2,6 +2,13 @@
 
 Both profiles are dedicated to Star Citizen. Both have 15 LCD keys with bundled Lucide vector icons, labels, and coordinated colors. The icon library is packaged with MasterHUB; no separate image files are required.
 
+## Visual design and legibility
+
+- **Ship Controls:** deep navy and layered blue/cyan surfaces, with cool high-contrast labels.
+- **Personal Controls:** dark bronze and amber surfaces, with warm high-contrast labels.
+- Each key uses a bundled Lucide vector icon and bold label. Automated profile validation checks text and subtitle contrast against each key background at a minimum of 4.5:1.
+- Fader indicators use a distinct functional palette in Ship Controls; the unused Personal Controls faders stay within the amber profile palette.
+
 ## Profiles
 
 - **Ship Controls** (`star-citizen-cockpit`): ship and cockpit actions.
