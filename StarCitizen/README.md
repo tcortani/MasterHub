@@ -4,7 +4,7 @@ There are two dedicated profiles: **Star Citizen - Ship Controls** and **Star Ci
 
 ## Ship Controls
 
-MOBIGLAS F1 · STARMAP F2 · COMMS F11 · CAMERA F4 · LANDING N · VTOL K · LIGHTS L · DECOUPLE C · NAV MODE B · CHAFF J · DECOY H · GIMBAL G · POWER U · ENGINES I · SHIELDS O.
+MOBIGLAS F1 · STARMAP F2 · COMMS F11 · CAMERA F4 · LANDING N · VTOL K · LIGHTS L · DECOUPLE C · NAV MODE B (500 ms hold) · CHAFF J · DECOY H · GIMBAL G · POWER U · ENGINES I · SHIELDS O.
 
 ## Personal Controls
 
@@ -14,7 +14,7 @@ These are the profile's configured bindings. Verify them in the current in-game 
 
 ## Faders, knobs, and rollers
 
-Ship Controls assigns the five faders to 10-detent keyboard controls: Engines F6 / Alt+F6; Shields F7 / Alt+F7; Weapons F5 / Alt+F5; Speed limiter Alt+F8 / Alt+F9; Acceleration limiter Alt+F10 / Alt+F11. The increase key is listed first. Faders send one hotkey per detent crossed and only while Star Citizen is the foreground application; they are not analog axes.
+Ship Controls assigns the five faders to 10-detent keyboard controls: Engines F6 / Alt+F6; Shields F7 / Alt+F7; Weapons F5 / Alt+F5; Speed limiter Alt+F8 / Alt+F9; Acceleration limiter Alt+F10 / Alt+F11. The increase key is listed first. The Engines/Shields/Weapons pairs match published Alpha 4.10.2 defaults. Speed and Acceleration Limiter pairs are custom keyboard bindings that must be assigned in-game. Faders send one hotkey per detent crossed and only while Star Citizen is the foreground application; they are not analog axes.
 
 Personal Controls leaves all five faders unassigned. All three knobs and both rollers remain unassigned in both profiles.
 
