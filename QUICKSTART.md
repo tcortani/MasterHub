@@ -32,7 +32,7 @@ The profiles are dedicated to Star Citizen; they are not Windows desktop shortcu
 
 ## 4. Verify key bindings before flying
 
-Open Star Citizen's current **Options / Keybindings** screen and compare every configured key with your actual bindings. The Personal Controls defaults use Primary 1, Secondary 2, Sidearm 3, and Prone Left Ctrl, cross-checked against a published Alpha 4.10.2 reference updated 14 October 2026. If you changed any bindings, your local settings take precedence. The profiles cannot inspect or automatically import your personal keymap.
+Open Star Citizen's current **Options / Keybindings** screen and compare every configured key with your actual bindings. The Personal Controls defaults use Primary 1, Secondary 2, Sidearm 3, Gadget 5, and Prone Left Ctrl, cross-checked against a published Alpha 4.10.2 reference updated 14 October 2026. If you changed any bindings, your local settings take precedence. The profiles cannot inspect or automatically import your personal keymap.
 
 Test one key at a time in a safe location. In particular, verify all weapon slots, grenade, reload, flashlight, jump, and prone. Keep your keyboard/controller available. If an action does not match, correct the binding in Star Citizen or adjust the profile only after confirming which binding you want. Do not treat the published default list as proof of your personal configuration.
 
