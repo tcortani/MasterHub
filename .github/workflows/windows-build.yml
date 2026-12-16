@@ -17,12 +17,12 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Check out MasterHub and its hardware engine
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           submodules: recursive
 
       - name: Install .NET 10
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
 
@@ -69,12 +69,14 @@ jobs:
       - name: Build installer
         shell: pwsh
         run: |
-          choco install innosetup -y --no-progress
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y --no-progress
+          }
           $version = (Select-String -Path engine/Directory.Build.props -Pattern '<Version>([^<]+)</Version>').Matches.Groups[1].Value
           if (-not $version) { $version = "0.1.4" }
           $source = (Resolve-Path publish).Path
           $iss = "engine/installer/MasterHub.iss"
-          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
           & $iscc "/DAppVersion=$version" "/DSourceDir=$source" $iss
           if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed." }
           Compress-Archive -Path publish/MasterHub.Avalonia.exe,publish/masterhub-cli.exe -DestinationPath MasterHub-Windows-x64-Portable.zip -CompressionLevel Optimal
@@ -92,7 +94,7 @@ jobs:
           Compress-Archive -Path "$bundle/*" -DestinationPath MasterHub-StarCitizen-Profiles.zip -CompressionLevel Optimal -Force
 
       - name: Upload Windows installer and portable build
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: MasterHub-Windows-x64
           path: |
