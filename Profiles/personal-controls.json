@@ -2,7 +2,7 @@
   "SchemaVersion": 1,
   "Id": "personal-controls",
   "Name": "Star Citizen - Personal Controls",
-  "IsDefault": true,
+  "IsDefault": false,
   "AutoMade": false,
   "LedColorHex": "#D49A4F",
   "BaseBrightness": 65,
@@ -687,7 +687,15 @@
     }
   ],
   "Folders": [],
-  "SmartRules": [],
+  "SmartRules": [
+    {
+      "Id": "star-citizen-foreground",
+      "ProfileId": "personal-controls",
+      "ProcessName": "StarCitizen",
+      "WindowTitle": null,
+      "IsEnabled": true
+    }
+  ],
   "ObsHost": "localhost",
   "ObsPort": 4455,
   "ObsAutoConnect": false,
