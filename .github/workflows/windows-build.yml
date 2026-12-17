@@ -2,7 +2,8 @@ name: Windows build and installer
 
 on:
   push:
-    branches: [main]
+    branches: [main, feature/star-citizen-cockpit-artwork, draft-2/integration-hardening]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -16,15 +17,19 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
-      - name: Check out MasterControl and its hardware engine
+      - name: Check out Master-Control and its hardware engine
         uses: actions/checkout@v7
         with:
           submodules: recursive
-      - name: Pin MasterControl engine branding revision
+      - name: Verify pinned Master-Control engine revision
         shell: pwsh
         run: |
-          git -C engine fetch origin bb97d069520fad96122dc60c29016f9de613ef0a
-          git -C engine checkout --detach bb97d069520fad96122dc60c29016f9de613ef0a
+          $expected = "1c8a28730b21f0834d7526cdd0c4269f2c8b3773"
+          $actual = (git -C engine rev-parse HEAD).Trim()
+          if ($actual -ne $expected) {
+            throw "Engine submodule is at $actual; expected pinned revision $expected."
+          }
+          Write-Host "Engine revision verified: $actual"
 
       - name: Configure clean installer behavior
         shell: pwsh
@@ -62,18 +67,38 @@ jobs:
         shell: pwsh
         run: |
           $common = @('-c','Release','-r','win-x64','--self-contained','-p:PublishSingleFile=true','-p:IncludeNativeLibrariesForSelfExtract=true','-p:EnableCompressionInSingleFile=true','-p:DebugType=none','-p:DebugSymbols=false','-p:SatelliteResourceLanguages=en')
-          dotnet publish engine/src/MasterHub.Avalonia/MasterHub.Avalonia.csproj @common -o publish
+          $desktopOut = Join-Path $PWD "publish/desktop"
+          $cliOut = Join-Path $PWD "publish/cli"
+          New-Item -ItemType Directory -Path $desktopOut,$cliOut -Force | Out-Null
+          dotnet publish engine/src/MasterHub.Avalonia/MasterHub.Avalonia.csproj @common -o $desktopOut
           if ($LASTEXITCODE -ne 0) { throw "Desktop publish failed." }
-          dotnet publish engine/src/MasterHub.Cli/MasterHub.Cli.csproj @common -o publish
+          dotnet publish engine/src/MasterHub.Cli/MasterHub.Cli.csproj @common -o $cliOut
           if ($LASTEXITCODE -ne 0) { throw "CLI publish failed." }
-          $required = @('MasterHub.Avalonia.exe','masterhub-cli.exe')
-          foreach ($name in $required) {
-            if (-not (Test-Path "publish/$name")) { throw "Missing publish output: $name" }
-          }
-          Get-ChildItem publish -Recurse | Where-Object { -not $_.PSIsContainer -and $_.Name -notin $required } | Remove-Item -Force
-          Get-ChildItem publish -Directory | Remove-Item -Recurse -Force
+          $desktopExe = Join-Path $desktopOut "MasterHub.Avalonia.exe"
+          $cliExe = Join-Path $cliOut "masterhub-cli.exe"
+          if (-not (Test-Path $desktopExe)) { throw "Missing publish output: MasterHub.Avalonia.exe" }
+          if (-not (Test-Path $cliExe)) { throw "Missing publish output: masterhub-cli.exe" }
+          Copy-Item $desktopExe,$cliExe -Destination publish
+          Remove-Item $desktopOut,$cliOut -Recurse -Force
           New-Item -ItemType Directory -Path publish/profiles -Force | Out-Null
-          Copy-Item Profiles/star-citizen-cockpit.json,Profiles/personal-controls.json -Destination publish/profiles
+          Copy-Item Profiles/windows-controls.json,Profiles/star-citizen-cockpit.json,Profiles/personal-controls.json -Destination publish/profiles
+          Copy-Item INSTALL-PROFILES.ps1 -Destination publish/INSTALL-PROFILES.ps1
+          $artworkArchive = Join-Path $PWD "assets/StarCitizen/Master-Control-Artwork-Source.zip"
+          if (-not (Test-Path $artworkArchive)) { throw "Verified artwork source archive is missing: $artworkArchive" }
+          $artworkTemp = Join-Path $PWD "artwork-extracted"
+          if (Test-Path $artworkTemp) { Remove-Item $artworkTemp -Recurse -Force }
+          Expand-Archive -LiteralPath $artworkArchive -DestinationPath $artworkTemp -Force
+          $artworkSource = Join-Path $artworkTemp "Master-Control-Artwork"
+          if (-not (Test-Path $artworkSource)) { $artworkSource = $artworkTemp }
+          foreach ($folder in @("Personal_Controls","Ship_Controls")) {
+            if (-not (Test-Path (Join-Path $artworkSource $folder))) { throw "Artwork archive is missing $folder." }
+          }
+          $assetsOut = Join-Path $PWD "publish/assets/StarCitizen"
+          New-Item -ItemType Directory -Path $assetsOut -Force | Out-Null
+          Copy-Item (Join-Path $artworkSource "Personal_Controls"),(Join-Path $artworkSource "Ship_Controls") -Destination $assetsOut -Recurse -Force
+          $assetCount = @(Get-ChildItem -Path $assetsOut -Filter "*.png" -File -Recurse).Count
+          if ($assetCount -ne 30) { throw "Expected 30 bundled artwork images; found $assetCount." }
+          if (-not (Test-Path "publish/INSTALL-PROFILES.ps1")) { throw "Portable profile setup script is missing." }
 
       - name: Build installer
         shell: pwsh
@@ -88,28 +113,131 @@ jobs:
           $iss = "engine/installer/MasterHub.iss"
           & $iscc "/DAppVersion=$version" "/DSourceDir=$source" $iss
           if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed." }
-          Compress-Archive -Path publish/MasterHub.Avalonia.exe,publish/masterhub-cli.exe -DestinationPath MasterControl-Windows-x64-Portable.zip -CompressionLevel Optimal
+          Compress-Archive -Path publish/* -DestinationPath Master-Control-Windows-x64-Portable.zip -CompressionLevel Optimal -Force
           Copy-Item engine/installer-out/*.exe -Destination .
-          Get-FileHash MasterControl-Setup-*.exe -Algorithm SHA256 | Format-Table
+          Get-FileHash Master-Control-Setup-*.exe -Algorithm SHA256 | Format-Table
 
       - name: Package Star Citizen profile bundle
         shell: pwsh
         run: |
           $bundle = Join-Path $PWD "profile-bundle"
-          New-Item -ItemType Directory -Path "$bundle/Profiles","$bundle/StarCitizen" -Force | Out-Null
-          Copy-Item Profiles/star-citizen-cockpit.json,Profiles/personal-controls.json,Profiles/README.md -Destination "$bundle/Profiles"
+          New-Item -ItemType Directory -Path "$bundle/Profiles","$bundle/StarCitizen","$bundle/assets/StarCitizen" -Force | Out-Null
+          Copy-Item Profiles/windows-controls.json,Profiles/star-citizen-cockpit.json,Profiles/personal-controls.json,Profiles/README.md -Destination "$bundle/Profiles"
           Copy-Item INSTALL-PROFILES.ps1,QUICKSTART.md,CUSTOMIZING-PROFILES.md -Destination $bundle
           Copy-Item StarCitizen/PROFILE-LAYOUT.md,StarCitizen/README.md -Destination "$bundle/StarCitizen"
-          Compress-Archive -Path "$bundle/*" -DestinationPath MasterControl-StarCitizen-Profiles.zip -CompressionLevel Optimal -Force
+          Copy-Item (Join-Path $PWD "publish/assets/StarCitizen/Personal_Controls"),(Join-Path $PWD "publish/assets/StarCitizen/Ship_Controls") -Destination "$bundle/assets/StarCitizen" -Recurse -Force
+          Compress-Archive -Path "$bundle/*" -DestinationPath Master-Control-Profiles.zip -CompressionLevel Optimal -Force
+
+      - name: Test non-destructive profile updates and clean installs
+        shell: pwsh
+        run: ./TEST-INSTALL-PROFILES.ps1 -BundlePath "$PWD/profile-bundle"
+
+      - name: Smoke-test the actual installer, update, and uninstall
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $testRoot = Join-Path $env:TEMP ("Master-Control-Installer-Test-" + [guid]::NewGuid().ToString("N"))
+          $appDataRoot = Join-Path $env:APPDATA "MasterHub"
+          $preservedData = Join-Path $testRoot "preexisting-MasterHub"
+          $registryPath = "HKCU:\Software\Master Control"
+          $baselineExisted = $false
+          $originalBaseline = $null
+          $createdArchive = $null
+          $registryKeyExisted = Test-Path $registryPath
+          $appDataExisted = Test-Path $appDataRoot
+          $existingArchivePaths = @(Get-ChildItem -Path $env:APPDATA -Directory -Filter "MasterHub-backup-before-clean-install-*" -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName })
+          New-Item -ItemType Directory -Path $testRoot -Force | Out-Null
+          try {
+            if ($registryKeyExisted) {
+              $key = Get-ItemProperty -Path $registryPath
+              if ($key.PSObject.Properties.Name -contains "DataBaselineVersion") {
+                $baselineExisted = $true
+                $originalBaseline = $key.DataBaselineVersion
+              }
+            }
+            if ($appDataExisted) {
+              Move-Item -LiteralPath $appDataRoot -Destination $preservedData
+            }
+            if ($registryKeyExisted) {
+              Remove-ItemProperty -Path $registryPath -Name DataBaselineVersion -ErrorAction SilentlyContinue
+            }
+
+            $legacyProfiles = Join-Path $appDataRoot "profiles"
+            New-Item -ItemType Directory -Path $legacyProfiles -Force | Out-Null
+            Set-Content -Path (Join-Path $legacyProfiles "windows-controls.json") -Value "legacy-custom-profile" -NoNewline
+            Set-Content -Path (Join-Path $appDataRoot "settings.json") -Value '{"UserSetting":"legacy-sentinel"}' -NoNewline
+
+            $installer = (Get-ChildItem -Path $PWD -Filter "Master-Control-Setup-*.exe" | Select-Object -First 1).FullName
+            if (-not $installer) { throw "Compiled installer executable is missing." }
+            $installDir = Join-Path $testRoot "installed-app"
+            $log = Join-Path $testRoot "first-install.log"
+            $p = Start-Process -FilePath $installer -ArgumentList @("/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/DIR=$installDir","/LOG=$log") -Wait -PassThru
+            if ($p.ExitCode -ne 0) { throw "First installer run failed with exit code $($p.ExitCode). See $log" }
+            if (-not (Test-Path (Join-Path $installDir "MasterHub.Avalonia.exe"))) { throw "First install did not install Master Control." }
+            if (-not (Test-Path (Join-Path $installDir "masterhub-cli.exe"))) { throw "First install did not install the CLI." }
+
+            $archives = @(Get-ChildItem -Path $env:APPDATA -Directory -Filter "MasterHub-backup-before-clean-install-*")
+            $archive = $archives | Where-Object { ($existingArchivePaths -notcontains $_.FullName) -and (Test-Path (Join-Path $_.FullName "settings.json")) } | Select-Object -First 1
+            if (-not $archive) { throw "First install did not archive the pre-existing MasterHub data." }
+            $createdArchive = $archive.FullName
+            if ((Get-Content (Join-Path $archive.FullName "settings.json") -Raw) -ne '{"UserSetting":"legacy-sentinel"}') { throw "First-install archive did not preserve legacy settings." }
+            if ((Get-Content (Join-Path $archive.FullName "profiles/windows-controls.json") -Raw) -ne "legacy-custom-profile") { throw "First-install archive did not preserve the customized profile." }
+
+            $freshProfile = Join-Path $appDataRoot "profiles/windows-controls.json"
+            if (-not (Test-Path $freshProfile)) { throw "Installer did not seed Windows Controls." }
+            $profile = Get-Content $freshProfile -Raw | ConvertFrom-Json
+            if ($profile.Id -ne "windows-controls" -or -not $profile.IsDefault) { throw "Fresh install did not seed Windows Controls as the default profile." }
+            $assetCount = @(Get-ChildItem -Path (Join-Path $appDataRoot "assets/StarCitizen") -Filter "*.png" -File -Recurse).Count
+            if ($assetCount -ne 30) { throw "Installer installed $assetCount artwork files; expected 30." }
+
+            $customProfile = "update-preservation-sentinel"
+            Set-Content -Path $freshProfile -Value $customProfile -NoNewline
+            $customSettings = '{"UserSetting":"must-survive-update"}'
+            Set-Content -Path (Join-Path $appDataRoot "settings.json") -Value $customSettings -NoNewline
+            $log = Join-Path $testRoot "update-install.log"
+            $p = Start-Process -FilePath $installer -ArgumentList @("/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/DIR=$installDir","/LOG=$log") -Wait -PassThru
+            if ($p.ExitCode -ne 0) { throw "Update installer run failed with exit code $($p.ExitCode). See $log" }
+            if ((Get-Content $freshProfile -Raw) -ne $customProfile) { throw "Installer update overwrote a customized profile." }
+            if ((Get-Content (Join-Path $appDataRoot "settings.json") -Raw) -ne $customSettings) { throw "Installer update overwrote user settings." }
+
+            $uninstaller = Join-Path $installDir "unins000.exe"
+            if (-not (Test-Path $uninstaller)) { throw "Installed uninstaller is missing." }
+            $log = Join-Path $testRoot "uninstall.log"
+            $p = Start-Process -FilePath $uninstaller -ArgumentList @("/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/LOG=$log") -Wait -PassThru
+            if ($p.ExitCode -ne 0) { throw "Uninstaller failed with exit code $($p.ExitCode). See $log" }
+            if (Test-Path (Join-Path $installDir "MasterHub.Avalonia.exe")) { throw "Uninstall left the application executable behind." }
+            if ((Get-Content $freshProfile -Raw) -ne $customProfile) { throw "Uninstall removed or changed the user's profile data." }
+            if ((Get-Content (Join-Path $appDataRoot "settings.json") -Raw) -ne $customSettings) { throw "Uninstall removed or changed the user's settings." }
+
+            Write-Host "PASS: actual Inno Setup installer archives legacy data on first install."
+            Write-Host "PASS: actual installer seeds Windows Controls and all 30 artwork files."
+            Write-Host "PASS: actual installer update preserves customized profiles and settings."
+            Write-Host "PASS: actual uninstaller removes app files but retains user data."
+          }
+          finally {
+            if (Test-Path $appDataRoot) { Remove-Item -LiteralPath $appDataRoot -Recurse -Force }
+            if ($createdArchive -and (Test-Path $createdArchive)) { Remove-Item -LiteralPath $createdArchive -Recurse -Force }
+            if (Test-Path $preservedData) { Move-Item -LiteralPath $preservedData -Destination $appDataRoot }
+            if ($baselineExisted) {
+              New-Item -Path $registryPath -Force | Out-Null
+              Set-ItemProperty -Path $registryPath -Name DataBaselineVersion -Value $originalBaseline
+            } elseif ($registryKeyExisted) {
+              Remove-ItemProperty -Path $registryPath -Name DataBaselineVersion -ErrorAction SilentlyContinue
+            }
+            if (-not $registryKeyExisted -and (Test-Path $registryPath)) {
+              Remove-Item -Path $registryPath -Recurse -Force
+            }
+            Remove-Item -LiteralPath $testRoot -Recurse -Force -ErrorAction SilentlyContinue
+          }
 
       - name: Upload Windows installer and portable build
         uses: actions/upload-artifact@v6
         with:
-          name: MasterControl-Windows-x64
+          name: Master-Control-Windows-x64
           path: |
-            MasterControl-Setup-*.exe
-            MasterControl-Windows-x64-Portable.zip
-            MasterControl-StarCitizen-Profiles.zip
+            Master-Control-Setup-*.exe
+            Master-Control-Windows-x64-Portable.zip
+            Master-Control-Profiles.zip
           if-no-files-found: error
           retention-days: 90
 
@@ -117,11 +245,11 @@ jobs:
         shell: pwsh
         run: |
           @'
-          ## MasterControl Windows package
+          ## Master-Control Windows package
 
-          Download the **MasterControl-Windows-x64** artifact above, extract the ZIP, then run `MasterControl-Setup-*.exe`.
+          Download the **Master-Control-Windows-x64** artifact above, extract the ZIP, then run `Master-Control-Setup-*.exe`.
 
-          The installer starts with clean MasterHub user data. Any existing `%APPDATA%\MasterHub` folder is moved to a timestamped `MasterHub-backup-before-clean-install-*` folder and is not imported. Personal Controls is the editable Home/default profile; Ship Controls is included as the built-in companion profile.
+          The installer starts with clean MasterHub user data. Any existing `%APPDATA%\MasterHub` folder is moved to a timestamped `MasterHub-backup-before-clean-install-*` folder and is not imported. Windows Controls is the default desktop profile. Star Citizen automatically activates Personal Controls when StarCitizen.exe is foreground; the dial switches between Personal Controls and Ship Controls.
 
           The package also includes the portable Windows build and profile-only ZIP. Use this artifact only when the workflow run is marked successful.
 

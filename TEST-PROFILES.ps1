@@ -4,19 +4,26 @@ $deckSource = Get-Content (Join-Path $root "engine/src/MasterHub.Core/Actions/De
 $audioSource = Get-Content (Join-Path $root "engine/src/MasterHub.Core/Audio/AudioSessionItem.cs") -Raw
 $dialInputSource = Get-Content (Join-Path $root "engine/src/MasterHub.Avalonia/ViewModels/Canvas/CanvasViewModel.ControlInput.cs") -Raw
 $bridgeSource = Get-Content (Join-Path $root "engine/src/MasterHub.Core/Rendering/ButtonImageRenderer.CommandBridge.cs") -Raw
-$starCitizenIconResolverSource = Get-Content (Join-Path $root "engine/src/MasterHub.Core/StarCitizen/StarCitizenKeyIconResolver.cs") -Raw
-$starCitizenViewModelSource = Get-Content (Join-Path $root "engine/src/MasterHub.Avalonia/ViewModels/Canvas/CanvasViewModel.StarCitizen.cs") -Raw
 $initSource = Get-Content (Join-Path $root "engine/src/MasterHub.Avalonia/ViewModels/Canvas/CanvasViewModel.Initialization.cs") -Raw
+$profileLoadSource = Get-Content (Join-Path $root "engine/src/MasterHub.Avalonia/ViewModels/Canvas/CanvasViewModel.Profile.cs") -Raw
+$sliderInspectorSource = Get-Content (Join-Path $root "engine/src/MasterHub.Avalonia/Views/Inspector/SliderInspectorView.axaml") -Raw
+$sliderViewModelSource = Get-Content (Join-Path $root "engine/src/MasterHub.Avalonia/ViewModels/SliderItemViewModel.cs") -Raw
 $faderSource = (Get-ChildItem (Join-Path $root "engine/src") -Recurse -File -Filter "*.cs" | ForEach-Object { Get-Content $_.FullName -Raw }) -join "`n"
 $iconResourcePath = Join-Path $root "engine/src/MasterHub.Core/Rendering/Icons/lucide.txt.gz"
 if ($faderSource -notmatch "IsStarCitizenForeground" -or $faderSource -notmatch "HandleStarCitizenFader" -or $faderSource -notmatch "HotkeySendMode.ForGames" -or $faderSource -notmatch "GetWindowThreadProcessId") {
     throw "Star Citizen fader handling must use foreground-window gating and game scan-code hotkeys."
 }
+if ($profileLoadSource -notmatch "targetSlider.SetTarget\(s.TargetType, s.TargetProcessName" -or $profileLoadSource -match "targetSlider.SelectedTarget = s.DisplayTarget") {
+    throw "Loading a profile must preserve the typed fader target and Star Citizen hotkey payload."
+}
+if ($sliderInspectorSource -notmatch "StarCitizenIncreaseHotkey" -or $sliderInspectorSource -notmatch "StarCitizenDecreaseHotkey" -or $sliderInspectorSource -notmatch "Binding Red" -or $sliderInspectorSource -notmatch "Binding Green" -or $sliderInspectorSource -notmatch "Binding Blue") {
+    throw "The fader inspector must expose editable increase/decrease hotkeys and direct RGB channel controls."
+}
+if ($sliderViewModelSource -notmatch "SetStarCitizenHotkey" -or $sliderViewModelSource -notmatch "WriteColorChannel") {
+    throw "Fader hotkey and RGB channel edits must update the saved view model."
+}
 if ($dialInputSource -notmatch 'DisplayWidget,\s*"CommandBridge"' -or $dialInputSource -notmatch 'CycleCommandBridgeMode\(delta\)') {
     throw "Dial rotation must cycle the Command Bridge modes through the hardware event handler."
-}
-if ($starCitizenIconResolverSource -notmatch '"LANDING"' -or $starCitizenIconResolverSource -notmatch 'GearDeployed' -or $starCitizenIconResolverSource -notmatch '"VTOL"' -or $starCitizenIconResolverSource -notmatch 'VtolDeployed' -or $starCitizenViewModelSource -notmatch 'ApplyStarCitizenLiveKeyIcons') {
-    throw "Star Citizen live key icons must be driven only by detected landing-gear and VTOL telemetry."
 }
 if ($initSource -notmatch "_starCitizenTelemetry\.Updated \+= OnStarCitizenTelemetryUpdated" -or $initSource -notmatch "_starCitizenTelemetry\.Start\(\)") {
     throw "Command Bridge must subscribe to and start the live Star Citizen telemetry service."
@@ -66,7 +73,11 @@ $deckNames = @([regex]::Matches($deckBody, '(?m)^\s*([A-Za-z][A-Za-z0-9_]*)\s*(?
 $rollerNames = @([regex]::Matches($rollerBody, '(?m)^\s*([A-Za-z][A-Za-z0-9_]*)\s*(?:=\s*\d+)?\s*,?') | ForEach-Object { $_.Groups[1].Value })
 $audioNames = @([regex]::Matches($audioBody, '(?m)^\s*([A-Za-z][A-Za-z0-9_]*)\s*(?:=\s*\d+)?\s*,?') | ForEach-Object { $_.Groups[1].Value })
 
+$shipArtwork = @("01_MOBIGLAS.png","02_STARMAP.png","03_COMMS.png","04_CAMERA.png","05_LANDING.png","06_VTOL.png","07_LIGHTS.png","08_DECOUPLE.png","09_NAV_MODE.png","10_CHAFF.png","11_DECOY.png","12_GIMBAL.png","13_POWER.png","14_ENGINES.png","15_SHIELDS.png")
+$personalArtwork = @("01_INTERACT.png","02_INVENTORY.png","03_MOBIGLAS.png","04_STARMAP.png","05_COMMS.png","06_CHAT.png","07_SIDEARM.png","08_PRIMARY.png","09_SECONDARY.png","10_GADGET.png","11_GRENADE.png","12_RELOAD.png","13_FLASHLIGHT.png","14_JUMP.png","15_PRONE.png")
+
 $profiles = @(
+    @{ Path = Join-Path $root "Profiles/windows-controls.json"; Id = "windows-controls"; Name = "Windows Controls" },
     @{ Path = Join-Path $root "Profiles/star-citizen-cockpit.json"; Id = "star-citizen-cockpit"; Name = "Star Citizen - Ship Controls"; Other = "personal-controls" },
     @{ Path = Join-Path $root "Profiles/personal-controls.json"; Id = "personal-controls"; Name = "Star Citizen - Personal Controls"; Other = "star-citizen-cockpit" }
 )
@@ -75,16 +86,28 @@ foreach ($item in $profiles) {
     $p = Get-Content $item.Path -Raw | ConvertFrom-Json
     if ($p.Id -ne $item.Id) { throw "Unexpected profile id in $($item.Path)" }
     if ($p.Name -ne $item.Name) { throw "Unexpected profile name in $($item.Path)" }
-    if ($item.Id -eq "personal-controls" -and -not $p.IsDefault) { throw "Star Citizen Personal Controls must be the editable Home/default profile." }
-    if ($item.Id -eq "star-citizen-cockpit" -and $p.IsDefault) { throw "Star Citizen Ship Controls must remain the built-in companion profile, not the starting default." }
+    if ($item.Id -eq "windows-controls" -and -not $p.IsDefault) { throw "Windows Controls must be the default/fallback profile." }
+    if ($item.Id -ne "windows-controls" -and $p.IsDefault) { throw "$($item.Name) must not be the default profile." }
+    if ($item.Id -eq "personal-controls") {
+        if (@($p.SmartRules | Where-Object { $_.IsEnabled -and $_.ProfileId -eq "personal-controls" -and $_.ProcessName -eq "StarCitizen" }).Count -ne 1) { throw "Personal Controls must activate when StarCitizen is the foreground process." }
+    } elseif (@($p.SmartRules | Where-Object { $_.IsEnabled }).Count -gt 0) {
+        throw "$($item.Name) must not have an automatic foreground rule."
+    }
     if (@($p.Keys).Count -ne 15) { throw "$($item.Name) must contain exactly 15 keys." }
     if (@($p.Pages).Count -lt 1 -or @($p.Pages[0].Keys).Count -ne 15) { throw "$($item.Name) page 1 must contain 15 keys." }
     $topLevelKeys = ConvertTo-Json -InputObject @($p.Keys) -Depth 20 -Compress
     $pageKeys = ConvertTo-Json -InputObject @($p.Pages[0].Keys) -Depth 20 -Compress
     if ($topLevelKeys -ne $pageKeys) { throw "$($item.Name) top-level keys and page 1 keys must match exactly." }
     foreach ($key in (@($p.Keys) + @($p.Pages[0].Keys))) {
-        if ([string]$key.ImagePath -notmatch "^lucide:([a-z0-9-]+)$") { throw "$($item.Name) key $($key.Index) is missing its bundled icon image." }
-        if (-not $iconNames.Contains($Matches[1])) { throw "$($item.Name) key $($key.Index) references unknown icon $($Matches[1])." }
+        if ($item.Id -eq "windows-controls") {
+            if ([string]$key.ImagePath -notmatch "^lucide:([a-z0-9-]+)$") { throw "$($item.Name) key $($key.Index) is missing its bundled icon image." }
+            if (-not $iconNames.Contains($Matches[1])) { throw "$($item.Name) key $($key.Index) references unknown icon $($Matches[1])." }
+        } else {
+            $assetFolder = if ($item.Id -eq "star-citizen-cockpit") { "Ship_Controls" } else { "Personal_Controls" }
+            $assetName = if ($item.Id -eq "star-citizen-cockpit") { $shipArtwork[[int]$key.Index] } else { $personalArtwork[[int]$key.Index] }
+            $expectedAsset = "masterhub-asset:StarCitizen/$assetFolder/$assetName"
+            if ([string]$key.ImagePath -ne $expectedAsset) { throw "$($item.Name) key $($key.Index) must reference $expectedAsset." }
+        }
         foreach ($colorField in @("BackgroundColorHex", "TextColorHex", "SubtitleColorHex")) {
             if ([string]$key.$colorField -notmatch "^#[0-9A-Fa-f]{6}$") { throw "$($item.Name) key $($key.Index) has an invalid $colorField." }
         }
@@ -100,6 +123,9 @@ foreach ($item in $profiles) {
             throw "$($item.Name) fader $faderNumber must have a visible non-black color."
         }
     }
+    if (@($p.Sliders | Where-Object { [int]$_.Brightness -lt 1 }).Count -gt 0) { throw "$($item.Name) fader LEDs must be enabled with non-zero brightness." }
+    if (@($p.Knobs | Where-Object { [int]$_.Brightness -lt 1 }).Count -gt 0) { throw "$($item.Name) knob RGB rings must be enabled with non-zero brightness." }
+    if ([int]$p.Dial.Brightness -lt 1) { throw "$($item.Name) dial lighting must be enabled with non-zero brightness." }
     if (@($p.Rollers).Count -ne 2) { throw "$($item.Name) must contain 2 rollers." }
     if (@($p.Knobs).Count -ne 3) { throw "$($item.Name) must contain 3 knobs." }
     $invalidDeckActions = @($p.Keys | Where-Object { $_.Action -notin $deckNames })
@@ -110,11 +136,15 @@ foreach ($item in $profiles) {
     if (@($p.Knobs | Where-Object { $_.RotateAction -notin $rollerNames }).Count -gt 0) { throw "$($item.Name) contains an unknown knob rotation action." }
     if ($p.Dial.RotateAction -notin $rollerNames) { throw "$($item.Name) contains an unknown dial rotation action." }
     if (@($p.Sliders | Where-Object { $_.TargetType -notin $audioNames }).Count -gt 0) { throw "$($item.Name) contains an unknown fader target type." }
-    if ($p.Dial.PressAction -ne "GoToProfile" -or $p.Dial.PressActionParameter -ne $item.Other) {
-        throw "$($item.Name) dial must switch to $($item.Other)."
+    if ($item.Id -ne "windows-controls") {
+        if ($p.Dial.PressAction -ne "GoToProfile" -or $p.Dial.PressActionParameter -ne $item.Other) {
+            throw "$($item.Name) dial must switch to $($item.Other)."
+        }
+        if ($p.Dial.RotateAction -ne "None") { throw "$($item.Name) must leave generic dial actions disabled; Command Bridge owns encoder rotation." }
+        if ($p.Dial.DisplayWidget -ne "CommandBridge") { throw "$($item.Name) must enable the Command Bridge dial display." }
+    } else {
+        if ($p.Dial.PressAction -ne "None" -or $p.Dial.DisplayWidget -ne "Clock") { throw "Windows Controls must keep the dial neutral and show the clock." }
     }
-    if ($p.Dial.RotateAction -ne "None") { throw "$($item.Name) must leave generic dial actions disabled; Command Bridge owns encoder rotation." }
-    if ($p.Dial.DisplayWidget -ne "CommandBridge") { throw "$($item.Name) must enable the Command Bridge dial display." }
     if ($item.Id -eq "personal-controls") {
         if (@($p.Keys | Where-Object { $_.Action -ne "Hotkey" -or [string]::IsNullOrWhiteSpace($_.ActionParameter) }).Count -gt 0) { throw "Personal Controls must have 15 assigned Star Citizen hotkeys." }
         if (@($p.Pages[0].Keys | Where-Object { $_.Action -ne "Hotkey" -or [string]::IsNullOrWhiteSpace($_.ActionParameter) }).Count -gt 0) { throw "Personal Controls page 1 must have 15 assigned Star Citizen hotkeys." }
@@ -142,21 +172,39 @@ foreach ($item in $profiles) {
         throw "$($item.Name) key indices are not a complete 0-14 set."
     }
     if (@($p.Pages).Count -ne 1) { throw "$($item.Name) must keep the single 15-key control page; HUD modes are separate." }
-    $expectedKeys = if ($item.Id -eq "star-citizen-cockpit") {
+    $expectedKeys = if ($item.Id -eq "windows-controls") {
         @(
-            @{ Label = "MOBIGLAS"; Hotkey = "F1"; Icon = "compass" },
-            @{ Label = "STARMAP"; Hotkey = "F2"; Icon = "map" },
-            @{ Label = "COMMS"; Hotkey = "F11"; Icon = "radio" },
+            @{ Label = "STAR CITIZEN"; Action = "OpenApplication"; Parameter = "rsi-launcher"; Icon = "gamepad-2" },
+            @{ Label = "MASTER CONTROL"; Action = "FocusApplication"; Parameter = "MasterHub.Avalonia"; Icon = "app-window" },
+            @{ Label = "RSI"; Action = "OpenWebsite"; Parameter = "https://robertsspaceindustries.com/"; Icon = "globe" },
+            @{ Label = "BROWSER"; Action = "Browser"; Parameter = ""; Icon = "compass" },
+            @{ Label = "FILES"; Action = "Hotkey"; Parameter = "Win+E"; Icon = "folder" },
+            @{ Label = "TASK MGR"; Action = "TaskManager"; Parameter = ""; Icon = "activity" },
+            @{ Label = "SCREENSHOT"; Action = "Screenshot"; Parameter = ""; Icon = "scan" },
+            @{ Label = "CLIPBOARD"; Action = "SystemClipboardHistory"; Parameter = ""; Icon = "clipboard" },
+            @{ Label = "DESKTOP"; Action = "SystemShowDesktop"; Parameter = ""; Icon = "monitor" },
+            @{ Label = "WINDOWS"; Action = "Hotkey"; Parameter = "Win+I"; Icon = "settings" },
+            @{ Label = "SEARCH"; Action = "Hotkey"; Parameter = "Win+S"; Icon = "search" },
+            @{ Label = "GMAIL"; Action = "OpenWebsite"; Parameter = "https://mail.google.com"; Icon = "mail" },
+            @{ Label = "GITHUB"; Action = "OpenWebsite"; Parameter = "https://github.com"; Icon = "code" },
+            @{ Label = "CHATGPT"; Action = "OpenWebsite"; Parameter = "https://chatgpt.com"; Icon = "message-circle" },
+            @{ Label = "RESERVED"; Action = "None"; Parameter = ""; Icon = "circle" }
+        )
+    } elseif ($item.Id -eq "star-citizen-cockpit") {
+        @(
+            @{ Label = "MOBIGLAS"; Hotkey = "F1"; Icon = "scan-eye" },
+            @{ Label = "STARMAP"; Hotkey = "F2"; Icon = "map-pinned" },
+            @{ Label = "COMMS"; Hotkey = "F11"; Icon = "radio-tower" },
             @{ Label = "CAMERA"; Hotkey = "F4"; Icon = "camera" },
             @{ Label = "LANDING"; Hotkey = "N"; Icon = "plane-landing" },
             @{ Label = "VTOL"; Hotkey = "K"; Icon = "plane" },
-            @{ Label = "LIGHTS"; Hotkey = "L"; Icon = "lightbulb" },
+            @{ Label = "LIGHTS"; Hotkey = "L"; Icon = "spotlight" },
             @{ Label = "DECOUPLE"; Hotkey = "C"; Icon = "orbit" },
-            @{ Label = "NAV MODE"; Hotkey = "B"; Icon = "navigation"; HoldMs = 500 },
+            @{ Label = "NAV MODE"; Hotkey = "B"; Icon = "navigation" },
             @{ Label = "CHAFF"; Hotkey = "J"; Icon = "shield" },
             @{ Label = "DECOY"; Hotkey = "H"; Icon = "target" },
             @{ Label = "GIMBAL"; Hotkey = "G"; Icon = "crosshair" },
-            @{ Label = "POWER"; Hotkey = "U"; Icon = "zap" },
+            @{ Label = "POWER"; Hotkey = "U"; Icon = "power" },
             @{ Label = "ENGINES"; Hotkey = "I"; Icon = "gauge" },
             @{ Label = "SHIELDS"; Hotkey = "O"; Icon = "shield-check" }
         )
@@ -164,14 +212,14 @@ foreach ($item in $profiles) {
         @(
             @{ Label = "INTERACT"; Hotkey = "F"; Icon = "hand"; HoldMs = 500 },
             @{ Label = "INVENTORY"; Hotkey = "I"; Icon = "backpack" },
-            @{ Label = "MOBIGLAS"; Hotkey = "F1"; Icon = "watch" },
+            @{ Label = "MOBIGLAS"; Hotkey = "F1"; Icon = "scan-eye" },
             @{ Label = "STARMAP"; Hotkey = "F2"; Icon = "map" },
             @{ Label = "COMMS"; Hotkey = "F11"; Icon = "radio" },
-            @{ Label = "CHAT"; Hotkey = "F12"; Icon = "message-circle" },
+            @{ Label = "CHAT"; Hotkey = "F12"; Icon = "messages-square" },
             @{ Label = "SIDEARM"; Hotkey = "3"; Icon = "crosshair" },
             @{ Label = "PRIMARY"; Hotkey = "1"; Icon = "swords" },
             @{ Label = "SECONDARY"; Hotkey = "2"; Icon = "target" },
-            @{ Label = "GADGET"; Hotkey = "5"; Icon = "package" },
+            @{ Label = "GADGET"; Hotkey = "4"; Icon = "package" },
             @{ Label = "GRENADE"; Hotkey = "G"; Icon = "bomb" },
             @{ Label = "RELOAD"; Hotkey = "R"; Icon = "refresh-cw" },
             @{ Label = "FLASHLIGHT"; Hotkey = "T"; Icon = "flashlight" },
@@ -179,19 +227,30 @@ foreach ($item in $profiles) {
             @{ Label = "PRONE"; Hotkey = "Ctrl"; Icon = "person-standing" }
         )
     }
-    $expectedPageName = if ($item.Id -eq "star-citizen-cockpit") { "Flight" } else { "On Foot" }
+    $expectedPageName = if ($item.Id -eq "windows-controls") { "Windows" } elseif ($item.Id -eq "star-citizen-cockpit") { "Flight" } else { "On Foot" }
     if ($p.Pages[0].Name -ne $expectedPageName) {
         throw "$($item.Name) has an unexpected control page name."
     }
     for ($i = 0; $i -lt 15; $i++) {
         $key = $p.Keys[$i]
         $expected = $expectedKeys[$i]
-        if ($key.CustomSubtitle -ne $expected.Label -or $key.Action -ne "Hotkey" -or $key.ActionParameter -ne $expected.Hotkey -or $key.ImagePath -ne "lucide:$($expected.Icon)") {
-            throw "$($item.Name) key $($i + 1) does not match its approved label, hotkey, and icon."
+        $expectedAction = if ($expected.ContainsKey("Action")) { $expected.Action } else { "Hotkey" }
+        $expectedParameter = if ($expected.ContainsKey("Parameter")) { $expected.Parameter } else { $expected.Hotkey }
+        $expectedImage = if ($item.Id -eq "windows-controls") {
+            "lucide:$($expected.Icon)"
+        } elseif ($item.Id -eq "star-citizen-cockpit") {
+            "masterhub-asset:StarCitizen/Ship_Controls/$($shipArtwork[$i])"
+        } else {
+            "masterhub-asset:StarCitizen/Personal_Controls/$($personalArtwork[$i])"
         }
-        $expectedStateMode = if ($item.Id -eq "star-citizen-cockpit" -and $expected.Label -in @("LANDING", "VTOL")) { "LiveFeedback" } else { "Static" }
-        if ($key.HotkeySendMode -ne "ForGames" -or $key.PressMode -ne "OnPress" -or $key.StateMode -ne $expectedStateMode) {
-            throw "$($item.Name) key $($i + 1) must use the approved game-only press and visual-state mode ($expectedStateMode)."
+        if ($key.CustomSubtitle -ne $expected.Label -or $key.Action -ne $expectedAction -or $key.ActionParameter -ne $expectedParameter -or $key.ImagePath -ne $expectedImage) {
+            throw "$($item.Name) key $($i + 1) does not match its approved label, action, parameter, and artwork."
+        }
+        if ($item.Id -ne "windows-controls" -and ($key.HotkeySendMode -ne "ForGames" -or $key.PressMode -ne "OnPress" -or $key.StateMode -ne "Static")) {
+            throw "$($item.Name) key $($i + 1) must remain a static game-only press action."
+        }
+        if ($item.Id -eq "windows-controls" -and ($key.HotkeySendMode -ne "Normal" -or $key.PressMode -ne "OnPress" -or $key.StateMode -ne "Static")) {
+            throw "Windows Controls key $($i + 1) must remain a normal desktop press action."
         }
         $expectedHold = if ($expected.ContainsKey("HoldMs")) { [int]$expected.HoldMs } else { 50 }
         if ([int]$key.HotkeyHoldMs -ne $expectedHold) {
@@ -201,9 +260,9 @@ foreach ($item in $profiles) {
     if ($p.LedColorHex -eq $null -or $p.LedColorHex -notmatch "^#[0-9A-Fa-f]{6}$") {
         throw "$($item.Name) must have a valid profile LED color."
     }
-    $expectedAccent = if ($item.Id -eq "star-citizen-cockpit") { "#28A9D6" } else { "#D49A4F" }
+    $expectedAccent = if ($item.Id -eq "star-citizen-cockpit" -or $item.Id -eq "windows-controls") { "#28A9D6" } else { "#D49A4F" }
     if ($p.LedColorHex -ne $expectedAccent -or $p.Dial.ColorHex -ne $expectedAccent) {
         throw "$($item.Name) profile and dial accents must match the approved blue/amber identity."
     }
-    Write-Host "PASS: $($item.Name) — 15 keys, game-only profile, no desktop controls, rollers unused, dial profile toggle."
+    Write-Host "PASS: $($item.Name) — 15 validated keys, correct default/smart-rule behavior, hardware modules and dial validated."
 }

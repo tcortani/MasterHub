@@ -15,8 +15,8 @@
       "ActionParameter": "F1",
       "CustomTitle": "",
       "CustomSubtitle": "MOBIGLAS",
-      "BackgroundColorHex": "#142B43",
-      "TextColorHex": "#D8EEFF",
+      "BackgroundColorHex": "#172B3A",
+      "TextColorHex": "#F3F7FA",
       "HotkeySendMode": "ForGames",
       "HotkeyHoldMs": 50,
       "PressMode": "OnPress",
@@ -24,9 +24,9 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:compass",
+      "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/01_MOBIGLAS.png",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#B7D8F1"
+      "SubtitleColorHex": "#91DDF4"
     },
     {
       "Index": 1,
@@ -34,8 +34,8 @@
       "ActionParameter": "F2",
       "CustomTitle": "",
       "CustomSubtitle": "STARMAP",
-      "BackgroundColorHex": "#142B43",
-      "TextColorHex": "#D8EEFF",
+      "BackgroundColorHex": "#172B3A",
+      "TextColorHex": "#F3F7FA",
       "HotkeySendMode": "ForGames",
       "HotkeyHoldMs": 50,
       "PressMode": "OnPress",
@@ -43,9 +43,9 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:map",
+      "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/02_STARMAP.png",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#B7D8F1"
+      "SubtitleColorHex": "#91DDF4"
     },
     {
       "Index": 2,
@@ -53,8 +53,8 @@
       "ActionParameter": "F11",
       "CustomTitle": "",
       "CustomSubtitle": "COMMS",
-      "BackgroundColorHex": "#142B43",
-      "TextColorHex": "#D8EEFF",
+      "BackgroundColorHex": "#17343C",
+      "TextColorHex": "#F3F7FA",
       "HotkeySendMode": "ForGames",
       "HotkeyHoldMs": 50,
       "PressMode": "OnPress",
@@ -62,9 +62,9 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:radio",
+      "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/03_COMMS.png",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#B7D8F1"
+      "SubtitleColorHex": "#91E5DB"
     },
     {
       "Index": 3,
@@ -72,8 +72,8 @@
       "ActionParameter": "F4",
       "CustomTitle": "",
       "CustomSubtitle": "CAMERA",
-      "BackgroundColorHex": "#142B43",
-      "TextColorHex": "#D8EEFF",
+      "BackgroundColorHex": "#28233E",
+      "TextColorHex": "#F3F7FA",
       "HotkeySendMode": "ForGames",
       "HotkeyHoldMs": 50,
       "PressMode": "OnPress",
@@ -81,9 +81,9 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:camera",
+      "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/04_CAMERA.png",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#B7D8F1"
+      "SubtitleColorHex": "#C8B7FF"
     },
     {
       "Index": 4,
@@ -91,18 +91,18 @@
       "ActionParameter": "N",
       "CustomTitle": "",
       "CustomSubtitle": "LANDING",
-      "BackgroundColorHex": "#17445F",
-      "TextColorHex": "#79D8E8",
+      "BackgroundColorHex": "#24352E",
+      "TextColorHex": "#F3F7FA",
       "HotkeySendMode": "ForGames",
       "HotkeyHoldMs": 50,
       "PressMode": "OnPress",
-      "StateMode": "LiveFeedback",
+      "StateMode": "Static",
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:plane-landing",
+      "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/05_LANDING.png",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#B7D8F1"
+      "SubtitleColorHex": "#A8EBC7"
     },
     {
       "Index": 5,
@@ -110,18 +110,18 @@
       "ActionParameter": "K",
       "CustomTitle": "",
       "CustomSubtitle": "VTOL",
-      "BackgroundColorHex": "#17445F",
-      "TextColorHex": "#79D8E8",
+      "BackgroundColorHex": "#24352E",
+      "TextColorHex": "#F3F7FA",
       "HotkeySendMode": "ForGames",
       "HotkeyHoldMs": 50,
       "PressMode": "OnPress",
-      "StateMode": "LiveFeedback",
+      "StateMode": "Static",
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:plane",
+      "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/06_VTOL.png",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#B7D8F1"
+      "SubtitleColorHex": "#A8EBC7"
     },
     {
       "Index": 6,
@@ -129,8 +129,8 @@
       "ActionParameter": "L",
       "CustomTitle": "",
       "CustomSubtitle": "LIGHTS",
-      "BackgroundColorHex": "#17445F",
-      "TextColorHex": "#79D8E8",
+      "BackgroundColorHex": "#3A2F20",
+      "TextColorHex": "#F3F7FA",
       "HotkeySendMode": "ForGames",
       "HotkeyHoldMs": 50,
       "PressMode": "OnPress",
@@ -138,9 +138,9 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:lightbulb",
+      "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/07_LIGHTS.png",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#B7D8F1"
+      "SubtitleColorHex": "#FFD58A"
     },
     {
       "Index": 7,
@@ -148,8 +148,8 @@
       "ActionParameter": "C",
       "CustomTitle": "",
       "CustomSubtitle": "DECOUPLE",
-      "BackgroundColorHex": "#17445F",
-      "TextColorHex": "#79D8E8",
+      "BackgroundColorHex": "#24352E",
+      "TextColorHex": "#F3F7FA",
       "HotkeySendMode": "ForGames",
       "HotkeyHoldMs": 50,
       "PressMode": "OnPress",
@@ -157,9 +157,9 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:orbit",
+      "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/08_DECOUPLE.png",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#B7D8F1"
+      "SubtitleColorHex": "#A8EBC7"
     },
     {
       "Index": 8,
@@ -167,18 +167,18 @@
       "ActionParameter": "B",
       "CustomTitle": "",
       "CustomSubtitle": "NAV MODE",
-      "BackgroundColorHex": "#263D70",
-      "TextColorHex": "#C6D7FF",
+      "BackgroundColorHex": "#172B3A",
+      "TextColorHex": "#F3F7FA",
       "HotkeySendMode": "ForGames",
-      "HotkeyHoldMs": 500,
+      "HotkeyHoldMs": 50,
       "PressMode": "OnPress",
       "StateMode": "Static",
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:navigation",
+      "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/09_NAV_MODE.png",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#B7D8F1"
+      "SubtitleColorHex": "#91DDF4"
     },
     {
       "Index": 9,
@@ -186,8 +186,8 @@
       "ActionParameter": "J",
       "CustomTitle": "",
       "CustomSubtitle": "CHAFF",
-      "BackgroundColorHex": "#1D527A",
-      "TextColorHex": "#B6E6F2",
+      "BackgroundColorHex": "#3B2228",
+      "TextColorHex": "#F3F7FA",
       "HotkeySendMode": "ForGames",
       "HotkeyHoldMs": 50,
       "PressMode": "OnPress",
@@ -195,9 +195,9 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:shield",
+      "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/10_CHAFF.png",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#B7D8F1"
+      "SubtitleColorHex": "#FFAAAA"
     },
     {
       "Index": 10,
@@ -205,8 +205,8 @@
       "ActionParameter": "H",
       "CustomTitle": "",
       "CustomSubtitle": "DECOY",
-      "BackgroundColorHex": "#1D527A",
-      "TextColorHex": "#B6E6F2",
+      "BackgroundColorHex": "#3B2228",
+      "TextColorHex": "#F3F7FA",
       "HotkeySendMode": "ForGames",
       "HotkeyHoldMs": 50,
       "PressMode": "OnPress",
@@ -214,9 +214,9 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:target",
+      "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/11_DECOY.png",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#B7D8F1"
+      "SubtitleColorHex": "#FFAAAA"
     },
     {
       "Index": 11,
@@ -224,8 +224,8 @@
       "ActionParameter": "G",
       "CustomTitle": "",
       "CustomSubtitle": "GIMBAL",
-      "BackgroundColorHex": "#1D527A",
-      "TextColorHex": "#B6E6F2",
+      "BackgroundColorHex": "#28233E",
+      "TextColorHex": "#F3F7FA",
       "HotkeySendMode": "ForGames",
       "HotkeyHoldMs": 50,
       "PressMode": "OnPress",
@@ -233,9 +233,9 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:crosshair",
+      "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/12_GIMBAL.png",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#B7D8F1"
+      "SubtitleColorHex": "#C8B7FF"
     },
     {
       "Index": 12,
@@ -243,8 +243,8 @@
       "ActionParameter": "U",
       "CustomTitle": "",
       "CustomSubtitle": "POWER",
-      "BackgroundColorHex": "#1D527A",
-      "TextColorHex": "#B6E6F2",
+      "BackgroundColorHex": "#3A2F20",
+      "TextColorHex": "#F3F7FA",
       "HotkeySendMode": "ForGames",
       "HotkeyHoldMs": 50,
       "PressMode": "OnPress",
@@ -252,9 +252,9 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:zap",
+      "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/13_POWER.png",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#B7D8F1"
+      "SubtitleColorHex": "#FFD58A"
     },
     {
       "Index": 13,
@@ -262,8 +262,8 @@
       "ActionParameter": "I",
       "CustomTitle": "",
       "CustomSubtitle": "ENGINES",
-      "BackgroundColorHex": "#1D527A",
-      "TextColorHex": "#B6E6F2",
+      "BackgroundColorHex": "#24352E",
+      "TextColorHex": "#F3F7FA",
       "HotkeySendMode": "ForGames",
       "HotkeyHoldMs": 50,
       "PressMode": "OnPress",
@@ -271,9 +271,9 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:gauge",
+      "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/14_ENGINES.png",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#B7D8F1"
+      "SubtitleColorHex": "#A8EBC7"
     },
     {
       "Index": 14,
@@ -281,8 +281,8 @@
       "ActionParameter": "O",
       "CustomTitle": "",
       "CustomSubtitle": "SHIELDS",
-      "BackgroundColorHex": "#1D527A",
-      "TextColorHex": "#B6E6F2",
+      "BackgroundColorHex": "#172B3A",
+      "TextColorHex": "#F3F7FA",
       "HotkeySendMode": "ForGames",
       "HotkeyHoldMs": 50,
       "PressMode": "OnPress",
@@ -290,9 +290,9 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:shield-check",
+      "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/15_SHIELDS.png",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#B7D8F1"
+      "SubtitleColorHex": "#91DDF4"
     }
   ],
   "Sliders": [
@@ -301,40 +301,40 @@
       "TargetType": "Process",
       "TargetProcessName": "SC|ENGINES|F6|Alt+F6",
       "DisplayTarget": "ENGINES",
-      "ColorHex": "#28A9D6",
-      "Brightness": 0
+      "ColorHex": "#A8EBC7",
+      "Brightness": 75
     },
     {
       "Index": 1,
       "TargetType": "Process",
       "TargetProcessName": "SC|SHIELDS|F7|Alt+F7",
       "DisplayTarget": "SHIELDS",
-      "ColorHex": "#B56BFF",
-      "Brightness": 0
+      "ColorHex": "#91DDF4",
+      "Brightness": 75
     },
     {
       "Index": 2,
       "TargetType": "Process",
       "TargetProcessName": "SC|WEAPONS|F5|Alt+F5",
       "DisplayTarget": "WEAPONS",
-      "ColorHex": "#55C98A",
-      "Brightness": 0
+      "ColorHex": "#FFAAAA",
+      "Brightness": 75
     },
     {
       "Index": 3,
       "TargetType": "Process",
       "TargetProcessName": "SC|SPEED LIMITER|Alt+F8|Alt+F9",
       "DisplayTarget": "SPEED LIMITER",
-      "ColorHex": "#E5A84B",
-      "Brightness": 0
+      "ColorHex": "#FFD58A",
+      "Brightness": 75
     },
     {
       "Index": 4,
       "TargetType": "Process",
       "TargetProcessName": "SC|ACCELERATION LIMITER|Alt+F10|Alt+F11",
       "DisplayTarget": "ACCELERATION LIMITER",
-      "ColorHex": "#E8755A",
-      "Brightness": 0
+      "ColorHex": "#C8B7FF",
+      "Brightness": 75
     }
   ],
   "Rollers": [
@@ -358,8 +358,8 @@
       "PressAction": "None",
       "PressActionParameter": "",
       "LedMode": "Static",
-      "ColorHex": "#28A9D6",
-      "Brightness": 0,
+      "ColorHex": "#91DDF4",
+      "Brightness": 70,
       "Speed": 50
     },
     {
@@ -368,8 +368,8 @@
       "PressAction": "None",
       "PressActionParameter": "",
       "LedMode": "Static",
-      "ColorHex": "#4F8EC4",
-      "Brightness": 0,
+      "ColorHex": "#A8EBC7",
+      "Brightness": 70,
       "Speed": 50
     },
     {
@@ -378,8 +378,8 @@
       "PressAction": "None",
       "PressActionParameter": "",
       "LedMode": "Static",
-      "ColorHex": "#79C7E8",
-      "Brightness": 0,
+      "ColorHex": "#C8B7FF",
+      "Brightness": 70,
       "Speed": 50
     }
   ],
@@ -403,8 +403,8 @@
           "ActionParameter": "F1",
           "CustomTitle": "",
           "CustomSubtitle": "MOBIGLAS",
-          "BackgroundColorHex": "#142B43",
-          "TextColorHex": "#D8EEFF",
+          "BackgroundColorHex": "#172B3A",
+          "TextColorHex": "#F3F7FA",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 50,
           "PressMode": "OnPress",
@@ -412,9 +412,9 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:compass",
+          "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/01_MOBIGLAS.png",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#B7D8F1"
+          "SubtitleColorHex": "#91DDF4"
         },
         {
           "Index": 1,
@@ -422,8 +422,8 @@
           "ActionParameter": "F2",
           "CustomTitle": "",
           "CustomSubtitle": "STARMAP",
-          "BackgroundColorHex": "#142B43",
-          "TextColorHex": "#D8EEFF",
+          "BackgroundColorHex": "#172B3A",
+          "TextColorHex": "#F3F7FA",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 50,
           "PressMode": "OnPress",
@@ -431,9 +431,9 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:map",
+          "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/02_STARMAP.png",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#B7D8F1"
+          "SubtitleColorHex": "#91DDF4"
         },
         {
           "Index": 2,
@@ -441,8 +441,8 @@
           "ActionParameter": "F11",
           "CustomTitle": "",
           "CustomSubtitle": "COMMS",
-          "BackgroundColorHex": "#142B43",
-          "TextColorHex": "#D8EEFF",
+          "BackgroundColorHex": "#17343C",
+          "TextColorHex": "#F3F7FA",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 50,
           "PressMode": "OnPress",
@@ -450,9 +450,9 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:radio",
+          "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/03_COMMS.png",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#B7D8F1"
+          "SubtitleColorHex": "#91E5DB"
         },
         {
           "Index": 3,
@@ -460,8 +460,8 @@
           "ActionParameter": "F4",
           "CustomTitle": "",
           "CustomSubtitle": "CAMERA",
-          "BackgroundColorHex": "#142B43",
-          "TextColorHex": "#D8EEFF",
+          "BackgroundColorHex": "#28233E",
+          "TextColorHex": "#F3F7FA",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 50,
           "PressMode": "OnPress",
@@ -469,9 +469,9 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:camera",
+          "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/04_CAMERA.png",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#B7D8F1"
+          "SubtitleColorHex": "#C8B7FF"
         },
         {
           "Index": 4,
@@ -479,18 +479,18 @@
           "ActionParameter": "N",
           "CustomTitle": "",
           "CustomSubtitle": "LANDING",
-          "BackgroundColorHex": "#17445F",
-          "TextColorHex": "#79D8E8",
+          "BackgroundColorHex": "#24352E",
+          "TextColorHex": "#F3F7FA",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 50,
           "PressMode": "OnPress",
-          "StateMode": "LiveFeedback",
+          "StateMode": "Static",
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:plane-landing",
+          "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/05_LANDING.png",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#B7D8F1"
+          "SubtitleColorHex": "#A8EBC7"
         },
         {
           "Index": 5,
@@ -498,18 +498,18 @@
           "ActionParameter": "K",
           "CustomTitle": "",
           "CustomSubtitle": "VTOL",
-          "BackgroundColorHex": "#17445F",
-          "TextColorHex": "#79D8E8",
+          "BackgroundColorHex": "#24352E",
+          "TextColorHex": "#F3F7FA",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 50,
           "PressMode": "OnPress",
-          "StateMode": "LiveFeedback",
+          "StateMode": "Static",
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:plane",
+          "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/06_VTOL.png",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#B7D8F1"
+          "SubtitleColorHex": "#A8EBC7"
         },
         {
           "Index": 6,
@@ -517,8 +517,8 @@
           "ActionParameter": "L",
           "CustomTitle": "",
           "CustomSubtitle": "LIGHTS",
-          "BackgroundColorHex": "#17445F",
-          "TextColorHex": "#79D8E8",
+          "BackgroundColorHex": "#3A2F20",
+          "TextColorHex": "#F3F7FA",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 50,
           "PressMode": "OnPress",
@@ -526,9 +526,9 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:lightbulb",
+          "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/07_LIGHTS.png",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#B7D8F1"
+          "SubtitleColorHex": "#FFD58A"
         },
         {
           "Index": 7,
@@ -536,8 +536,8 @@
           "ActionParameter": "C",
           "CustomTitle": "",
           "CustomSubtitle": "DECOUPLE",
-          "BackgroundColorHex": "#17445F",
-          "TextColorHex": "#79D8E8",
+          "BackgroundColorHex": "#24352E",
+          "TextColorHex": "#F3F7FA",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 50,
           "PressMode": "OnPress",
@@ -545,9 +545,9 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:orbit",
+          "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/08_DECOUPLE.png",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#B7D8F1"
+          "SubtitleColorHex": "#A8EBC7"
         },
         {
           "Index": 8,
@@ -555,18 +555,18 @@
           "ActionParameter": "B",
           "CustomTitle": "",
           "CustomSubtitle": "NAV MODE",
-          "BackgroundColorHex": "#263D70",
-          "TextColorHex": "#C6D7FF",
+          "BackgroundColorHex": "#172B3A",
+          "TextColorHex": "#F3F7FA",
           "HotkeySendMode": "ForGames",
-          "HotkeyHoldMs": 500,
+          "HotkeyHoldMs": 50,
           "PressMode": "OnPress",
           "StateMode": "Static",
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:navigation",
+          "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/09_NAV_MODE.png",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#B7D8F1"
+          "SubtitleColorHex": "#91DDF4"
         },
         {
           "Index": 9,
@@ -574,8 +574,8 @@
           "ActionParameter": "J",
           "CustomTitle": "",
           "CustomSubtitle": "CHAFF",
-          "BackgroundColorHex": "#1D527A",
-          "TextColorHex": "#B6E6F2",
+          "BackgroundColorHex": "#3B2228",
+          "TextColorHex": "#F3F7FA",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 50,
           "PressMode": "OnPress",
@@ -583,9 +583,9 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:shield",
+          "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/10_CHAFF.png",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#B7D8F1"
+          "SubtitleColorHex": "#FFAAAA"
         },
         {
           "Index": 10,
@@ -593,8 +593,8 @@
           "ActionParameter": "H",
           "CustomTitle": "",
           "CustomSubtitle": "DECOY",
-          "BackgroundColorHex": "#1D527A",
-          "TextColorHex": "#B6E6F2",
+          "BackgroundColorHex": "#3B2228",
+          "TextColorHex": "#F3F7FA",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 50,
           "PressMode": "OnPress",
@@ -602,9 +602,9 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:target",
+          "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/11_DECOY.png",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#B7D8F1"
+          "SubtitleColorHex": "#FFAAAA"
         },
         {
           "Index": 11,
@@ -612,8 +612,8 @@
           "ActionParameter": "G",
           "CustomTitle": "",
           "CustomSubtitle": "GIMBAL",
-          "BackgroundColorHex": "#1D527A",
-          "TextColorHex": "#B6E6F2",
+          "BackgroundColorHex": "#28233E",
+          "TextColorHex": "#F3F7FA",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 50,
           "PressMode": "OnPress",
@@ -621,9 +621,9 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:crosshair",
+          "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/12_GIMBAL.png",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#B7D8F1"
+          "SubtitleColorHex": "#C8B7FF"
         },
         {
           "Index": 12,
@@ -631,8 +631,8 @@
           "ActionParameter": "U",
           "CustomTitle": "",
           "CustomSubtitle": "POWER",
-          "BackgroundColorHex": "#1D527A",
-          "TextColorHex": "#B6E6F2",
+          "BackgroundColorHex": "#3A2F20",
+          "TextColorHex": "#F3F7FA",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 50,
           "PressMode": "OnPress",
@@ -640,9 +640,9 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:zap",
+          "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/13_POWER.png",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#B7D8F1"
+          "SubtitleColorHex": "#FFD58A"
         },
         {
           "Index": 13,
@@ -650,8 +650,8 @@
           "ActionParameter": "I",
           "CustomTitle": "",
           "CustomSubtitle": "ENGINES",
-          "BackgroundColorHex": "#1D527A",
-          "TextColorHex": "#B6E6F2",
+          "BackgroundColorHex": "#24352E",
+          "TextColorHex": "#F3F7FA",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 50,
           "PressMode": "OnPress",
@@ -659,9 +659,9 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:gauge",
+          "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/14_ENGINES.png",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#B7D8F1"
+          "SubtitleColorHex": "#A8EBC7"
         },
         {
           "Index": 14,
@@ -669,8 +669,8 @@
           "ActionParameter": "O",
           "CustomTitle": "",
           "CustomSubtitle": "SHIELDS",
-          "BackgroundColorHex": "#1D527A",
-          "TextColorHex": "#B6E6F2",
+          "BackgroundColorHex": "#172B3A",
+          "TextColorHex": "#F3F7FA",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 50,
           "PressMode": "OnPress",
@@ -678,9 +678,9 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:shield-check",
+          "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/15_SHIELDS.png",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#B7D8F1"
+          "SubtitleColorHex": "#91DDF4"
         }
       ],
       "WallpaperMode": "PerKey"
