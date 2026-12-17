@@ -85,13 +85,18 @@ UI observes immutable snapshots. It does not become a second source of truth.
 
 ## Consolidation strategy
 
-The current desktop repository contains the app integration while the engine lives in a separate repository referenced as a Git submodule. The 2.0 target is a single product repository with the hardware engine source incorporated as ordinary, versioned projects. The existing engine repository remains preserved as upstream/history; migration must retain its license and attribution notices.
+The source inventory changes the consolidation recommendation: the current `tcortani/MasterHub` repository is a thin product wrapper (23 tracked tree entries on its default branch), while `tcortani/tcortani.` already contains the full .NET application and engine solution (679 tracked files, five project files, and two test projects). The full solution is already in the engine repository; the wrapper repository references it as a Git submodule.
 
-Do not delete the submodule or remove the separate repository until:
-- the complete source has been migrated and compared;
+**Preferred canonical source for 2.0: the existing full-solution repository, `tcortani/tcortani.`.** Bring the Master Control product-specific profiles, artwork, Star Citizen integration/configuration, release workflow, and installer packaging into that repository. This avoids copying hundreds of source files into a thin wrapper and avoids maintaining two parallel application roots. The canonical repository can be renamed later if desired, but repository renaming is not a prerequisite and must not be done casually.
+
+Keep `tcortani/MasterHub` and its Draft 1 / Draft 2 branches as preserved historical/reference repositories until the unified build is proven and a deliberate retirement/redirect plan is approved. Retain the engine's MIT license, NOTICE, and upstream attribution in the canonical repository.
+
+Do not remove the submodule from the wrapper or archive either repository until:
+- all Master Control-specific assets, profiles, scripts, workflows, and installer behavior have been migrated and compared;
 - all required license/notice material is retained;
-- CI builds and tests the unified solution without fetching a second repository;
-- the installer is reproducible from a clean checkout.
+- CI builds and tests the canonical solution from a clean checkout with no submodule dependency;
+- the installer is reproducible from that clean checkout;
+- rollback to the preserved Draft 2 artifact remains possible.
 
 ## Migration phases and exit gates
 
