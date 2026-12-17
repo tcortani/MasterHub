@@ -142,6 +142,7 @@ jobs:
           $registryPath = "HKCU:\\Software\\Master Control"
           $baselineExisted = $false
           $originalBaseline = $null
+          $createdArchive = $null
           $registryKeyExisted = Test-Path $registryPath
           $appDataExisted = Test-Path $appDataRoot
           New-Item -ItemType Directory -Path $testRoot -Force | Out-Null
@@ -177,6 +178,7 @@ jobs:
             $archives = @(Get-ChildItem -Path $env:APPDATA -Directory -Filter "MasterHub-backup-before-clean-install-*")
             $archive = $archives | Where-Object { Test-Path (Join-Path $_.FullName "settings.json") } | Select-Object -First 1
             if (-not $archive) { throw "First install did not archive the pre-existing MasterHub data." }
+            $createdArchive = $archive.FullName
             if ((Get-Content (Join-Path $archive.FullName "settings.json") -Raw) -ne '{"UserSetting":"legacy-sentinel"}') { throw "First-install archive did not preserve legacy settings." }
             if ((Get-Content (Join-Path $archive.FullName "profiles/windows-controls.json") -Raw) -ne "legacy-custom-profile") { throw "First-install archive did not preserve the customized profile." }
 
@@ -213,7 +215,7 @@ jobs:
           }
           finally {
             if (Test-Path $appDataRoot) { Remove-Item -LiteralPath $appDataRoot -Recurse -Force }
-            Get-ChildItem -Path $env:APPDATA -Directory -Filter "MasterHub-backup-before-clean-install-*" -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force
+            if ($createdArchive -and (Test-Path $createdArchive)) { Remove-Item -LiteralPath $createdArchive -Recurse -Force }
             if (Test-Path $preservedData) { Move-Item -LiteralPath $preservedData -Destination $appDataRoot }
             if ($baselineExisted) {
               New-Item -Path $registryPath -Force | Out-Null
