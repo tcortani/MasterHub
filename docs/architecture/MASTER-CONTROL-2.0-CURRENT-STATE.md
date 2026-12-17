@@ -65,7 +65,7 @@ These are logical boundaries for future interfaces and tests, not an instruction
 
 `ProfileService` currently owns profile/settings file paths, JSON serialization, backup service construction, migrations, profile discovery, active-profile selection, and default-profile fallback. Its constructor also performs initialization. This is a high-value seam for a focused extraction of persistence from profile activation policy.
 
-The actual accepted Master Control startup/Home/default profile policy must be reconciled before changing this code. The current source and earlier discussion contain conflicting assumptions; do not infer the answer from a test name or installer default.
+The accepted product policy is explicit: Ship Controls is the Star Citizen Home/default profile; Personal Controls is the secondary in-game profile; Windows Controls is the desktop runtime profile. Keep Home/default designation separate from the active desktop profile. The current staged profile JSON incorrectly marks Windows Controls as default and must be corrected in the 2.0 product configuration.
 
 ### Device lifecycle and UI bridge
 
@@ -78,7 +78,7 @@ The actual accepted Master Control startup/Home/default profile policy must be r
 ## Risks to validate before refactoring
 
 1. **Repository baseline drift:** the wrapper main branch and engine master are not equivalent to the two Draft 2 PR heads. Record exact commits and submodule pointers before copying or merging any source.
-2. **Profile policy ambiguity:** default profile, startup restoration, smart-profile fallback, manual activation, and game-exit behavior need one approved truth table.
+2. **Profile policy mismatch:** the accepted Ship Controls Home/default designation is distinct from the Windows Controls desktop runtime fallback. The current source conflates these through IsDefault and SmartProfileService fallback policy; 2.0 now records the required transition truth table.
 3. **Core concentration:** `MasterHub.Core` currently has a broad dependency surface. Splitting it too aggressively could create churn and circular references.
 4. **Desktop composition breadth:** AppServices currently knows about many subsystems. Extract orchestration only after mapping existing lifetimes and disposal behavior.
 5. **Performance claims:** existing architecture documentation includes numeric memory/latency claims. Treat these as unverified until reproduced with a defined build, workload, and measurement method.
