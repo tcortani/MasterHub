@@ -82,6 +82,7 @@ jobs:
           Remove-Item $desktopOut,$cliOut -Recurse -Force
           New-Item -ItemType Directory -Path publish/profiles -Force | Out-Null
           Copy-Item Profiles/windows-controls.json,Profiles/star-citizen-cockpit.json,Profiles/personal-controls.json -Destination publish/profiles
+          Copy-Item INSTALL-PROFILES.ps1 -Destination publish/INSTALL-PROFILES.ps1
           $artworkArchive = Join-Path $PWD "assets/StarCitizen/Master-Control-Artwork-Source.zip"
           if (-not (Test-Path $artworkArchive)) { throw "Verified artwork source archive is missing: $artworkArchive" }
           $artworkTemp = Join-Path $PWD "artwork-extracted"
@@ -97,6 +98,7 @@ jobs:
           Copy-Item (Join-Path $artworkSource "Personal_Controls"),(Join-Path $artworkSource "Ship_Controls") -Destination $assetsOut -Recurse -Force
           $assetCount = @(Get-ChildItem -Path $assetsOut -Filter "*.png" -File -Recurse).Count
           if ($assetCount -ne 30) { throw "Expected 30 bundled artwork images; found $assetCount." }
+          if (-not (Test-Path "publish/INSTALL-PROFILES.ps1")) { throw "Portable profile setup script is missing." }
 
       - name: Build installer
         shell: pwsh
