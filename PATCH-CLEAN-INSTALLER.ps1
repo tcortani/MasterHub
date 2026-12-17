@@ -13,6 +13,20 @@ var
   CleanInstallCompleted: Boolean;
   CleanInstallStarted: Boolean;
 
+procedure BackupOneProfile(const FileName: String);
+var
+  ExistingPath, BackupDir, BackupPath: String;
+begin
+  ExistingPath := ExpandConstant('{userappdata}\MasterHub\profiles\') + FileName;
+  if not FileExists(ExistingPath) then exit;
+  BackupDir := ExpandConstant('{userappdata}\MasterHub\profiles\backup-before-setup');
+  if not ForceDirectories(BackupDir) then
+    RaiseException('Could not create profile backup folder: ' + BackupDir);
+  BackupPath := BackupDir + '\' + FileName + '.' + GetDateTimeString('yyyymmdd-hhnnss', '-', '-');
+  if not CopyFile(ExistingPath, BackupPath, False) then
+    RaiseException('Could not back up existing profile: ' + ExistingPath);
+end;
+
 function HasCleanDataBaseline(): Boolean;
 var
   BaselineVersion: String;
@@ -42,6 +56,13 @@ begin
         RenameFile(CleanInstallBackupDir, ExistingDataDir);
       RaiseException('Could not record the clean data baseline; setup cannot safely continue.');
     end;
+  end;
+
+  if CurStep = ssInstall then
+  begin
+    BackupOneProfile('windows-controls.json');
+    BackupOneProfile('star-citizen-cockpit.json');
+    BackupOneProfile('personal-controls.json');
   end;
 
   if CurStep = ssPostInstall then
