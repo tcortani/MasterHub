@@ -2,7 +2,7 @@ $ErrorActionPreference = "Stop"
 $source = Join-Path $PSScriptRoot "Profiles"
 $dataRoot = Join-Path $env:APPDATA "MasterHub"
 $destination = Join-Path $dataRoot "profiles"
-$files = @("star-citizen-cockpit.json", "personal-controls.json")
+$files = @("windows-controls.json", "star-citizen-cockpit.json", "personal-controls.json")
 
 if (-not (Test-Path $source)) { throw "Profiles folder not found beside this script: $source" }
 $missing = @($files | Where-Object { -not (Test-Path (Join-Path $source $_)) })
@@ -20,14 +20,14 @@ if (Test-Path $dataRoot) {
 New-Item -ItemType Directory -Path $destination -Force | Out-Null
 foreach ($file in $files) {
     Copy-Item (Join-Path $source $file) (Join-Path $destination $file) -Force
-    Write-Host "Installed Star Citizen profile: $file"
+    Write-Host "Installed profile: $file"
 }
 
 $firstRunSettings = @{
-    ActiveProfileId = "personal-controls"
+    ActiveProfileId = "windows-controls"
     AppSettings = @{
         LanguageCode = "en"
-        AutoSwitchProfiles = $false
+        AutoSwitchProfiles = $true
     }
 }
 $json = $firstRunSettings | ConvertTo-Json -Depth 5
@@ -35,4 +35,4 @@ $settingsPath = Join-Path $dataRoot "settings.json"
 [System.IO.File]::WriteAllText($settingsPath, $json, [System.Text.UTF8Encoding]::new($false))
 
 Write-Host ""
-Write-Host "Clean Star Citizen setup complete. Personal Controls is the editable Home/default profile; Ship Controls is included as its built-in companion. Both are editable; press the dial to switch."
+Write-Host "Clean Master Control setup complete. Windows Controls is the default desktop profile. Star Citizen automatically activates Personal Controls when StarCitizen.exe is foreground; press the dial to switch between Personal Controls and Ship Controls."
