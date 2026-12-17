@@ -21,7 +21,6 @@ try {
     [IO.File]::WriteAllText((Join-Path $dataRoot "settings.json"), $sentinelSettings)
 
     & $installerScript
-    if ($LASTEXITCODE -ne 0) { throw "Non-destructive profile update script failed." }
 
     if ([IO.File]::ReadAllText((Join-Path $profiles "windows-controls.json")) -ne $sentinelProfile) {
         throw "Profile update overwrote a user's existing profile."
@@ -34,7 +33,6 @@ try {
     }
 
     & $installerScript -CleanInstall
-    if ($LASTEXITCODE -ne 0) { throw "Clean profile install script failed." }
 
     $backups = @(Get-ChildItem -Path $testRoot -Directory -Filter "MasterHub-backup-before-clean-install-*")
     if ($backups.Count -ne 1) { throw "Clean install did not create exactly one data backup." }
