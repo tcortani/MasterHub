@@ -24,7 +24,7 @@ jobs:
       - name: Verify pinned Master-Control engine revision
         shell: pwsh
         run: |
-          $expected = "d6b96ad5e36c3a012c092ac31af1366049a6dfb9"
+          $expected = "641e16d7d4aa00165027b75f76e8335181925b44"
           $actual = (git -C engine rev-parse HEAD).Trim()
           if ($actual -ne $expected) {
             throw "Engine submodule is at $actual; expected pinned revision $expected."
