@@ -11,6 +11,7 @@ $cleanInstallCode = @'
 var
   CleanInstallBackupDir: String;
   CleanInstallCompleted: Boolean;
+  CleanInstallStarted: Boolean;
 
 function HasCleanDataBaseline(): Boolean;
 var
@@ -25,6 +26,7 @@ var
 begin
   if (CurStep = ssInstall) and not HasCleanDataBaseline() then
   begin
+    CleanInstallStarted := True;
     ExistingDataDir := ExpandConstant('{userappdata}\MasterHub');
     if DirExists(ExistingDataDir) then
     begin
@@ -50,7 +52,7 @@ procedure DeinitializeSetup();
 var
   ExistingDataDir, FailedDataDir: String;
 begin
-  if CleanInstallCompleted then exit;
+  if CleanInstallCompleted or not CleanInstallStarted then exit;
   ExistingDataDir := ExpandConstant('{userappdata}\MasterHub');
 
   if (CleanInstallBackupDir <> '') and DirExists(CleanInstallBackupDir) then
@@ -72,7 +74,7 @@ end;
 '@
 
 $content = [regex]::Replace($content, $codeMarker, $cleanInstallCode)
-if ($content -notmatch "CleanInstallBackupDir" -or $content -notmatch "DeinitializeSetup" -or $content -notmatch "CleanInstallCompleted") {
+if ($content -notmatch "CleanInstallBackupDir" -or $content -notmatch "DeinitializeSetup" -or $content -notmatch "CleanInstallCompleted" -or $content -notmatch "CleanInstallStarted") {
     throw "Installer clean-install patch did not apply correctly."
 }
 [IO.File]::WriteAllText($installer, $content, [Text.UTF8Encoding]::new($false))
