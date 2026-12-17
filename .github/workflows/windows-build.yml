@@ -82,6 +82,17 @@ jobs:
           Remove-Item $desktopOut,$cliOut -Recurse -Force
           New-Item -ItemType Directory -Path publish/profiles -Force | Out-Null
           Copy-Item Profiles/windows-controls.json,Profiles/star-citizen-cockpit.json,Profiles/personal-controls.json -Destination publish/profiles
+          $artworkArchive = Join-Path $PWD "assets/StarCitizen/Master-Control-Artwork-Source.zip"
+          if (-not (Test-Path $artworkArchive)) { throw "Verified artwork source archive is missing: $artworkArchive" }
+          $artworkTemp = Join-Path $PWD "artwork-extracted"
+          if (Test-Path $artworkTemp) { Remove-Item $artworkTemp -Recurse -Force }
+          Expand-Archive -LiteralPath $artworkArchive -DestinationPath $artworkTemp -Force
+          $artworkSource = Join-Path $artworkTemp "Master-Control-Artwork"
+          $assetsOut = Join-Path $PWD "publish/assets/StarCitizen"
+          New-Item -ItemType Directory -Path $assetsOut -Force | Out-Null
+          Copy-Item (Join-Path $artworkSource "Personal_Controls"),(Join-Path $artworkSource "Ship_Controls") -Destination $assetsOut -Recurse -Force
+          $assetCount = @(Get-ChildItem -Path $assetsOut -Filter "*.png" -File -Recurse).Count
+          if ($assetCount -ne 30) { throw "Expected 30 bundled artwork images; found $assetCount." }
 
       - name: Build installer
         shell: pwsh
@@ -104,10 +115,11 @@ jobs:
         shell: pwsh
         run: |
           $bundle = Join-Path $PWD "profile-bundle"
-          New-Item -ItemType Directory -Path "$bundle/Profiles","$bundle/StarCitizen" -Force | Out-Null
+          New-Item -ItemType Directory -Path "$bundle/Profiles","$bundle/StarCitizen","$bundle/assets/StarCitizen" -Force | Out-Null
           Copy-Item Profiles/windows-controls.json,Profiles/star-citizen-cockpit.json,Profiles/personal-controls.json,Profiles/README.md -Destination "$bundle/Profiles"
           Copy-Item INSTALL-PROFILES.ps1,QUICKSTART.md,CUSTOMIZING-PROFILES.md -Destination $bundle
           Copy-Item StarCitizen/PROFILE-LAYOUT.md,StarCitizen/README.md -Destination "$bundle/StarCitizen"
+          Copy-Item (Join-Path $PWD "publish/assets/StarCitizen/Personal_Controls"),(Join-Path $PWD "publish/assets/StarCitizen/Ship_Controls") -Destination "$bundle/assets/StarCitizen" -Recurse -Force
           Compress-Archive -Path "$bundle/*" -DestinationPath Master-Control-Profiles.zip -CompressionLevel Optimal -Force
 
       - name: Upload Windows installer and portable build
