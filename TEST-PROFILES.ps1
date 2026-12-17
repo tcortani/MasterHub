@@ -74,6 +74,7 @@ $rollerNames = @([regex]::Matches($rollerBody, '(?m)^\s*([A-Za-z][A-Za-z0-9_]*)\
 $audioNames = @([regex]::Matches($audioBody, '(?m)^\s*([A-Za-z][A-Za-z0-9_]*)\s*(?:=\s*\d+)?\s*,?') | ForEach-Object { $_.Groups[1].Value })
 
 $profiles = @(
+    @{ Path = Join-Path $root "Profiles/windows-controls.json"; Id = "windows-controls"; Name = "Windows Controls" },
     @{ Path = Join-Path $root "Profiles/star-citizen-cockpit.json"; Id = "star-citizen-cockpit"; Name = "Star Citizen - Ship Controls"; Other = "personal-controls" },
     @{ Path = Join-Path $root "Profiles/personal-controls.json"; Id = "personal-controls"; Name = "Star Citizen - Personal Controls"; Other = "star-citizen-cockpit" }
 )
@@ -82,8 +83,13 @@ foreach ($item in $profiles) {
     $p = Get-Content $item.Path -Raw | ConvertFrom-Json
     if ($p.Id -ne $item.Id) { throw "Unexpected profile id in $($item.Path)" }
     if ($p.Name -ne $item.Name) { throw "Unexpected profile name in $($item.Path)" }
-    if ($item.Id -eq "personal-controls" -and -not $p.IsDefault) { throw "Star Citizen Personal Controls must be the editable Home/default profile." }
-    if ($item.Id -eq "star-citizen-cockpit" -and $p.IsDefault) { throw "Star Citizen Ship Controls must remain the built-in companion profile, not the starting default." }
+    if ($item.Id -eq "windows-controls" -and -not $p.IsDefault) { throw "Windows Controls must be the default/fallback profile." }
+    if ($item.Id -ne "windows-controls" -and $p.IsDefault) { throw "$($item.Name) must not be the default profile." }
+    if ($item.Id -eq "personal-controls") {
+        if (@($p.SmartRules | Where-Object { $_.IsEnabled -and $_.ProfileId -eq "personal-controls" -and $_.ProcessName -eq "StarCitizen" }).Count -ne 1) { throw "Personal Controls must activate when StarCitizen is the foreground process." }
+    } elseif (@($p.SmartRules | Where-Object { $_.IsEnabled }).Count -gt 0) {
+        throw "$($item.Name) must not have an automatic foreground rule."
+    }
     if (@($p.Keys).Count -ne 15) { throw "$($item.Name) must contain exactly 15 keys." }
     if (@($p.Pages).Count -lt 1 -or @($p.Pages[0].Keys).Count -ne 15) { throw "$($item.Name) page 1 must contain 15 keys." }
     $topLevelKeys = ConvertTo-Json -InputObject @($p.Keys) -Depth 20 -Compress
@@ -120,11 +126,15 @@ foreach ($item in $profiles) {
     if (@($p.Knobs | Where-Object { $_.RotateAction -notin $rollerNames }).Count -gt 0) { throw "$($item.Name) contains an unknown knob rotation action." }
     if ($p.Dial.RotateAction -notin $rollerNames) { throw "$($item.Name) contains an unknown dial rotation action." }
     if (@($p.Sliders | Where-Object { $_.TargetType -notin $audioNames }).Count -gt 0) { throw "$($item.Name) contains an unknown fader target type." }
-    if ($p.Dial.PressAction -ne "GoToProfile" -or $p.Dial.PressActionParameter -ne $item.Other) {
-        throw "$($item.Name) dial must switch to $($item.Other)."
+    if ($item.Id -ne "windows-controls") {
+        if ($p.Dial.PressAction -ne "GoToProfile" -or $p.Dial.PressActionParameter -ne $item.Other) {
+            throw "$($item.Name) dial must switch to $($item.Other)."
+        }
+        if ($p.Dial.RotateAction -ne "None") { throw "$($item.Name) must leave generic dial actions disabled; Command Bridge owns encoder rotation." }
+        if ($p.Dial.DisplayWidget -ne "CommandBridge") { throw "$($item.Name) must enable the Command Bridge dial display." }
+    } else {
+        if ($p.Dial.PressAction -ne "None" -or $p.Dial.DisplayWidget -ne "Clock") { throw "Windows Controls must keep the dial neutral and show the clock." }
     }
-    if ($p.Dial.RotateAction -ne "None") { throw "$($item.Name) must leave generic dial actions disabled; Command Bridge owns encoder rotation." }
-    if ($p.Dial.DisplayWidget -ne "CommandBridge") { throw "$($item.Name) must enable the Command Bridge dial display." }
     if ($item.Id -eq "personal-controls") {
         if (@($p.Keys | Where-Object { $_.Action -ne "Hotkey" -or [string]::IsNullOrWhiteSpace($_.ActionParameter) }).Count -gt 0) { throw "Personal Controls must have 15 assigned Star Citizen hotkeys." }
         if (@($p.Pages[0].Keys | Where-Object { $_.Action -ne "Hotkey" -or [string]::IsNullOrWhiteSpace($_.ActionParameter) }).Count -gt 0) { throw "Personal Controls page 1 must have 15 assigned Star Citizen hotkeys." }
@@ -152,7 +162,25 @@ foreach ($item in $profiles) {
         throw "$($item.Name) key indices are not a complete 0-14 set."
     }
     if (@($p.Pages).Count -ne 1) { throw "$($item.Name) must keep the single 15-key control page; HUD modes are separate." }
-    $expectedKeys = if ($item.Id -eq "star-citizen-cockpit") {
+    $expectedKeys = if ($item.Id -eq "windows-controls") {
+        @(
+            @{ Label = "STAR CITIZEN"; Action = "OpenApplication"; Parameter = "rsi-launcher"; Icon = "gamepad-2" },
+            @{ Label = "MASTER CONTROL"; Action = "FocusApplication"; Parameter = "MasterHub.Avalonia"; Icon = "app-window" },
+            @{ Label = "RSI"; Action = "OpenWebsite"; Parameter = "https://robertsspaceindustries.com/"; Icon = "globe" },
+            @{ Label = "BROWSER"; Action = "Browser"; Parameter = ""; Icon = "compass" },
+            @{ Label = "FILES"; Action = "Hotkey"; Parameter = "Win+E"; Icon = "folder" },
+            @{ Label = "TASK MGR"; Action = "TaskManager"; Parameter = ""; Icon = "activity" },
+            @{ Label = "SCREENSHOT"; Action = "Screenshot"; Parameter = ""; Icon = "scan" },
+            @{ Label = "CLIPBOARD"; Action = "SystemClipboardHistory"; Parameter = ""; Icon = "clipboard" },
+            @{ Label = "DESKTOP"; Action = "SystemShowDesktop"; Parameter = ""; Icon = "monitor" },
+            @{ Label = "WINDOWS"; Action = "Hotkey"; Parameter = "Win+I"; Icon = "settings" },
+            @{ Label = "SEARCH"; Action = "Hotkey"; Parameter = "Win+S"; Icon = "search" },
+            @{ Label = "GMAIL"; Action = "OpenWebsite"; Parameter = "https://mail.google.com"; Icon = "mail" },
+            @{ Label = "GITHUB"; Action = "OpenWebsite"; Parameter = "https://github.com"; Icon = "code" },
+            @{ Label = "CHATGPT"; Action = "OpenWebsite"; Parameter = "https://chatgpt.com"; Icon = "message-circle" },
+            @{ Label = "RESERVED"; Action = "None"; Parameter = ""; Icon = "circle" }
+        )
+    } elseif ($item.Id -eq "star-citizen-cockpit") {
         @(
             @{ Label = "MOBIGLAS"; Hotkey = "F1"; Icon = "scan-eye" },
             @{ Label = "STARMAP"; Hotkey = "F2"; Icon = "map-pinned" },
@@ -189,18 +217,23 @@ foreach ($item in $profiles) {
             @{ Label = "PRONE"; Hotkey = "Ctrl"; Icon = "person-standing" }
         )
     }
-    $expectedPageName = if ($item.Id -eq "star-citizen-cockpit") { "Flight" } else { "On Foot" }
+    $expectedPageName = if ($item.Id -eq "windows-controls") { "Windows" } elseif ($item.Id -eq "star-citizen-cockpit") { "Flight" } else { "On Foot" }
     if ($p.Pages[0].Name -ne $expectedPageName) {
         throw "$($item.Name) has an unexpected control page name."
     }
     for ($i = 0; $i -lt 15; $i++) {
         $key = $p.Keys[$i]
         $expected = $expectedKeys[$i]
-        if ($key.CustomSubtitle -ne $expected.Label -or $key.Action -ne "Hotkey" -or $key.ActionParameter -ne $expected.Hotkey -or $key.ImagePath -ne "lucide:$($expected.Icon)") {
-            throw "$($item.Name) key $($i + 1) does not match its approved label, hotkey, and icon."
+        $expectedAction = if ($expected.ContainsKey("Action")) { $expected.Action } else { "Hotkey" }
+        $expectedParameter = if ($expected.ContainsKey("Parameter")) { $expected.Parameter } else { $expected.Hotkey }
+        if ($key.CustomSubtitle -ne $expected.Label -or $key.Action -ne $expectedAction -or $key.ActionParameter -ne $expectedParameter -or $key.ImagePath -ne "lucide:$($expected.Icon)") {
+            throw "$($item.Name) key $($i + 1) does not match its approved label, action, parameter, and icon."
         }
-        if ($key.HotkeySendMode -ne "ForGames" -or $key.PressMode -ne "OnPress" -or $key.StateMode -ne "Static") {
+        if ($item.Id -ne "windows-controls" -and ($key.HotkeySendMode -ne "ForGames" -or $key.PressMode -ne "OnPress" -or $key.StateMode -ne "Static")) {
             throw "$($item.Name) key $($i + 1) must remain a static game-only press action."
+        }
+        if ($item.Id -eq "windows-controls" -and ($key.HotkeySendMode -ne "Normal" -or $key.PressMode -ne "OnPress" -or $key.StateMode -ne "Static")) {
+            throw "Windows Controls key $($i + 1) must remain a normal desktop press action."
         }
         $expectedHold = if ($expected.ContainsKey("HoldMs")) { [int]$expected.HoldMs } else { 50 }
         if ([int]$key.HotkeyHoldMs -ne $expectedHold) {
@@ -210,9 +243,9 @@ foreach ($item in $profiles) {
     if ($p.LedColorHex -eq $null -or $p.LedColorHex -notmatch "^#[0-9A-Fa-f]{6}$") {
         throw "$($item.Name) must have a valid profile LED color."
     }
-    $expectedAccent = if ($item.Id -eq "star-citizen-cockpit") { "#28A9D6" } else { "#D49A4F" }
+    $expectedAccent = if ($item.Id -eq "star-citizen-cockpit" -or $item.Id -eq "windows-controls") { "#28A9D6" } else { "#D49A4F" }
     if ($p.LedColorHex -ne $expectedAccent -or $p.Dial.ColorHex -ne $expectedAccent) {
         throw "$($item.Name) profile and dial accents must match the approved blue/amber identity."
     }
-    Write-Host "PASS: $($item.Name) — 15 keys, game-only profile, no desktop controls, rollers unused, dial profile toggle."
+    Write-Host "PASS: $($item.Name) — 15 validated keys, correct default/smart-rule behavior, hardware modules and dial validated."
 }
