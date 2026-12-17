@@ -8,6 +8,10 @@ if ($content -notmatch $codeMarker) { throw "Could not locate the installer [Cod
 
 $cleanInstallCode = @'
 [Code]
+var
+  CleanInstallBackupDir: String;
+  CleanInstallCompleted: Boolean;
+
 function HasCleanDataBaseline(): Boolean;
 var
   BaselineVersion: String;
@@ -17,27 +21,59 @@ end;
 
 procedure CurStepChanged(CurStep: TSetupStep);
 var
-  ExistingDataDir, BackupDir: String;
+  ExistingDataDir: String;
 begin
   if (CurStep = ssInstall) and not HasCleanDataBaseline() then
   begin
     ExistingDataDir := ExpandConstant('{userappdata}\MasterHub');
     if DirExists(ExistingDataDir) then
     begin
-      BackupDir := ExpandConstant('{userappdata}\MasterHub-backup-before-clean-install-' +
+      CleanInstallBackupDir := ExpandConstant('{userappdata}\MasterHub-backup-before-clean-install-' +
         GetDateTimeString('yyyymmdd-hhnnss', '-', '-'));
-      if not RenameFile(ExistingDataDir, BackupDir) then
-        RaiseException('Could not move the previous MasterHub data folder out of the way: ' + ExistingDataDir);
+      if not RenameFile(ExistingDataDir, CleanInstallBackupDir) then
+        RaiseException('Could not archive previous MasterHub data; setup has stopped without changing it.');
     end;
+
     if not RegWriteStringValue(HKCU, 'Software\Master Control', 'DataBaselineVersion', '{#AppVersion}') then
+    begin
+      if (CleanInstallBackupDir <> '') and DirExists(CleanInstallBackupDir) then
+        RenameFile(CleanInstallBackupDir, ExistingDataDir);
       RaiseException('Could not record the clean data baseline; setup cannot safely continue.');
+    end;
   end;
+
+  if CurStep = ssPostInstall then
+    CleanInstallCompleted := True;
+end;
+
+procedure DeinitializeSetup();
+var
+  ExistingDataDir, FailedDataDir: String;
+begin
+  if CleanInstallCompleted then exit;
+  ExistingDataDir := ExpandConstant('{userappdata}\MasterHub');
+
+  if (CleanInstallBackupDir <> '') and DirExists(CleanInstallBackupDir) then
+  begin
+    if DirExists(ExistingDataDir) then
+    begin
+      FailedDataDir := ExpandConstant('{userappdata}\MasterHub-failed-setup-' +
+        GetDateTimeString('yyyymmdd-hhnnss', '-', '-'));
+      if not RenameFile(ExistingDataDir, FailedDataDir) then
+        RaiseException('Setup failed. The previous data backup remains at: ' + CleanInstallBackupDir);
+    end;
+
+    if not RenameFile(CleanInstallBackupDir, ExistingDataDir) then
+      RaiseException('Setup failed. Restore the previous data manually from: ' + CleanInstallBackupDir);
+  end;
+
+  RegDeleteValue(HKCU, 'Software\Master Control', 'DataBaselineVersion');
 end;
 '@
 
 $content = [regex]::Replace($content, $codeMarker, $cleanInstallCode)
-if ($content -notmatch "backup-before-clean-install" -or $content -match "BackupOneProfile" -or $content -notmatch "HasCleanDataBaseline") {
+if ($content -notmatch "CleanInstallBackupDir" -or $content -notmatch "DeinitializeSetup" -or $content -notmatch "CleanInstallCompleted") {
     throw "Installer clean-install patch did not apply correctly."
 }
 [IO.File]::WriteAllText($installer, $content, [Text.UTF8Encoding]::new($false))
-Write-Host "First install archives legacy data once; later updates preserve settings and profiles."
+Write-Host "First install archives legacy data with rollback on failure; later updates preserve settings and profiles."
