@@ -1,6 +1,6 @@
 # Star Citizen MasterHUB profiles
 
-There are two dedicated profiles: **Star Citizen - Ship Controls** and **Star Citizen - Personal Controls**. Press the rotary dial to switch between them. Both profiles have 15 labeled LCD keys with bundled Lucide vector icons.
+Master Control includes a separate **Windows Controls** desktop profile, which is the default outside Star Citizen. When `StarCitizen.exe` becomes the foreground process, **Star Citizen - Personal Controls** activates automatically. Press the rotary dial to switch between Personal Controls and **Star Citizen - Ship Controls**. Both Star Citizen profiles have 15 labeled LCD keys with bundled Lucide vector icons.
 
 ## Ship Controls
 
@@ -16,7 +16,7 @@ These are the profile's configured bindings. Verify them in the current in-game 
 
 Ship Controls assigns the five faders to 10-detent keyboard controls: Engines F6 / Alt+F6; Shields F7 / Alt+F7; Weapons F5 / Alt+F5; Speed limiter Alt+F8 / Alt+F9; Acceleration limiter Alt+F10 / Alt+F11. The increase key is listed first. Faders send one hotkey per detent crossed and only while Star Citizen is the foreground application; they are not analog axes.
 
-Personal Controls leaves all five faders unassigned. All three knobs and both rollers remain unassigned in both profiles.
+Personal Controls and Windows Controls leave all five faders unassigned. All three knobs and both rollers remain unassigned in all profiles.
 
 ## Rotary dial / Command Bridge HUD
 
