@@ -139,12 +139,13 @@ jobs:
           $testRoot = Join-Path $env:TEMP ("Master-Control-Installer-Test-" + [guid]::NewGuid().ToString("N"))
           $appDataRoot = Join-Path $env:APPDATA "MasterHub"
           $preservedData = Join-Path $testRoot "preexisting-MasterHub"
-          $registryPath = "HKCU:\\Software\\Master Control"
+          $registryPath = "HKCU:\Software\Master Control"
           $baselineExisted = $false
           $originalBaseline = $null
           $createdArchive = $null
           $registryKeyExisted = Test-Path $registryPath
           $appDataExisted = Test-Path $appDataRoot
+          $existingArchivePaths = @(Get-ChildItem -Path $env:APPDATA -Directory -Filter "MasterHub-backup-before-clean-install-*" -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName })
           New-Item -ItemType Directory -Path $testRoot -Force | Out-Null
           try {
             if ($registryKeyExisted) {
@@ -176,7 +177,7 @@ jobs:
             if (-not (Test-Path (Join-Path $installDir "masterhub-cli.exe"))) { throw "First install did not install the CLI." }
 
             $archives = @(Get-ChildItem -Path $env:APPDATA -Directory -Filter "MasterHub-backup-before-clean-install-*")
-            $archive = $archives | Where-Object { Test-Path (Join-Path $_.FullName "settings.json") } | Select-Object -First 1
+            $archive = $archives | Where-Object { ($existingArchivePaths -notcontains $_.FullName) -and (Test-Path (Join-Path $_.FullName "settings.json")) } | Select-Object -First 1
             if (-not $archive) { throw "First install did not archive the pre-existing MasterHub data." }
             $createdArchive = $archive.FullName
             if ((Get-Content (Join-Path $archive.FullName "settings.json") -Raw) -ne '{"UserSetting":"legacy-sentinel"}') { throw "First-install archive did not preserve legacy settings." }
