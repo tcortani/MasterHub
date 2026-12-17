@@ -24,7 +24,7 @@ The package contains the installer, portable build, and profile-only ZIP. GitHub
 ## First-run checklist
 
 - Connect the Creator Kit and let Windows detect it.
-- Install and launch MasterControl.
+- Install and launch Master Control.
 - Confirm the 15 LCD keys and dial are detected.
 - Select Ship Controls or Personal Controls; press the dial to switch.
 - Verify each key against your current in-game Keybindings before relying on it.
