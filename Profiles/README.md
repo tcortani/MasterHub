@@ -7,7 +7,7 @@ The Windows installer installs Windows Controls and both Star Citizen profiles a
 3. Run `INSTALL-PROFILES.ps1`.
 4. Open Master Control. **Windows Controls** is the default desktop profile. When `StarCitizen.exe` is foreground, **Personal Controls** activates automatically. Press the dial to switch between Personal Controls and **Ship Controls**.
 
-The script copies the two Star Citizen JSON profiles into `%APPDATA%\MasterHub\profiles`, backing up same-named files first. It does not alter unrelated profiles, credentials, or other settings.
+The script is for a clean setup: it archives the existing `%APPDATA%\MasterHub` folder to a timestamped backup, then installs all three profiles and initializes Windows Controls as active. It does not import old settings or profiles.
 
 **Before use:** verify every configured key against the current in-game Keybindings screen. The profile files contain intended mappings, not automatic detection of your personal keybinds.
 
