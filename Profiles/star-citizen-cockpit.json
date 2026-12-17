@@ -389,7 +389,7 @@
     "PressAction": "GoToProfile",
     "PressActionParameter": "personal-controls",
     "Brightness": 80,
-    "ColorHex": "#91DDF4",
+    "ColorHex": "#28A9D6",
     "DisplayWidget": "CommandBridge"
   },
   "Pages": [
