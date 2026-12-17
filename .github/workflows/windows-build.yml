@@ -24,7 +24,7 @@ jobs:
       - name: Verify pinned Master-Control engine revision
         shell: pwsh
         run: |
-          $expected = "e53ab037e68023c37d3f88a91d6f1716c7938ca3"
+          $expected = "42add28d3b49b922bd81cb3908ac4882c68eb9e8"
           $actual = (git -C engine rev-parse HEAD).Trim()
           if ($actual -ne $expected) {
             throw "Engine submodule is at $actual; expected pinned revision $expected."
@@ -67,16 +67,19 @@ jobs:
         shell: pwsh
         run: |
           $common = @('-c','Release','-r','win-x64','--self-contained','-p:PublishSingleFile=true','-p:IncludeNativeLibrariesForSelfExtract=true','-p:EnableCompressionInSingleFile=true','-p:DebugType=none','-p:DebugSymbols=false','-p:SatelliteResourceLanguages=en')
-          dotnet publish engine/src/MasterHub.Avalonia/MasterHub.Avalonia.csproj @common -o publish
+          $desktopOut = Join-Path $PWD "publish/desktop"
+          $cliOut = Join-Path $PWD "publish/cli"
+          New-Item -ItemType Directory -Path $desktopOut,$cliOut -Force | Out-Null
+          dotnet publish engine/src/MasterHub.Avalonia/MasterHub.Avalonia.csproj @common -o $desktopOut
           if ($LASTEXITCODE -ne 0) { throw "Desktop publish failed." }
-          dotnet publish engine/src/MasterHub.Cli/MasterHub.Cli.csproj @common -o publish
+          dotnet publish engine/src/MasterHub.Cli/MasterHub.Cli.csproj @common -o $cliOut
           if ($LASTEXITCODE -ne 0) { throw "CLI publish failed." }
-          $required = @('MasterHub.Avalonia.exe','masterhub-cli.exe')
-          foreach ($name in $required) {
-            if (-not (Test-Path "publish/$name")) { throw "Missing publish output: $name" }
-          }
-          Get-ChildItem publish -Recurse | Where-Object { -not $_.PSIsContainer -and $_.Name -notin $required } | Remove-Item -Force
-          Get-ChildItem publish -Directory | Remove-Item -Recurse -Force
+          $desktopExe = Join-Path $desktopOut "MasterHub.Avalonia.exe"
+          $cliExe = Join-Path $cliOut "masterhub-cli.exe"
+          if (-not (Test-Path $desktopExe)) { throw "Missing publish output: MasterHub.Avalonia.exe" }
+          if (-not (Test-Path $cliExe)) { throw "Missing publish output: masterhub-cli.exe" }
+          Copy-Item $desktopExe,$cliExe -Destination publish
+          Remove-Item $desktopOut,$cliOut -Recurse -Force
           New-Item -ItemType Directory -Path publish/profiles -Force | Out-Null
           Copy-Item Profiles/star-citizen-cockpit.json,Profiles/personal-controls.json -Destination publish/profiles
 
