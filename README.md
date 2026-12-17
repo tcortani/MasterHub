@@ -1,12 +1,12 @@
-# MasterControl — Star Citizen control deck
+# Master Control — Windows and Star Citizen control deck
 
 A Windows x64 application for the Cooler Master MasterHUB Creator Kit, based on the independent open-source MasterHub hardware engine.
 
 ## Included
 - Self-contained Windows x64 installer and portable build.
-- Two dedicated Star Citizen profiles: **Ship Controls** (blue/cyan) and **Personal Controls** (amber/gold).
+- Three bundled profiles: **Windows Controls** (default desktop), **Ship Controls** (blue/cyan), and **Personal Controls** (amber/gold).
 - Fifteen LCD keys in each profile, with bundled Lucide vector icons.
-- Dial press switches between the two profiles; dial rotation cycles six Command Bridge views.
+- Star Citizen automatically activates Personal Controls when `StarCitizen.exe` is foreground. Dial press switches between Personal Controls and Ship Controls; dial rotation cycles six Command Bridge views.
 - Five Ship Controls faders send configured keyboard hotkeys only while Star Citizen is the foreground application. They are stepped hotkey controls, **not analog axes**.
 - All three knobs and both rollers remain unassigned.
 
@@ -16,8 +16,8 @@ Start with [QUICKSTART.md](QUICKSTART.md). To get the latest tested Windows pack
 
 1. Open the [Windows build and installer workflow](https://github.com/tcortani/MasterHub/actions/workflows/windows-build.yml).
 2. Open the newest run marked **Success** (green check).
-3. In **Artifacts**, download **MasterControl-Windows-x64**.
-4. Extract the downloaded ZIP, then run `MasterControl-Setup-*.exe`.
+3. In **Artifacts**, download **Master-Control-Windows-x64**.
+4. Extract the downloaded ZIP, then run `Master-Control-Setup-*.exe`.
 
 The package contains the installer, portable build, and profile-only ZIP. GitHub Actions artifacts are retained for **90 days**; use the newest successful run rather than an older download.
 
