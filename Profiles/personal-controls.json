@@ -389,7 +389,7 @@
     "PressAction": "GoToProfile",
     "PressActionParameter": "star-citizen-cockpit",
     "Brightness": 80,
-    "ColorHex": "#91E5DB",
+    "ColorHex": "#D49A4F",
     "DisplayWidget": "CommandBridge"
   },
   "Pages": [
