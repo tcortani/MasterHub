@@ -117,7 +117,7 @@ jobs:
           path: |
             Master-Control-Setup-*.exe
             Master-Control-Windows-x64-Portable.zip
-            Master-Control-StarCitizen-Profiles.zip
+            Master-Control-Profiles.zip
           if-no-files-found: error
           retention-days: 90
 
