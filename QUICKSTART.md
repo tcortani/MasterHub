@@ -6,9 +6,9 @@ This guide takes you from download to a cautious first in-game test. Keep your n
 
 1. Open the [Windows build and installer workflow](https://github.com/tcortani/MasterHub/actions/workflows/windows-build.yml).
 2. Open the newest run with a green **Success** status.
-3. Scroll to **Artifacts** and download **Master Control-Windows-x64**.
+3. Scroll to **Artifacts** and download **Master-Control-Windows-x64**.
 4. Extract the ZIP you downloaded.
-5. Run `Master Control-Setup-*.exe` and follow the installer.
+5. Run `Master-Control-Setup-*.exe` and follow the installer.
 
 The package includes Master Control and Windows Controls and both Star Citizen profiles. Setup starts with clean MasterHub user data: if %APPDATA%\\MasterHub already exists, the installer moves that entire folder to a timestamped %APPDATA%\\MasterHub-backup-before-clean-install-* folder before installing. The old settings and profiles are not imported. The backup is retained in case you need to recover anything manually. A separate profile-install step is not required. The app is published self-contained for Windows x64, so a separate .NET runtime installation should not be needed.
 
@@ -17,7 +17,7 @@ If Windows displays a security prompt, verify that the installer came from the r
 ## 2. Connect and confirm the hardware
 
 - Connect the MasterHUB base and the modules you intend to use.
-- Launch MasterControl.
+- Launch Master Control.
 - Confirm that the expected 15 LCD keys and rotary dial appear.
 - If the hardware is not detected, stop here; do not change firmware, reset the device, or alter calibration as a troubleshooting shortcut.
 
@@ -60,7 +60,7 @@ All three knobs and both rollers are intentionally unassigned.
 
 The Command Bridge reads the game's local telemetry service when that service is available. Telemetry is read-only and optional: it does not control the ship, and the LCD key profiles/fader hotkeys do not depend on telemetry.
 
-The local Star Citizen telemetry interface is unofficial and can change between game versions. **Do not rely on old version-specific instructions, registry edits, environment-variable commands, or PTU workarounds.** First confirm that the current Star Citizen client/build exposes the local telemetry service and that any required setup is documented for that exact build by a current RSI source. Then launch the game and check the dial. If the service is unavailable, MasterControl should show a no-telemetry/standby state rather than inventing readings. This does not by itself mean the key controls are broken.
+The local Star Citizen telemetry interface is unofficial and can change between game versions. **Do not rely on old version-specific instructions, registry edits, environment-variable commands, or PTU workarounds.** First confirm that the current Star Citizen client/build exposes the local telemetry service and that any required setup is documented for that exact build by a current RSI source. Then launch the game and check the dial. If the service is unavailable, Master Control should show a no-telemetry/standby state rather than inventing readings. This does not by itself mean the key controls are broken.
 
 ## 7. First-session sign-off
 
@@ -77,7 +77,7 @@ Before relying on the setup, check each item:
 
 ## 8. Customize artwork or add profiles
 
-You can change button icons/images and the rotary dial artwork inside MasterControl, then create separate profiles for other games, apps, home-computer tasks, or family members. No code edit or rebuild is required for normal profile and image changes.
+You can change button icons/images and the rotary dial artwork inside Master Control, then create separate profiles for other games, apps, home-computer tasks, or family members. No code edit or rebuild is required for normal profile and image changes.
 
 Follow the step-by-step [Customize buttons, dial artwork, and profiles](CUSTOMIZING-PROFILES.md) guide. Use a `.mhdeck` export when you want a backup that includes supported pictures; JSON exports settings only.
 

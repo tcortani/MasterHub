@@ -26,7 +26,7 @@ The package contains the installer, portable build, and profile-only ZIP. GitHub
 - Connect the Creator Kit and let Windows detect it.
 - Install and launch Master Control.
 - Confirm the 15 LCD keys and dial are detected.
-- Select Ship Controls or Personal Controls; press the dial to switch.
+- Windows Controls is the desktop default. Star Citizen automatically activates Personal Controls when `StarCitizen.exe` is foreground; press the dial to switch to Ship Controls.
 - Verify each key against your current in-game Keybindings before relying on it.
 - Test faders only in a safe situation after confirming the matching in-game increase/decrease bindings.
 - Confirm the Command Bridge shows real telemetry when the local game API is available. Telemetry is optional; controls do not depend on it.

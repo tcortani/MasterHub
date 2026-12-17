@@ -17,7 +17,7 @@ The Ship Controls profile assigns five 10-detent faders that send configured inc
 
 ## Adding other game, home, or family profiles
 
-Use the MasterHub **Profiles** page to create a new blank profile or start from a ready-made template. Link a profile to a game/application if you want it to switch automatically when that program is in the foreground. Otherwise activate it manually.
+Use the Master Control **Profiles** page to create a new blank profile or start from a ready-made template. Link a profile to a game/application if you want it to switch automatically when that program is in the foreground. Otherwise activate it manually.
 
 For button art, select a key in the deck editor and use its **Image** tab. For dial art, select the Dial module and use **Upload image** in the Dial inspector. Export as `.mhdeck` to include supported pictures when backing up or sharing.
 
