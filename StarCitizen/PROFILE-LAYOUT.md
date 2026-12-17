@@ -1,6 +1,6 @@
 # Star Citizen MasterHUB layout
 
-Both profiles are dedicated to Star Citizen. Both have 15 LCD keys with bundled Lucide vector icons, labels, and coordinated colors. The icon library is packaged with MasterHub; no separate image files are required.
+The two Star Citizen profiles each have 15 LCD keys with bundled Lucide vector icons, labels, and coordinated colors. A separate Windows Controls profile is the default desktop layout outside Star Citizen. The icon library is packaged with MasterHub; no separate image files are required.
 
 ## Visual design and legibility
 
@@ -13,7 +13,7 @@ Both profiles are dedicated to Star Citizen. Both have 15 LCD keys with bundled 
 
 - **Ship Controls** (`star-citizen-cockpit`): ship and cockpit actions.
 - **Personal Controls** (`personal-controls`): on-foot and general in-game actions.
-- Pressing the rotary dial switches between the two profiles.
+- Pressing the rotary dial switches between the two Star Citizen profiles.
 
 For adding other game, home-computer, or family layouts, see the [customization guide](../CUSTOMIZING-PROFILES.md). It explains how to change button and dial artwork, create profiles, link apps for automatic switching, and package images with a profile.
 
@@ -83,7 +83,7 @@ All three knobs remain unassigned. Both rollers remain unassigned, as requested.
 
 - The rotary display is a **small circular screen**. The HUD is clipped to a circular active area so its artwork and text stay inside the round display.
 - Rotate the dial to cycle Flight, Combat, Navigation, Ground, Engineering, and Tactical.
-- Press the dial to switch between Ship Controls and Personal Controls.
+- Star Citizen foreground detection activates Personal Controls; press the dial to switch between Ship Controls and Personal Controls. Windows Controls returns when Star Citizen is no longer foreground.
 - The HUD includes a segmented perimeter status ring for shields, engines, and weapons, with normal, caution/unavailable, and offline/critical visual states.
 - Mode pages show available flight, combat, navigation, ground, engineering, and tactical telemetry.
 
