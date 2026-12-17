@@ -87,9 +87,10 @@ jobs:
           $artworkTemp = Join-Path $PWD "artwork-extracted"
           if (Test-Path $artworkTemp) { Remove-Item $artworkTemp -Recurse -Force }
           Expand-Archive -LiteralPath $artworkArchive -DestinationPath $artworkTemp -Force
-          $artworkSource = $artworkTemp
+          $artworkSource = Join-Path $artworkTemp "Master-Control-Artwork"
+          if (-not (Test-Path $artworkSource)) { $artworkSource = $artworkTemp }
           foreach ($folder in @("Personal_Controls","Ship_Controls")) {
-            if (-not (Test-Path (Join-Path $artworkSource $folder))) { throw "Artwork archive is missing $folder at its root." }
+            if (-not (Test-Path (Join-Path $artworkSource $folder))) { throw "Artwork archive is missing $folder." }
           }
           $assetsOut = Join-Path $PWD "publish/assets/StarCitizen"
           New-Item -ItemType Directory -Path $assetsOut -Force | Out-Null
