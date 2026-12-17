@@ -10,7 +10,7 @@ This guide takes you from download to a cautious first in-game test. Keep your n
 4. Extract the ZIP you downloaded.
 5. Run `Master Control-Setup-*.exe` and follow the installer.
 
-The package includes MasterControl and Windows Controls and both Star Citizen profiles. Setup starts with clean MasterHub user data: if %APPDATA%\\MasterHub already exists, the installer moves that entire folder to a timestamped %APPDATA%\\MasterHub-backup-before-clean-install-* folder before installing. The old settings and profiles are not imported. The backup is retained in case you need to recover anything manually. A separate profile-install step is not required. The app is published self-contained for Windows x64, so a separate .NET runtime installation should not be needed.
+The package includes Master Control and Windows Controls and both Star Citizen profiles. Setup starts with clean MasterHub user data: if %APPDATA%\\MasterHub already exists, the installer moves that entire folder to a timestamped %APPDATA%\\MasterHub-backup-before-clean-install-* folder before installing. The old settings and profiles are not imported. The backup is retained in case you need to recover anything manually. A separate profile-install step is not required. The app is published self-contained for Windows x64, so a separate .NET runtime installation should not be needed.
 
 If Windows displays a security prompt, verify that the installer came from the repository's successful workflow artifact before choosing whether to run it.
 
@@ -24,7 +24,7 @@ If Windows displays a security prompt, verify that the installer came from the r
 ## 3. Choose a profile
 
 - **Star Citizen - Ship Controls** is the blue/cyan cockpit profile.
-- **Star Citizen - Personal Controls** is the amber/gold on-foot/general in-game profile.
+- **Star Citizen - Personal Controls** is the amber/gold on-foot/general in-game profile and activates when Star Citizen is foreground.
 - Press the dial to switch between the two profiles.
 - Rotate the dial to cycle the Command Bridge pages: Flight, Combat, Navigation, Ground, Engineering, and Tactical.
 
@@ -83,4 +83,4 @@ Follow the step-by-step [Customize buttons, dial artwork, and profiles](CUSTOMIZ
 
 ## Optional profile-only install
 
-The separate `MasterControl-StarCitizen-Profiles.zip` also performs a clean profile setup. Extract it and run `INSTALL-PROFILES.ps1`; any existing `%APPDATA%\\MasterHub` folder is moved to a timestamped backup folder and is not imported.
+The separate `Master-Control-Profiles.zip` also performs a clean profile setup. Extract it and run `INSTALL-PROFILES.ps1`; any existing `%APPDATA%\\MasterHub` folder is moved to a timestamped backup folder and is not imported.
