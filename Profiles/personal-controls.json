@@ -100,7 +100,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:radio-tower",
+      "ImagePath": "lucide:radio",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#91E5DB"
     },
@@ -488,7 +488,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:radio-tower",
+          "ImagePath": "lucide:radio",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#91E5DB"
         },
