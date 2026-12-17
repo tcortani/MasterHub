@@ -24,7 +24,7 @@ jobs:
       - name: Verify pinned Master-Control engine revision
         shell: pwsh
         run: |
-          $expected = "99af589f83a1c53a23ec0006eeddf8436bec7e99"
+          $expected = "0a59324833cbb778ae9e9420c1c747826ac18dce"
           $actual = (git -C engine rev-parse HEAD).Trim()
           if ($actual -ne $expected) {
             throw "Engine submodule is at $actual; expected pinned revision $expected."
@@ -69,10 +69,6 @@ jobs:
           $common = @('-c','Release','-r','win-x64','--self-contained','-p:PublishSingleFile=true','-p:IncludeNativeLibrariesForSelfExtract=true','-p:EnableCompressionInSingleFile=true','-p:DebugType=none','-p:DebugSymbols=false','-p:SatelliteResourceLanguages=en')
           $desktopOut = Join-Path $PWD "publish/desktop"
           $cliOut = Join-Path $PWD "publish/cli"
-          # The normal solution build copies CLI sidecar files beside the desktop app.
-          # They are not part of the desktop single-file bundle; CLI is published separately below.
-          $desktopBuildOut = "engine/src/MasterHub.Avalonia/bin/Release/net10.0-windows"
-          Get-ChildItem $desktopBuildOut -Filter "masterhub-cli.*" -ErrorAction SilentlyContinue | Remove-Item -Force
           New-Item -ItemType Directory -Path $desktopOut,$cliOut -Force | Out-Null
           dotnet publish engine/src/MasterHub.Avalonia/MasterHub.Avalonia.csproj @common -o $desktopOut
           if ($LASTEXITCODE -ne 0) { throw "Desktop publish failed." }
