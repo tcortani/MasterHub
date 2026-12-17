@@ -2,7 +2,7 @@ name: Windows build and installer
 
 on:
   push:
-    branches: [main, feature/star-citizen-cockpit-artwork]
+    branches: [main, feature/star-citizen-cockpit-artwork, draft-2/integration-hardening]
   pull_request:
   workflow_dispatch:
 
@@ -24,7 +24,7 @@ jobs:
       - name: Verify pinned Master-Control engine revision
         shell: pwsh
         run: |
-          $expected = "355922f5ba5ce59e8575be4c38084d474ab8808f"
+          $expected = "0bad3bc3e76d09ed39008d68d62669033498aab1"
           $actual = (git -C engine rev-parse HEAD).Trim()
           if ($actual -ne $expected) {
             throw "Engine submodule is at $actual; expected pinned revision $expected."
