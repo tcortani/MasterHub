@@ -81,7 +81,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:map-pinned",
+      "ImagePath": "lucide:map",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#91DDF4"
     },
@@ -469,7 +469,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:map-pinned",
+          "ImagePath": "lucide:map",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#91DDF4"
         },
