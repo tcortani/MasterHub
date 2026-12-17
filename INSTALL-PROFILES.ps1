@@ -1,3 +1,7 @@
+param(
+    [switch]$CleanInstall
+)
+
 $ErrorActionPreference = "Stop"
 $source = Join-Path $PSScriptRoot "Profiles"
 $dataRoot = Join-Path $env:APPDATA "MasterHub"
@@ -13,9 +17,9 @@ $missing = @($files | Where-Object { -not (Test-Path (Join-Path $source $_)) })
 if ($missing.Count -gt 0) { throw "Missing profile file(s): $($missing -join ', ')" }
 
 $running = Get-Process -Name "MasterHub.Avalonia" -ErrorAction SilentlyContinue
-if ($running) { throw "Close MasterHub before installing profiles, then run this script again." }
+if ($running) { throw "Close Master Control before installing profiles, then run this script again." }
 
-if (Test-Path $dataRoot) {
+if ($CleanInstall -and (Test-Path $dataRoot)) {
     $backup = Join-Path $env:APPDATA ("MasterHub-backup-before-clean-install-" + (Get-Date -Format "yyyyMMdd-HHmmss"))
     Move-Item -LiteralPath $dataRoot -Destination $backup
     Write-Host "Previous MasterHub data archived (not imported): $backup"
@@ -23,8 +27,13 @@ if (Test-Path $dataRoot) {
 
 New-Item -ItemType Directory -Path $destination -Force | Out-Null
 foreach ($file in $files) {
-    Copy-Item (Join-Path $source $file) (Join-Path $destination $file) -Force
-    Write-Host "Installed profile: $file"
+    $target = Join-Path $destination $file
+    if ($CleanInstall -or -not (Test-Path $target)) {
+        Copy-Item (Join-Path $source $file) $target -Force
+        Write-Host "Installed profile: $file"
+    } else {
+        Write-Host "Preserved existing profile: $file"
+    }
 }
 
 $assetDestination = Join-Path $dataRoot "assets/StarCitizen"
@@ -32,16 +41,25 @@ New-Item -ItemType Directory -Path $assetDestination -Force | Out-Null
 Copy-Item (Join-Path $assetSource "*") -Destination $assetDestination -Recurse -Force
 Write-Host "Installed 30 Star Citizen key artwork images."
 
-$firstRunSettings = @{
-    ActiveProfileId = "windows-controls"
-    AppSettings = @{
-        LanguageCode = "en"
-        AutoSwitchProfiles = $true
-    }
-}
-$json = $firstRunSettings | ConvertTo-Json -Depth 5
 $settingsPath = Join-Path $dataRoot "settings.json"
-[System.IO.File]::WriteAllText($settingsPath, $json, [System.Text.UTF8Encoding]::new($false))
+if ($CleanInstall -or -not (Test-Path $settingsPath)) {
+    $firstRunSettings = @{
+        ActiveProfileId = "windows-controls"
+        AppSettings = @{
+            LanguageCode = "en"
+            AutoSwitchProfiles = $true
+        }
+    }
+    $json = $firstRunSettings | ConvertTo-Json -Depth 5
+    [System.IO.File]::WriteAllText($settingsPath, $json, [System.Text.UTF8Encoding]::new($false))
+    Write-Host "Initialized Windows Controls as the default desktop profile."
+} else {
+    Write-Host "Preserved existing Master Control settings."
+}
 
 Write-Host ""
-Write-Host "Clean Master Control setup complete. Windows Controls is the default desktop profile. Star Citizen automatically activates Personal Controls when StarCitizen.exe is foreground; press the dial to switch between Personal Controls and Ship Controls."
+if ($CleanInstall) {
+    Write-Host "Clean Master Control setup complete. Windows Controls is the default desktop profile."
+} else {
+    Write-Host "Profile/artwork update complete. Existing settings and existing profile customizations were preserved; missing profiles were added."
+}
