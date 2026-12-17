@@ -73,6 +73,9 @@ $deckNames = @([regex]::Matches($deckBody, '(?m)^\s*([A-Za-z][A-Za-z0-9_]*)\s*(?
 $rollerNames = @([regex]::Matches($rollerBody, '(?m)^\s*([A-Za-z][A-Za-z0-9_]*)\s*(?:=\s*\d+)?\s*,?') | ForEach-Object { $_.Groups[1].Value })
 $audioNames = @([regex]::Matches($audioBody, '(?m)^\s*([A-Za-z][A-Za-z0-9_]*)\s*(?:=\s*\d+)?\s*,?') | ForEach-Object { $_.Groups[1].Value })
 
+$shipArtwork = @("01_MOBIGLAS.png","02_STARMAP.png","03_COMMS.png","04_CAMERA.png","05_LANDING.png","06_VTOL.png","07_LIGHTS.png","08_DECOUPLE.png","09_NAV_MODE.png","10_CHAFF.png","11_DECOY.png","12_GIMBAL.png","13_POWER.png","14_ENGINES.png","15_SHIELDS.png")
+$personalArtwork = @("01_INTERACT.png","02_INVENTORY.png","03_MOBIGLAS.png","04_STARMAP.png","05_COMMS.png","06_CHAT.png","07_SIDEARM.png","08_PRIMARY.png","09_SECONDARY.png","10_GADGET.png","11_GRENADE.png","12_RELOAD.png","13_FLASHLIGHT.png","14_JUMP.png","15_PRONE.png")
+
 $profiles = @(
     @{ Path = Join-Path $root "Profiles/windows-controls.json"; Id = "windows-controls"; Name = "Windows Controls" },
     @{ Path = Join-Path $root "Profiles/star-citizen-cockpit.json"; Id = "star-citizen-cockpit"; Name = "Star Citizen - Ship Controls"; Other = "personal-controls" },
@@ -96,8 +99,15 @@ foreach ($item in $profiles) {
     $pageKeys = ConvertTo-Json -InputObject @($p.Pages[0].Keys) -Depth 20 -Compress
     if ($topLevelKeys -ne $pageKeys) { throw "$($item.Name) top-level keys and page 1 keys must match exactly." }
     foreach ($key in (@($p.Keys) + @($p.Pages[0].Keys))) {
-        if ([string]$key.ImagePath -notmatch "^lucide:([a-z0-9-]+)$") { throw "$($item.Name) key $($key.Index) is missing its bundled icon image." }
-        if (-not $iconNames.Contains($Matches[1])) { throw "$($item.Name) key $($key.Index) references unknown icon $($Matches[1])." }
+        if ($item.Id -eq "windows-controls") {
+            if ([string]$key.ImagePath -notmatch "^lucide:([a-z0-9-]+)$") { throw "$($item.Name) key $($key.Index) is missing its bundled icon image." }
+            if (-not $iconNames.Contains($Matches[1])) { throw "$($item.Name) key $($key.Index) references unknown icon $($Matches[1])." }
+        } else {
+            $assetFolder = if ($item.Id -eq "star-citizen-cockpit") { "Ship_Controls" } else { "Personal_Controls" }
+            $assetName = if ($item.Id -eq "star-citizen-cockpit") { $shipArtwork[[int]$key.Index] } else { $personalArtwork[[int]$key.Index] }
+            $expectedAsset = "masterhub-asset:StarCitizen/$assetFolder/$assetName"
+            if ([string]$key.ImagePath -ne $expectedAsset) { throw "$($item.Name) key $($key.Index) must reference $expectedAsset." }
+        }
         foreach ($colorField in @("BackgroundColorHex", "TextColorHex", "SubtitleColorHex")) {
             if ([string]$key.$colorField -notmatch "^#[0-9A-Fa-f]{6}$") { throw "$($item.Name) key $($key.Index) has an invalid $colorField." }
         }
@@ -226,8 +236,15 @@ foreach ($item in $profiles) {
         $expected = $expectedKeys[$i]
         $expectedAction = if ($expected.ContainsKey("Action")) { $expected.Action } else { "Hotkey" }
         $expectedParameter = if ($expected.ContainsKey("Parameter")) { $expected.Parameter } else { $expected.Hotkey }
-        if ($key.CustomSubtitle -ne $expected.Label -or $key.Action -ne $expectedAction -or $key.ActionParameter -ne $expectedParameter -or $key.ImagePath -ne "lucide:$($expected.Icon)") {
-            throw "$($item.Name) key $($i + 1) does not match its approved label, action, parameter, and icon."
+        $expectedImage = if ($item.Id -eq "windows-controls") {
+            "lucide:$($expected.Icon)"
+        } elseif ($item.Id -eq "star-citizen-cockpit") {
+            "masterhub-asset:StarCitizen/Ship_Controls/$($shipArtwork[$i])"
+        } else {
+            "masterhub-asset:StarCitizen/Personal_Controls/$($personalArtwork[$i])"
+        }
+        if ($key.CustomSubtitle -ne $expected.Label -or $key.Action -ne $expectedAction -or $key.ActionParameter -ne $expectedParameter -or $key.ImagePath -ne $expectedImage) {
+            throw "$($item.Name) key $($i + 1) does not match its approved label, action, parameter, and artwork."
         }
         if ($item.Id -ne "windows-controls" -and ($key.HotkeySendMode -ne "ForGames" -or $key.PressMode -ne "OnPress" -or $key.StateMode -ne "Static")) {
             throw "$($item.Name) key $($i + 1) must remain a static game-only press action."
