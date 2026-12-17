@@ -132,6 +132,101 @@ jobs:
         shell: pwsh
         run: ./TEST-INSTALL-PROFILES.ps1 -BundlePath "$PWD/profile-bundle"
 
+      - name: Smoke-test the actual installer, update, and uninstall
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $testRoot = Join-Path $env:TEMP ("Master-Control-Installer-Test-" + [guid]::NewGuid().ToString("N"))
+          $appDataRoot = Join-Path $env:APPDATA "MasterHub"
+          $preservedData = Join-Path $testRoot "preexisting-MasterHub"
+          $registryPath = "HKCU:\\Software\\Master Control"
+          $baselineExisted = $false
+          $originalBaseline = $null
+          $registryKeyExisted = Test-Path $registryPath
+          $appDataExisted = Test-Path $appDataRoot
+          New-Item -ItemType Directory -Path $testRoot -Force | Out-Null
+          try {
+            if ($registryKeyExisted) {
+              $key = Get-ItemProperty -Path $registryPath
+              if ($key.PSObject.Properties.Name -contains "DataBaselineVersion") {
+                $baselineExisted = $true
+                $originalBaseline = $key.DataBaselineVersion
+              }
+            }
+            if ($appDataExisted) {
+              Move-Item -LiteralPath $appDataRoot -Destination $preservedData
+            }
+            if ($registryKeyExisted) {
+              Remove-ItemProperty -Path $registryPath -Name DataBaselineVersion -ErrorAction SilentlyContinue
+            }
+
+            $legacyProfiles = Join-Path $appDataRoot "profiles"
+            New-Item -ItemType Directory -Path $legacyProfiles -Force | Out-Null
+            Set-Content -Path (Join-Path $legacyProfiles "windows-controls.json") -Value "legacy-custom-profile" -NoNewline
+            Set-Content -Path (Join-Path $appDataRoot "settings.json") -Value '{"UserSetting":"legacy-sentinel"}' -NoNewline
+
+            $installer = (Get-ChildItem -Path $PWD -Filter "Master-Control-Setup-*.exe" | Select-Object -First 1).FullName
+            if (-not $installer) { throw "Compiled installer executable is missing." }
+            $installDir = Join-Path $testRoot "installed-app"
+            $log = Join-Path $testRoot "first-install.log"
+            $p = Start-Process -FilePath $installer -ArgumentList @("/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/DIR=$installDir","/LOG=$log") -Wait -PassThru
+            if ($p.ExitCode -ne 0) { throw "First installer run failed with exit code $($p.ExitCode). See $log" }
+            if (-not (Test-Path (Join-Path $installDir "MasterHub.Avalonia.exe"))) { throw "First install did not install Master Control." }
+            if (-not (Test-Path (Join-Path $installDir "masterhub-cli.exe"))) { throw "First install did not install the CLI." }
+
+            $archives = @(Get-ChildItem -Path $env:APPDATA -Directory -Filter "MasterHub-backup-before-clean-install-*")
+            $archive = $archives | Where-Object { Test-Path (Join-Path $_.FullName "settings.json") } | Select-Object -First 1
+            if (-not $archive) { throw "First install did not archive the pre-existing MasterHub data." }
+            if ((Get-Content (Join-Path $archive.FullName "settings.json") -Raw) -ne '{"UserSetting":"legacy-sentinel"}') { throw "First-install archive did not preserve legacy settings." }
+            if ((Get-Content (Join-Path $archive.FullName "profiles/windows-controls.json") -Raw) -ne "legacy-custom-profile") { throw "First-install archive did not preserve the customized profile." }
+
+            $freshProfile = Join-Path $appDataRoot "profiles/windows-controls.json"
+            if (-not (Test-Path $freshProfile)) { throw "Installer did not seed Windows Controls." }
+            $profile = Get-Content $freshProfile -Raw | ConvertFrom-Json
+            if ($profile.Id -ne "windows-controls" -or -not $profile.IsDefault) { throw "Fresh install did not seed Windows Controls as the default profile." }
+            $assetCount = @(Get-ChildItem -Path (Join-Path $appDataRoot "assets/StarCitizen") -Filter "*.png" -File -Recurse).Count
+            if ($assetCount -ne 30) { throw "Installer installed $assetCount artwork files; expected 30." }
+
+            $customProfile = "update-preservation-sentinel"
+            Set-Content -Path $freshProfile -Value $customProfile -NoNewline
+            $customSettings = '{"UserSetting":"must-survive-update"}'
+            Set-Content -Path (Join-Path $appDataRoot "settings.json") -Value $customSettings -NoNewline
+            $log = Join-Path $testRoot "update-install.log"
+            $p = Start-Process -FilePath $installer -ArgumentList @("/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/DIR=$installDir","/LOG=$log") -Wait -PassThru
+            if ($p.ExitCode -ne 0) { throw "Update installer run failed with exit code $($p.ExitCode). See $log" }
+            if ((Get-Content $freshProfile -Raw) -ne $customProfile) { throw "Installer update overwrote a customized profile." }
+            if ((Get-Content (Join-Path $appDataRoot "settings.json") -Raw) -ne $customSettings) { throw "Installer update overwrote user settings." }
+
+            $uninstaller = Join-Path $installDir "unins000.exe"
+            if (-not (Test-Path $uninstaller)) { throw "Installed uninstaller is missing." }
+            $log = Join-Path $testRoot "uninstall.log"
+            $p = Start-Process -FilePath $uninstaller -ArgumentList @("/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/LOG=$log") -Wait -PassThru
+            if ($p.ExitCode -ne 0) { throw "Uninstaller failed with exit code $($p.ExitCode). See $log" }
+            if (Test-Path (Join-Path $installDir "MasterHub.Avalonia.exe")) { throw "Uninstall left the application executable behind." }
+            if ((Get-Content $freshProfile -Raw) -ne $customProfile) { throw "Uninstall removed or changed the user's profile data." }
+            if ((Get-Content (Join-Path $appDataRoot "settings.json") -Raw) -ne $customSettings) { throw "Uninstall removed or changed the user's settings." }
+
+            Write-Host "PASS: actual Inno Setup installer archives legacy data on first install."
+            Write-Host "PASS: actual installer seeds Windows Controls and all 30 artwork files."
+            Write-Host "PASS: actual installer update preserves customized profiles and settings."
+            Write-Host "PASS: actual uninstaller removes app files but retains user data."
+          }
+          finally {
+            if (Test-Path $appDataRoot) { Remove-Item -LiteralPath $appDataRoot -Recurse -Force }
+            Get-ChildItem -Path $env:APPDATA -Directory -Filter "MasterHub-backup-before-clean-install-*" -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force
+            if (Test-Path $preservedData) { Move-Item -LiteralPath $preservedData -Destination $appDataRoot }
+            if ($baselineExisted) {
+              New-Item -Path $registryPath -Force | Out-Null
+              Set-ItemProperty -Path $registryPath -Name DataBaselineVersion -Value $originalBaseline
+            } elseif ($registryKeyExisted) {
+              Remove-ItemProperty -Path $registryPath -Name DataBaselineVersion -ErrorAction SilentlyContinue
+            }
+            if (-not $registryKeyExisted -and (Test-Path $registryPath)) {
+              Remove-Item -Path $registryPath -Recurse -Force
+            }
+            Remove-Item -LiteralPath $testRoot -Recurse -Force -ErrorAction SilentlyContinue
+          }
+
       - name: Upload Windows installer and portable build
         uses: actions/upload-artifact@v6
         with:
