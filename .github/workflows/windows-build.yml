@@ -126,6 +126,10 @@ jobs:
           Copy-Item (Join-Path $PWD "publish/assets/StarCitizen/Personal_Controls"),(Join-Path $PWD "publish/assets/StarCitizen/Ship_Controls") -Destination "$bundle/assets/StarCitizen" -Recurse -Force
           Compress-Archive -Path "$bundle/*" -DestinationPath Master-Control-Profiles.zip -CompressionLevel Optimal -Force
 
+      - name: Test non-destructive profile updates and clean installs
+        shell: pwsh
+        run: ./TEST-INSTALL-PROFILES.ps1 -BundlePath "$PWD/profile-bundle"
+
       - name: Upload Windows installer and portable build
         uses: actions/upload-artifact@v6
         with:
