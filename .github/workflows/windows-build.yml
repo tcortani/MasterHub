@@ -69,6 +69,10 @@ jobs:
           $common = @('-c','Release','-r','win-x64','--self-contained','-p:PublishSingleFile=true','-p:IncludeNativeLibrariesForSelfExtract=true','-p:EnableCompressionInSingleFile=true','-p:DebugType=none','-p:DebugSymbols=false','-p:SatelliteResourceLanguages=en')
           $desktopOut = Join-Path $PWD "publish/desktop"
           $cliOut = Join-Path $PWD "publish/cli"
+          # The normal solution build copies CLI sidecar files beside the desktop app.
+          # They are not part of the desktop single-file bundle; CLI is published separately below.
+          $desktopBuildOut = "engine/src/MasterHub.Avalonia/bin/Release/net10.0-windows"
+          Get-ChildItem $desktopBuildOut -Filter "masterhub-cli.*" -ErrorAction SilentlyContinue | Remove-Item -Force
           New-Item -ItemType Directory -Path $desktopOut,$cliOut -Force | Out-Null
           dotnet publish engine/src/MasterHub.Avalonia/MasterHub.Avalonia.csproj @common -o $desktopOut
           if ($LASTEXITCODE -ne 0) { throw "Desktop publish failed." }
