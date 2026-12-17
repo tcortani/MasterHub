@@ -81,7 +81,7 @@ jobs:
           Copy-Item $desktopExe,$cliExe -Destination publish
           Remove-Item $desktopOut,$cliOut -Recurse -Force
           New-Item -ItemType Directory -Path publish/profiles -Force | Out-Null
-          Copy-Item Profiles/star-citizen-cockpit.json,Profiles/personal-controls.json -Destination publish/profiles
+          Copy-Item Profiles/windows-controls.json,Profiles/star-citizen-cockpit.json,Profiles/personal-controls.json -Destination publish/profiles
 
       - name: Build installer
         shell: pwsh
@@ -105,10 +105,10 @@ jobs:
         run: |
           $bundle = Join-Path $PWD "profile-bundle"
           New-Item -ItemType Directory -Path "$bundle/Profiles","$bundle/StarCitizen" -Force | Out-Null
-          Copy-Item Profiles/star-citizen-cockpit.json,Profiles/personal-controls.json,Profiles/README.md -Destination "$bundle/Profiles"
+          Copy-Item Profiles/windows-controls.json,Profiles/star-citizen-cockpit.json,Profiles/personal-controls.json,Profiles/README.md -Destination "$bundle/Profiles"
           Copy-Item INSTALL-PROFILES.ps1,QUICKSTART.md,CUSTOMIZING-PROFILES.md -Destination $bundle
           Copy-Item StarCitizen/PROFILE-LAYOUT.md,StarCitizen/README.md -Destination "$bundle/StarCitizen"
-          Compress-Archive -Path "$bundle/*" -DestinationPath Master-Control-StarCitizen-Profiles.zip -CompressionLevel Optimal -Force
+          Compress-Archive -Path "$bundle/*" -DestinationPath Master-Control-Profiles.zip -CompressionLevel Optimal -Force
 
       - name: Upload Windows installer and portable build
         uses: actions/upload-artifact@v6
@@ -129,7 +129,7 @@ jobs:
 
           Download the **Master-Control-Windows-x64** artifact above, extract the ZIP, then run `Master-Control-Setup-*.exe`.
 
-          The installer starts with clean MasterHub user data. Any existing `%APPDATA%\MasterHub` folder is moved to a timestamped `MasterHub-backup-before-clean-install-*` folder and is not imported. Personal Controls is the editable Home/default profile; Ship Controls is included as the built-in companion profile.
+          The installer starts with clean MasterHub user data. Any existing `%APPDATA%\MasterHub` folder is moved to a timestamped `MasterHub-backup-before-clean-install-*` folder and is not imported. Windows Controls is the default desktop profile. Star Citizen automatically activates Personal Controls when StarCitizen.exe is foreground; the dial switches between Personal Controls and Ship Controls.
 
           The package also includes the portable Windows build and profile-only ZIP. Use this artifact only when the workflow run is marked successful.
 
