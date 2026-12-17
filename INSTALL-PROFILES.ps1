@@ -2,9 +2,13 @@ $ErrorActionPreference = "Stop"
 $source = Join-Path $PSScriptRoot "Profiles"
 $dataRoot = Join-Path $env:APPDATA "MasterHub"
 $destination = Join-Path $dataRoot "profiles"
+$assetSource = Join-Path $PSScriptRoot "assets/StarCitizen"
 $files = @("windows-controls.json", "star-citizen-cockpit.json", "personal-controls.json")
 
 if (-not (Test-Path $source)) { throw "Profiles folder not found beside this script: $source" }
+if (-not (Test-Path $assetSource)) { throw "Bundled Star Citizen artwork folder not found beside this script: $assetSource" }
+$assetCount = @(Get-ChildItem -Path $assetSource -Filter "*.png" -File -Recurse).Count
+if ($assetCount -ne 30) { throw "Expected 30 individual Star Citizen artwork images; found $assetCount." }
 $missing = @($files | Where-Object { -not (Test-Path (Join-Path $source $_)) })
 if ($missing.Count -gt 0) { throw "Missing profile file(s): $($missing -join ', ')" }
 
@@ -22,6 +26,11 @@ foreach ($file in $files) {
     Copy-Item (Join-Path $source $file) (Join-Path $destination $file) -Force
     Write-Host "Installed profile: $file"
 }
+
+$assetDestination = Join-Path $dataRoot "assets/StarCitizen"
+New-Item -ItemType Directory -Path $assetDestination -Force | Out-Null
+Copy-Item (Join-Path $assetSource "*") -Destination $assetDestination -Recurse -Force
+Write-Host "Installed 30 Star Citizen key artwork images."
 
 $firstRunSettings = @{
     ActiveProfileId = "windows-controls"
