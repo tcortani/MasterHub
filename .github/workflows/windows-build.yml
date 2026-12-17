@@ -111,7 +111,7 @@ jobs:
           $iss = "engine/installer/MasterHub.iss"
           & $iscc "/DAppVersion=$version" "/DSourceDir=$source" $iss
           if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed." }
-          Compress-Archive -Path publish/MasterHub.Avalonia.exe,publish/masterhub-cli.exe -DestinationPath Master-Control-Windows-x64-Portable.zip -CompressionLevel Optimal
+          Compress-Archive -Path publish/* -DestinationPath Master-Control-Windows-x64-Portable.zip -CompressionLevel Optimal -Force
           Copy-Item engine/installer-out/*.exe -Destination .
           Get-FileHash Master-Control-Setup-*.exe -Algorithm SHA256 | Format-Table
 
